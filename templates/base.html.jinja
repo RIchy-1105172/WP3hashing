@@ -4,16 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title></title>
+    <link href="static/css/base.css" rel="stylesheet" type="text/css">
+    <link href="static/css/reset.css" rel="stylesheet" type="text/css">
 </head>
 <body>
 {% block header %}
     <header>
-        <ul>
-            <li>Home</li>
-            <li>Beheerders</li>
-            <li>ervaringsdeskundigen</li>
-            <li>organisaties</li>
-        </ul>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Beheerders</a></li>
+                <li><a href="#">ervaringsdeskundigen</a></li>
+                <li><a href="#">organisaties</a></li>
+            </ul>
+        </nav>
     </header>
 {% endblock %}
 
@@ -22,8 +26,16 @@
 {% endblock %}
 
 {% block footer %}
-        <footer>
+    <footer>
         Made by {developers}
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Beheerders</a></li>
+                <li><a href="#">ervaringsdeskundigen</a></li>
+                <li><a href="#">organisaties</a></li>
+            </ul>
+        </nav>
     </footer>
 {% endblock %}
 </body>
