@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title></title>
-    <link href="static/css/base.css" rel="stylesheet" type="text/css">
     <link href="static/css/reset.css" rel="stylesheet" type="text/css">
+    <link href="static/css/base.css" rel="stylesheet" type="text/css">
 </head>
 <body>
 {% block header %}
     <header>
+        <h1>Name</h1>
         <nav>
             <ul>
                 <li><a href="#">Home</a></li>
@@ -18,12 +19,28 @@
                 <li><a href="#">organisaties</a></li>
             </ul>
         </nav>
+        <div class="head-end">
+            <form action="#">
+                <label for="head-search"></label>
+                <input type="text" id="head-search" name="head-search">
+                <input type="submit" value="Submit">
+            </form>
+            <nav>
+                <ul>
+                    <li><a href="#">Notifications</a></li>
+                    <li><a href="#">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 {% endblock %}
 
-{% block main %}
+<main>
+    {% block main %}
 
-{% endblock %}
+    {% endblock %}
+</main>
+
 
 {% block footer %}
     <footer>
