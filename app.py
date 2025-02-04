@@ -20,6 +20,9 @@ def close_connection(exception):
 @app.route('/')
 def index():
     return render_template('beheerder_dashboard.html.jinja')
+@app.route('/profielenlijst', methods=['GET', 'POST'])
+def profielenlijst():
+    return render_template('beheerder_dashboard.html.jinja')
 
 if __name__ == '__main__':
     app.run(debug=True)
