@@ -21,5 +21,10 @@ def close_connection(exception):
 def index():
     return render_template('beheerder_dashboard.html.jinja')
 
+@app.route('/dashboard')
+def dashboard():
+    # if check for admin or normal dashboard here
+    return render_template('dashboard.html.jinja')
+
 if __name__ == '__main__':
     app.run(debug=True)

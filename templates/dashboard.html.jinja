@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            background: #4a00e0;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+        }
+        .card {
+            background: #6a11cb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .status {
+            color: white;
+            background: green;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-item {
+            background: #6a11cb; /* Purple background */
+            color: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px; /* Smooth corners */
+            text-align: center;
+            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2); /* Adds shadow */
+            transition: 0.3s ease-in-out;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>Admin Panel</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white" href="#">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="#">Articles</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="#">Settings</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <h5>60.5k</h5>
+                    <p>Article Views</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <h5>150</h5>
+                    <p>Likes</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <h5>320</h5>
+                    <p>Comments</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mt-4">Recent Articles</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Article</th>
+                    <th>Views</th>
+                    <th>Comments</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Article 73</td>
+                    <td>2.9k</td>
+                    <td>210</td>
+                    <td><span class="status">Published</span></td>
+                </tr>
+                <tr>
+                    <td>Article 72</td>
+                    <td>1.5k</td>
+                    <td>300</td>
+                    <td><span class="status">Published</span></td>
+                </tr>
+                <tr>
+                    <td>Article 71</td>
+                    <td>1.1k</td>
+                    <td>150</td>
+                    <td><span class="status">Published</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
