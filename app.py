@@ -1,8 +1,11 @@
 import sqlite3
-from flask import Flask
+from flask import Flask, g
 from routes import main_routes, beheerder_routes, ervaringsdeskundige_routes
+from database import close_connection
 
 app = Flask(__name__)
+
+app.teardown_appcontext(close_connection)
 
 # adding routes
 main_routes(app)
