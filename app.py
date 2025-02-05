@@ -1,7 +1,14 @@
 import sqlite3
-from flask import Flask, render_template
+from flask import Flask
+from routes import main_routes, beheerder_routes, ervaringsdeskundige_routes
 
 app = Flask(__name__)
+
+# adding routes
+main_routes(app)
+beheerder_routes(app)
+ervaringsdeskundige_routes(app)
+
 DATABASE = 'database.db'
 
 def get_db():
@@ -16,15 +23,6 @@ def close_connection(exception):
     db = getattr(app, '_database', None)
     if db is not None:
         db.close()
-
-@app.route('/')
-def index():
-    return render_template('beheerder_dashboard.html.jinja')
-
-@app.route('/dashboard')
-def dashboard():
-    # if check for admin or normal dashboard here
-    return render_template('dashboard.html.jinja')
-
+        
 if __name__ == '__main__':
     app.run(debug=True)
