@@ -32,7 +32,7 @@ def index():
     return render_template('beheerder_dashboard.html.jinja')
 
 @app.route('/profile_list', methods=['GET', 'POST'])
-def profielenlijst():
+def profile_list():
     return render_template('profile_list.html')
 
 

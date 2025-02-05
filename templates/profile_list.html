@@ -8,27 +8,52 @@
 <body>
     <h2>Profile list</h2>
     <table border="1">
-        <tr>
-            <th>Voornaam</th>
-            <th>Achternaam</th>
-            <th>Postcode</th>
-            <th>Geslacht</th>
-            <th>emailadres</th>
-            <th>telefoonnummer</th>
-            <th>Geboortedatum</th>
-            <th>Type beperking</th>
-            <th>Gebruikte hulpmiddelen</th>
-            <th>Kort voorstellen</th>
-            <th>Bijzonderheden</th>
-            <th>Akkoord met voorwaarden</th>
-            <th>Toezichthouder</th>
-            <th>Naam voogd of toezichthouder</th>
-            <th>E-mailadres voogd of toezichthouder</th>
-            <th>Telefoonnummer voogd of toezichthouder</th>
-            <th>Voorkeur benadering</th>
-            <th>Type onderzoek</th>
-            <th>Bijzonderheden beschikbaarheid</th>
-        </tr>
+        <thead>
+            <tr>
+                <th>Voornaam</th>
+                <th>Achternaam</th>
+                <th>Postcode</th>
+                <th>Geslacht</th>
+                <th>emailadres</th>
+                <th>telefoonnummer</th>
+                <th>Geboortedatum</th>
+                <th>Type beperking</th>
+                <th>Gebruikte hulpmiddelen</th>
+                <th>Kort voorstellen</th>
+                <th>Bijzonderheden</th>
+                <th>Akkoord met voorwaarden</th>
+                <th>Toezichthouder</th>
+                <th>Naam voogd of toezichthouder</th>
+                <th>E-mailadres voogd of toezichthouder</th>
+                <th>Telefoonnummer voogd of toezichthouder</th>
+                <th>Voorkeur benadering</th>
+                <th>Type onderzoek</th>
+                <th>Bijzonderheden beschikbaarheid</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+                    <td>{{ ervaringsdeskundigen.voornaam }}</td>
+                    <td>{{ ervaringsdeskundigen.achternaam }}</td>
+                    <td>{{ ervaringsdeskundigen.postcode }}</td>
+                    <td>{{ ervaringsdeskundigen.geslacht }}</td>
+                    <td>{{ ervaringsdeskundigen.emailadres }}</td>
+                    <td>{{ ervaringsdeskundigen.telefoonnummer }}</td>
+                    <td>{{ ervaringsdeskundigen.geboortedatum }}</td>
+                    <td>{{ ervaringsdeskundigen.type_beperking }}</td>
+                    <td>{{ ervaringsdeskundigen.gebruikte_hulpmiddelen }}</td>
+                    <td>{{ ervaringsdeskundigen.kort_voorstellen }}</td>
+                    <td>{{ ervaringsdeskundigen.bijzonderheden }}</td>
+                    <td>{{ ervaringsdeskundigen.akkoord_met_voorwaarden }}</td>
+                    <td>{{ ervaringsdeskundigen.toezichthouder }}</td>
+                    <td>{{ ervaringsdeskundigen.naam_voogd_of_toezichthouder }}</td>
+                    <td>{{ ervaringsdeskundigen.emailadres_voogd_of_toezichthouder }}</td>
+                    <td>{{ ervaringsdeskundigen.telefoonnummer_voogd_of_toezichthouder }}</td>
+                    <td>{{ ervaringsdeskundigen.voorkeur_benadering }}</td>
+                    <td>{{ ervaringsdeskundigen.type_onderzoek }}</td>
+                    <td>{{ ervaringsdeskundigen.bijzonderheden_beschikbaarheid }}</td>
+                </tr>
+
     </table>
 </body>
 </html>
