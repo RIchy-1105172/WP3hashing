@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, g
+from flask import Flask, g, render_template
 from routes import main_routes, beheerder_routes, ervaringsdeskundige_routes
 from database import close_connection
 
@@ -26,6 +26,15 @@ def close_connection(exception):
     db = getattr(app, '_database', None)
     if db is not None:
         db.close()
-        
+
+@app.route('/')
+def index():
+    return render_template('beheerder_dashboard.html.jinja')
+
+@app.route('/profile_list', methods=['GET', 'POST'])
+def profielenlijst():
+    return render_template('profile_list.html')
+
+
 if __name__ == '__main__':
     app.run(debug=True)
