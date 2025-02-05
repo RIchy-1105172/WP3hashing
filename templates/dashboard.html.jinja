@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            background: #4a00e0;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #6a11cb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+            transition: 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .status {
+            color: white;
+            background: green;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .status-pending {
+            background: orange;
+        }
+
+        .status-rejected {
+            background: red;
+        }
+
+        .status-approved {
+            background: green;
+        }
+
+        .status-base {
+            border: 5px;
+            padding: 2px;
+            border-radius: 5px;
+        }
+
+        .nav-item {
+            background: #6a11cb; 
+            color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+            transition: 0.3s ease-in-out;
+        }
+
+        .nav-item:hover {
+            background: #5a0fb8;
+            box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.3);
+            padding: 12px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>Admin Panel</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white" href="#">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="#">Articles</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="#">Settings</a></li>
+        </ul>
+    </div>
+
+   <div class="content">
+
+    <h3>Aanvragen van Organisaties</h3>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <h5>Organisatie X</h5>
+                <p>Filter: Leeftijd 18-35, Beschikbaar op maandag</p>
+                <button class="btn btn-primary w-100">Interesse tonen</button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <h5>Organisatie Y</h5>
+                <p>Filter: Beperking: Visueel, Leeftijd 25-50</p>
+                <button class="btn btn-primary w-100">Interesse tonen</button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <h5>Organisatie Z</h5>
+                <p>Filter: Beschikbaar in de avonden, Leeftijd 30-60</p>
+                <button class="btn btn-primary w-100">Interesse tonen</button>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4">Mijn Onderzoeken</h3>
+
+    <h5>In afwachting van goedkeuring</h5>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <h5>Onderzoek A</h5>
+                <p>Status: <span class="status-base status-pending">In afwachting</span></p>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">Afgekeurde onderzoeken</h5>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <h5>Onderzoek B</h5>
+                <p>Status: <span class="status-base status-rejected">Afgekeurd</span></p>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">Goedgekeurde onderzoeken</h5>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <h5>Onderzoek C</h5>
+                <p>Status: <span class="status-base status-approved">Goedgekeurd</span></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
