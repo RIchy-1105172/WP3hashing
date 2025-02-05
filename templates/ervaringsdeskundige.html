@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ervaringsdeskundige Formulier</title>
+</head>
+<body>
+    <h1>Ervaringsdeskundige Formulier</h1>
+    <form method="POST" action="">
+        <p><label>Voornaam: <input type="text" name="voornaam" required></label></p>
+        <p><label>Achternaam: <input type="text" name="achternaam" required></label></p>
+        <p><label>Postcode: <input type="text" name="postcode"></label></p>
+        <p><label>Geslacht:
+            <select name="geslacht">
+                <option value="Man">Man</option>
+                <option value="Vrouw">Vrouw</option>
+                <option value="Anders">Anders</option>
+            </select>
+        </label></p>
+        <p><label>Emailadres: <input type="email" name="emailadres" required></label></p>
+        <p><label>Telefoonnummer: <input type="text" name="telefoonnummer"></label></p>
+        <p><label>Geboortedatum: <input type="date" name="geboortedatum"></label></p>
+        <p><label>Type Beperking: <input type="text" name="type_beperking"></label></p>
+        <p><label>Gebruikte Hulpmiddelen: <textarea name="gebruikte_hulpmiddelen"></textarea></label></p>
+        <p><label>Kort Voorstellen: <textarea name="kort_voorstellen"></textarea></label></p>
+        <p><label>Bijzonderheden: <textarea name="bijzonderheden"></textarea></label></p>
+        <p><label>Akkoord met Voorwaarden: <input type="checkbox" name="akkoord_met_voorwaarden"></label></p>
+        <p><label>Toezichthouder: <input type="checkbox" name="toezichthouder"></label></p>
+        <p><label>Naam Voogd of Toezichthouder: <input type="text" name="naam_voogd_of_toezichthouder"></label></p>
+        <p><label>Emailadres Voogd of Toezichthouder: <input type="email" name="emailadres_voogd_of_toezichthouder"></label></p>
+        <p><label>Telefoonnummer Voogd of Toezichthouder: <input type="text" name="telefoonnummer_voogd_of_toezichthouder"></label></p>
+        <p><label>Voorkeur Benadering:
+            <select name="voorkeur_benadering">
+                <option value="Telefonisch">Telefonisch</option>
+                <option value="Email">Email</option>
+            </select>
+        </label></p>
+        <p><label>Type Onderzoek: <input type="text" name="type_onderzoek"></label></p>
+        <p><label>Bijzonderheden Beschikbaarheid: <textarea name="bijzonderheden_beschikbaarheid"></textarea></label></p>
+        <p><button type="submit">Opslaan</button></p>
+    </form>
+</body>
+</html>
+

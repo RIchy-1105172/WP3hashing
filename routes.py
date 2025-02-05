@@ -1,10 +1,11 @@
-from flask import render_template, request, redirect, url_for
+from database import get_db  # Import from database.py
+from flask import render_template, request, redirect, url_for, flash
+from werkzeug.exceptions import abort
 
 def main_routes(app):
     @app.route('/')
     def index():
         return "index"
-
 
 def beheerder_routes(app):
     @app.route("/beheerder")
@@ -12,4 +13,60 @@ def beheerder_routes(app):
         return render_template('beheerder_dashboard.html.jinja')
 
 def ervaringsdeskundige_routes(app):
-    ...
+    @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])
+    def ervaringsdeskundige():
+        db = get_db()
+
+        if request.method == 'POST':
+            # Get form data
+            voornaam = request.form.get('voornaam')
+            achternaam = request.form.get('achternaam')
+            postcode = request.form.get('postcode')
+            geslacht = request.form.get('geslacht')
+            emailadres = request.form.get('emailadres')
+            telefoonnummer = request.form.get('telefoonnummer')
+            geboortedatum = request.form.get('geboortedatum')
+            type_beperking = request.form.get('type_beperking')
+            gebruikte_hulpmiddelen = request.form.get('gebruikte_hulpmiddelen')
+            kort_voorstellen = request.form.get('kort_voorstellen')
+            bijzonderheden = request.form.get('bijzonderheden')
+            akkoord_met_voorwaarden = request.form.get('akkoord_met_voorwaarden', False)
+            toezichthouder = request.form.get('toezichthouder', False)
+            naam_voogd_of_toezichthouder = request.form.get('naam_voogd_of_toezichthouder')
+            emailadres_voogd_of_toezichthouder = request.form.get('emailadres_voogd_of_toezichthouder')
+            telefoonnummer_voogd_of_toezichthouder = request.form.get('telefoonnummer_voogd_of_toezichthouder')
+            voorkeur_benadering = request.form.get('voorkeur_benadering')
+            type_onderzoek = request.form.get('type_onderzoek')
+            bijzonderheden_beschikbaarheid = request.form.get('bijzonderheden_beschikbaarheid')
+
+            # Validation and saving to database
+            if not voornaam or not emailadres:
+                flash("Voornaam and Emailadres are required!", "error")
+            else:
+                try:
+                    db.execute('''
+                        INSERT INTO ervaringsdeskundigen (
+                            voornaam, achternaam, postcode, geslacht, emailadres,
+                            telefoonnummer, geboortedatum, type_beperking,
+                            gebruikte_hulpmiddelen, kort_voorstellen, bijzonderheden,
+                            akkoord_met_voorwaarden, toezichthouder,
+                            naam_voogd_of_toezichthouder, emailadres_voogd_of_toezichthouder,
+                            telefoonnummer_voogd_of_toezichthouder, voorkeur_benadering,
+                            type_onderzoek, bijzonderheden_beschikbaarheid
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ''', (
+                        voornaam, achternaam, postcode, geslacht, emailadres,
+                        telefoonnummer, geboortedatum, type_beperking,
+                        gebruikte_hulpmiddelen, kort_voorstellen, bijzonderheden,
+                        akkoord_met_voorwaarden, toezichthouder,
+                        naam_voogd_of_toezichthouder, emailadres_voogd_of_toezichthouder,
+                        telefoonnummer_voogd_of_toezichthouder, voorkeur_benadering,
+                        type_onderzoek, bijzonderheden_beschikbaarheid
+                    ))
+                    db.commit()
+                    flash("Ervaringsdeskundige successfully saved!", "success")
+                    return redirect(url_for('ervaringsdeskundige'))
+                except Exception as e:
+                    flash(f"Error saving data: {e}", "error")
+
+        return render_template('ervaringsdeskundige.html')
