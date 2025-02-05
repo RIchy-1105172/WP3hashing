@@ -1,4 +1,10 @@
+:root {
+    --blue: #2b50ec;
+    --light_blue: #dce5fd;
+}
+
 html, body {
+    background-color: var(--light_blue);
     margin: 0;
     height: 100%;
     display: flex;
@@ -7,7 +13,8 @@ html, body {
 }
 
 header {
-    background-color: mediumpurple;
+    background-color: var(--blue);
+    color: white;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -19,17 +26,35 @@ header {
 header nav ul {
     display: flex;
     flex-direction: row;
-    gap: 0.5rem;
+    gap: 1rem;
 }
 
 .head-end {
     display: flex;
     flex-direction: row;
-    gap: 0.5rem;
+    gap: 1rem;
 }
 
+.card {
+    background-color: var(--blue);
+    color: white;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    width: 40%;
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+}
+
+.container {
+    padding: 2px 16px;
+}
+
+
 footer {
-    background-color: purple;
+    background-color: var(--blue);
+    color: white;
     display: flex;
     justify-content: space-between;
     padding: 1rem 2rem;
@@ -39,4 +64,5 @@ footer {
 footer nav ul {
     display: flex;
     justify-content: space-around;
+    gap: 1rem;
 }
