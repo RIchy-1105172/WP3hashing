@@ -42,3 +42,22 @@ h1 {
 .inputbox {
 
 }
+
+.loginbutton {
+    background-color: #3DBB56;
+    color: white;
+    font-weight: 900;
+    margin-top: 20px;
+    padding-top: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 10px;
+    cursor: pointer;
+    border-radius: 25px;
+    border: none;
+    font-family: "Arial Black", serif;
+}
+
+.loginbutton:hover {
+    opacity: 0.8;
+}
