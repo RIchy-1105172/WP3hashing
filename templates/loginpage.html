@@ -1,16 +1,19 @@
 <head>
     <title>Inlogpagina</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 
 
 <body>
 <div class="">
+    <img class="" alt="logo stichting accessibility" src="/static/images/logo_accessibility.jpg">
     <h1>INLOGGEN</h1>
 
 
-    <div class="">
+    <div class="gegevens">
         <form method="POST" action="/login">
-            <div class="">
+            <div class="inputbox">
                 <input type="email" name="login" class="email" placeholder=" " required>
             </div>
 
@@ -18,7 +21,7 @@
                 <input type="password" name="password" class="password" placeholder=" " required>
             </div>
 
-            <div class="">
+            <div class="inputbox">
             <button type="submit" class="loginbutton">INLOGGEN</button>
             </div>
         </form>
