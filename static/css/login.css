@@ -44,6 +44,10 @@ h1 {
 
 }
 
+.inputbox ion-icon {
+    margin-right: 5px;
+}
+
 .loginbutton {
     background-color: #3DBB56;
     color: white;
