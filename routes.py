@@ -10,7 +10,12 @@ def main_routes(app):
 def beheerder_routes(app):
     @app.route("/beheerder")
     def home():
-        return render_template('beheerder_dashboard.html.jinja')
+        from database import get_db
+        db = get_db()
+        cursor = db.cursor()
+        cursor.execute("SELECT * FROM ervaringsdeskundigen")
+        ervaringsdeskundigen = cursor.fetchall()
+        return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen)
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])

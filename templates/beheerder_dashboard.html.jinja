@@ -11,7 +11,7 @@
             <div class="container">
                 <h4><b>SEARCH FILTER</b></h4>
                 <p>Language</p>
-                                <p>Language</p>
+                <p>Language</p>
                 <p>Language</p>
                 <p>Language</p>
                 <p>Language</p>
@@ -21,30 +21,72 @@
 
             </div>
         </div>
-        <div class="card">
+        <div class="card card-showcase">
             <div class="container">
                 <h4><b>John Doe</b></h4>
                 <p>Architect & Engineer</p>
             </div>
         </div>
-        <div class="card">
+        <div class="card card-showcase">
             <div class="container">
                 <h4><b>John Doe</b></h4>
                 <p>Architect & Engineer</p>
             </div>
         </div>
-        <div class="card">
+        <div class="card card-showcase">
             <div class="container">
                 <h4><b>John Doe</b></h4>
                 <p>Architect & Engineer</p>
             </div>
         </div>
-        <div class="card">
+        <div class="card card-list">
             <div class="container">
-                <h4><b>John Doe</b></h4>
+                <h4><b>Onderzoeken</b><p>meer informatie</p></h4>
+                <table>
+                    <tr class="list">
+                        <th>Onderzoek</th>
+                        <th>Organisatie</th>
+                        <th>Aanmeldingen</th>
+                        <th>Tijd</th>
+                    </tr>
+                    {% for persoon in ervaringsdeskundigen %}
+                        <tr>
+                            <td>{{ persoon.achternaam }}</td>
+                            <td>{{ persoon.voornaam }} </td>
+
+                            <td>{{ persoon.telefoonnummer }}</td>
+                            <td>{{ persoon.type_beperking }}</td>
+                        </tr>
+                    {% endfor %}
+
+                </table>
+                <p>meer informatie</p>
+            </div>
+        </div>
+        <div class="card card-list">
+            <div class="container">
+                <h4><b>Ervaringsdeskundigen</b></h4>
+                <table>
+                    <tr class="list">
+                        <th>Naam</th>
+                        <th>Email</th>
+                        <th>Telefoonnummer</th>
+                        <th>beperking</th>
+                    </tr>
+                    {% for persoon in ervaringsdeskundigen %}
+                        <tr>
+                            <td>{{ persoon.voornaam }} {{ persoon.achternaam }}</td>
+                            <td>{{ persoon.emailadres }}</td>
+                            <td>{{ persoon.telefoonnummer }}</td>
+                            <td>{{ persoon.type_beperking }}</td>
+                        </tr>
+                    {% endfor %}
+
+                </table>
                 <p>Architect & Engineer</p>
             </div>
         </div>
+
     </div>
 
 {% endblock %}

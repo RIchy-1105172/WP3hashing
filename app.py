@@ -27,14 +27,5 @@ def close_connection(exception):
     if db is not None:
         db.close()
 
-@app.route('/')
-def index():
-    return render_template('beheerder_dashboard.html.jinja')
-
-@app.route('/profile_list', methods=['GET', 'POST'])
-def profile_list():
-    return render_template('profile_list.html')
-
-
 if __name__ == '__main__':
     app.run(debug=True)

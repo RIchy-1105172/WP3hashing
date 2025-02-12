@@ -33,6 +33,8 @@ def create_ervaringsdeskundigen_table():
     conn.commit()
     conn.close()
 
+
+
 if __name__ == '__main__':
     create_ervaringsdeskundigen_table()
     print("Database and table created successfully.")
