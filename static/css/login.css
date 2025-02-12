@@ -77,13 +77,17 @@ h1 {
     top: -8px;
 }
 
+input::placeholder {
+  color: transparent;
+}
+
 .inputbutton {
     display: flex;
     justify-content: center;
 }
 
 .loginbutton {
-    background-color: #3DBB56;
+    background-color: #1925A3;
     color: white;
     font-weight: 900;
     margin-top: 20px;

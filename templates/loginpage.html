@@ -1,3 +1,4 @@
+<html lang="nl">
 <head>
     <title>Inlogpagina</title>
 
@@ -7,20 +8,20 @@
 
 <body>
 <div class="center">
-    <img class="logo" alt="logo stichting accessibility" src="/static/images/logo_accessibility.jpg">
+    <img class="logo" alt="" src="/static/images/logo_accessibility.jpg">
     <h1>INLOGGEN</h1>
 
 
     <div class="gegevens">
         <form method="POST" action="/login">
             <div class="inputbox">
-                <input type="email" name="login" class="email" placeholder=" " required>
-                <label for=""><ion-icon name="person-outline"></ion-icon>Emailadres</label>
+                <input type="email" name="login" class="email" placeholder="emailadres" required>
+                <label for=""><ion-icon name="person-outline" aria-hidden="true"></ion-icon>Emailadres</label>
             </div>
 
             <div class="inputbox">
-                <input type="password" name="password" class="password" placeholder=" " required>
-                <label for=""><ion-icon name="lock-closed-outline"></ion-icon>Wachtwoord</label>
+                <input type="password" name="password" class="password" placeholder="wachtwoord" required>
+                <label for=""><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>Wachtwoord</label>
             </div>
 
             <div class="inputbutton">
@@ -33,3 +34,4 @@
 <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </body>
+</html>
