@@ -1,17 +1,7 @@
 import sqlite3
-from flask import Flask, g, render_template
-from routes import main_routes, beheerder_routes, ervaringsdeskundige_routes
-from database import close_connection
+from flask import Flask, render_template, redirect
 
 app = Flask(__name__)
-
-app.teardown_appcontext(close_connection)
-
-# adding routes
-main_routes(app)
-beheerder_routes(app)
-ervaringsdeskundige_routes(app)
-
 DATABASE = 'database.db'
 
 def get_db():
@@ -27,14 +17,20 @@ def close_connection(exception):
     if db is not None:
         db.close()
 
-@app.route('/')
+@app.route('/dashboard')
 def index():
     return render_template('beheerder_dashboard.html.jinja')
-
 @app.route('/profile_list', methods=['GET', 'POST'])
-def profile_list():
+def profielenlijst():
     return render_template('profile_list.html')
 
+@app.route('/')
+def overview():
+    return redirect('/login')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    return render_template('loginpage.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -1,0 +1,106 @@
+body {
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+    background-image:
+    linear-gradient(rgba(43, 80, 236, 0.3), rgba(43, 80, 236, 0.3)),
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../images/background.jpg");
+    backdrop-filter: blur(10px);
+    padding-top: 20px;
+    overflow: hidden;
+}
+
+h1 {
+    margin-left: 80px;
+    color: rgb(43, 80, 236);
+    text-shadow: 2px 2px rgba(147, 147, 147, 0.4);
+    font-family: "Arial Black", serif;
+}
+
+.center {
+   width: 30%;
+   height: 65vh;
+   min-width: 60vh;
+   margin: 12vh auto 0 auto;
+   background-color: white;
+   border-radius: 12px;
+}
+
+.logo {
+   width: 500px;
+   display: block;
+   margin: 20px auto;
+}
+
+.gegevens {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.inputbox {
+    border-bottom: 4px solid #030F75;
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+    position: relative;
+    width: 350px;
+}
+
+.inputbox label {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    opacity: 0.6;
+    transform: translateY(-50%);
+}
+
+.inputbox ion-icon {
+    margin-right: 5px;
+}
+
+.inputbox input {
+    font-size: 1em;
+    height: 40px;
+    width: 100%;
+    border: none;
+    outline: none;
+}
+
+.inputbox input:focus ~ label,
+.inputbox input:not(:placeholder-shown) ~ label {
+    font-size: 0.6rem;
+    top: -8px;
+}
+
+input::placeholder {
+  color: transparent;
+}
+
+.inputbutton {
+    display: flex;
+    justify-content: center;
+}
+
+.loginbutton {
+    background-color: #1925A3;
+    color: white;
+    font-weight: 900;
+    margin-top: 20px;
+    padding-top: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 10px;
+    cursor: pointer;
+    border-radius: 25px;
+    border: none;
+    font-family: "Arial Black", serif;
+}
+
+.loginbutton:hover {
+    opacity: 0.8;
+}
