@@ -19,15 +19,17 @@
             </tr>
         </thead>
         <tbody>
+            {% for person in ervaringsdeskundigen %}
                 <tr>
-                    <td>{{ ervaringsdeskundigen.voornaam }}</td>
-                    <td>{{ ervaringsdeskundigen.achternaam }}</td>
-                    <td>{{ ervaringsdeskundigen.postcode }}</td>
-                    <td>{{ ervaringsdeskundigen.emailadres }}</td>
-                    <td>{{ ervaringsdeskundigen.telefoonnummer }}</td>
-                    <td>{{ ervaringsdeskundigen.geboortedatum }}</td>
-                </tr>
 
+                    <td>{{ person.voornaam }}</td>
+                    <td>{{ person.achternaam }}</td>
+                    <td>{{ person.postcode }}</td>
+                    <td>{{ person.emailadres }}</td>
+                    <td>{{ person.telefoonnummer }}</td>
+                    <td>{{ person.geboortedatum }}</td>
+                </tr>
+{% endfor %}
     </table>
 </body>
 </html>

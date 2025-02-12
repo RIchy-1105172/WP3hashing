@@ -29,8 +29,11 @@ def close_connection(exception):
 
 @app.route('/profile_list', methods=['GET', 'POST'])
 def profile_list():
-
-    return render_template('profile_list.html')
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT voornaam, achternaam, postcode, emailadres, telefoonnummer, geboortedatum FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('profile_list.html', ervaringsdeskundigen=ervaringsdeskundigen)
 
 
 if __name__ == '__main__':
