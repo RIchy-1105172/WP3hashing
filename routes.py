@@ -1,21 +1,33 @@
 from database import get_db  # Import from database.py
-from flask import render_template, request, redirect, url_for, flash
+from flask import render_template, request, redirect, url_for, flash, Blueprint
 from werkzeug.exceptions import abort
+
+beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
 def main_routes(app):
     @app.route('/')
     def index():
         return "index"
 
-def beheerder_routes(app):
-    @app.route("/beheerder")
-    def home():
-        from database import get_db
-        db = get_db()
-        cursor = db.cursor()
-        cursor.execute("SELECT * FROM ervaringsdeskundigen")
-        ervaringsdeskundigen = cursor.fetchall()
-        return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen)
+@beheerder.route("/dashboard")
+def dashboard():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen)
+
+@beheerder.route("/overview")
+def overview():
+    return render_template('beheerder_overview.html.jinja')
+
+@beheerder.route("/profile/<int:user_id>")
+def profile(user_id):
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen WHERE id = ?", (user_id,))
+    user_id = cursor.fetchone()
+    return render_template('beheerder_profile.html.jinja', user=user_id)
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])
@@ -75,3 +87,11 @@ def ervaringsdeskundige_routes(app):
                     flash(f"Error saving data: {e}", "error")
 
         return render_template('ervaringsdeskundige.html')
+
+def onderzoek(app):
+
+    @app.route("onderzoek", methods=['GET', 'POST'])
+    def onderzoek():
+        return render_template('onderzoek.html.jinja')
+
+

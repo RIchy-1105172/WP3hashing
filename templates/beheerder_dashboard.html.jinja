@@ -41,13 +41,17 @@
         </div>
         <div class="card card-list">
             <div class="container">
-                <h4><b>Onderzoeken</b><p>meer informatie</p></h4>
+                <h4><b>Onderzoeken</b></h4>
+                <a href="#">meer informatie</a>
+
                 <table>
                     <tr class="list">
                         <th>Onderzoek</th>
                         <th>Organisatie</th>
                         <th>Aanmeldingen</th>
                         <th>Tijd</th>
+                        <th>Details</th>
+
                     </tr>
                     {% for persoon in ervaringsdeskundigen %}
                         <tr>
@@ -60,18 +64,21 @@
                     {% endfor %}
 
                 </table>
-                <p>meer informatie</p>
+                <a href="#">meer informatie</a>
             </div>
         </div>
         <div class="card card-list">
             <div class="container">
                 <h4><b>Ervaringsdeskundigen</b></h4>
+                <a href="#">meer informatie</a>
+
                 <table>
                     <tr class="list">
                         <th>Naam</th>
                         <th>Email</th>
                         <th>Telefoonnummer</th>
                         <th>beperking</th>
+                        <th>Details</th>
                     </tr>
                     {% for persoon in ervaringsdeskundigen %}
                         <tr>
@@ -83,7 +90,7 @@
                     {% endfor %}
 
                 </table>
-                <p>Architect & Engineer</p>
+                <a href="#">meer informatie</a>
             </div>
         </div>
 
