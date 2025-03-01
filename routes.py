@@ -19,7 +19,11 @@ def dashboard():
 
 @beheerder.route("/overview")
 def overview():
-    return render_template('beheerder_overview.html.jinja')
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('beheerder_overview.html.jinja', ervaringsdeskundigen = ervaringsdeskundigen)
 
 @beheerder.route("/profile/<int:user_id>")
 def profile(user_id):

@@ -2,5 +2,22 @@
 
 {% block main %}
     <h1>overview</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>voornaam</th>
+            <th>achternaam</th>
+            <th>Profile</th>
+        </tr>
+        </thead>
+        {% for beheerder in ervaringsdeskundigen %}
+            <tr>
+                <td>{{ beheerder.voornaam }}</td>
+                <td>{{ beheerder.achternaam }}</td>
+                <td><a href="profile/{{ beheerder.id }}">details</a></td>
+            </tr>
+
+        {% endfor %}
+    </table>
 
 {% endblock %}

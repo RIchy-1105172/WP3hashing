@@ -144,6 +144,17 @@ li.dropdown {
     padding-left: 1rem;
 }
 
+main {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+td, th {
+    padding: 4px;
+    border: solid 1px black;
+}
+
 footer {
     background-color: var(--blue);
     color: white;
