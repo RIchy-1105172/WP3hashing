@@ -1,4 +1,4 @@
-from database import get_db  # Import from database.py
+from database.database import get_db  # Import from database.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint
 from werkzeug.exceptions import abort
 

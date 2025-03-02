@@ -1,6 +1,5 @@
 import sqlite3
-
-DATABASE = 'database.db'
+from config import DATABASE
 
 def init_db():
     conn = sqlite3.connect(DATABASE)

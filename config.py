@@ -1,0 +1,2 @@
+
+DATABASE = 'database/database.db'

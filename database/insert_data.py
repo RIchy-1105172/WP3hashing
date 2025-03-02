@@ -1,14 +1,14 @@
 import json
-from database import get_db
+from database.database import get_db
 
 
-JSON_FILE = 'ervaringsdeskundigen.json'
+ervarings_deskundigen_json = 'ervaringsdeskundigen.json'
 
 def insert_into_ervaringsdeskundigen():
     db = get_db()
     cursor = db.cursor()
 
-    with open(JSON_FILE, 'r', encoding='utf-8') as file:
+    with open(ervarings_deskundigen_json, 'r', encoding='utf-8') as file:
         data = json.load(file)
 
     query = '''

@@ -1,7 +1,7 @@
 import sqlite3
 from flask import Flask, g, render_template
 from routes import main_routes, beheerder, ervaringsdeskundige_routes
-from database import close_connection
+from database.database import close_connection
 
 app = Flask(__name__)
 
@@ -12,7 +12,7 @@ main_routes(app)
 app.register_blueprint(beheerder, url_prefix='/beheerder')
 ervaringsdeskundige_routes(app)
 
-DATABASE = 'database.db'
+DATABASE = 'database/database.db'
 
 def get_db():
     db = getattr(g, '_database', None)
