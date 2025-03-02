@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "naam": "Doof",
+    "beschrijving": "",
+    "type_beperking_id": 1
+  },
+  {
+    "id": 2,
+    "naam": "Slechthorend",
+    "beschrijving": "",
+    "type_beperking_id": 1
+  },
+  {
+    "id": 3,
+    "naam": "Doofblind",
+    "beschrijving": "",
+    "type_beperking_id": 1
+  },
+  {
+    "id": 4,
+    "naam": "Blind",
+    "beschrijving": "",
+    "type_beperking_id": 2
+  },
+  {
+    "id": 5,
+    "naam": "Slechtziend",
+    "beschrijving": "",
+    "type_beperking_id": 2
+  },
+  {
+    "id": 6,
+    "naam": "Kleurenblind",
+    "beschrijving": "",
+    "type_beperking_id": 2
+  },
+  {
+    "id": 7,
+    "naam": "Doofblind",
+    "beschrijving": "",
+    "type_beperking_id": 2
+  },
+  {
+    "id": 8,
+    "naam": "Amputatie en mismaaktheid",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 9,
+    "naam": "Artritus",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 10,
+    "naam": "Fibromyalgie",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 11,
+    "naam": "Reuma",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 12,
+    "naam": "Verminderde handvaardigheid",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 13,
+    "naam": "Spierdystrofie",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 14,
+    "naam": "RSI",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 15,
+    "naam": "Tremor en Spasmen",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 16,
+    "naam": "Quadriplegie of tetraplegie",
+    "beschrijving": "",
+    "type_beperking_id": 3
+  },
+  {
+    "id": 17,
+    "naam": "ADHD",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 18,
+    "naam": "Autisme",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 19,
+    "naam": "Dyslexie",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 20,
+    "naam": "Dyscalculie",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 21,
+    "naam": "Leerstoornis",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 22,
+    "naam": "Geheugen beperking",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 23,
+    "naam": "Multiple Sclerose",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 24,
+    "naam": "Epilepsie",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  },
+  {
+    "id": 25,
+    "naam": "Migraine",
+    "beschrijving": "",
+    "type_beperking_id": 4
+  }
+]

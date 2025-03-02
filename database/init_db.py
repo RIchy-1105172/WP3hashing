@@ -8,28 +8,23 @@ def init_db():
     cursor = conn.cursor()
 
     # "Change"
-    try:
-        create_user_table(cursor)
-        create_type_beperking_table(cursor)
-        create_intensiteit_beperking_table(cursor)
-        create_beperking_table(cursor)
-        create_benadering_ervaringsdeskundige_table(cursor)
-        create_ervaringsdeskundige_table(cursor)
-        create_ervaringsdeskundige_beperking_table(cursor)
-        create_status_onderzoek_table(cursor)
-        create_type_onderzoek_table(cursor)
-        create_onderzoek_table(cursor)
-        create_organisatie_table(cursor)
-        create_contactpersoon_table(cursor)
-        create_contactpersoon_organisatie_table(cursor)
-        print('Succesfully created database and tables!')
-    except Exception as e:
-        print(e)
+    create_user_table(cursor)
+    create_type_beperking_table(cursor)
+    create_intensiteit_beperking_table(cursor)
+    create_beperking_table(cursor)
+    create_ervaringsdeskundige_table(cursor)
+    create_ervaringsdeskundige_beperking_table(cursor)
+    create_status_onderzoek_table(cursor)
+    create_type_onderzoek_table(cursor)
+    create_onderzoek_table(cursor)
+    create_organisatie_table(cursor)
+    create_contactpersoon_table(cursor)
+    create_contactpersoon_organisatie_table(cursor)
+    print('Succesfully created database and tables!')
 
     # Commit, Close
     conn.commit()
     conn.close()
-
 
 def create_user_table(cursor):
     # is_mod <- Kan goedkeuren
@@ -74,19 +69,9 @@ def create_beperking_table(cursor):
     CREATE TABLE IF NOT EXISTS beperking (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         naam TEXT NOT NULL,
+        beschrijving TEXT NOT NULL,
         type_beperking_id INTEGER,
-        intensiteit_beperking_id INTEGER,
-        FOREIGN KEY (type_beperking_id) REFERENCES type_beperking(id),
-        FOREIGN KEY (intensiteit_beperking_id) REFERENCES intensiteit_beperking(id)
-    )
-    ''')
-
-def create_benadering_ervaringsdeskundige_table(cursor):
-    cursor.execute('''
-    CREATE TABLE IF NOT EXISTS benadering_ervaringsdeskundige (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL UNIQUE,
-        beschrijving TEXT
+        FOREIGN KEY (type_beperking_id) REFERENCES type_beperking(id)
     )
     ''')
 
@@ -106,9 +91,7 @@ def create_ervaringsdeskundige_table(cursor):
             type_onderzoek TEXT,
             bijzonderheden_beschikbaarheid TEXT,
             beperking_id INTEGER,
-            voorkeur_benadering_id INTEGER,
-            FOREIGN KEY (beperking_id) REFERENCES beperking(id),
-            FOREIGN KEY (voorkeur_benadering_id) REFERENCES benadering_ervaringsdeskundige(id)
+            FOREIGN KEY (beperking_id) REFERENCES beperking(id)
         )
     ''')
 
@@ -117,9 +100,11 @@ def create_ervaringsdeskundige_beperking_table(cursor):
         CREATE TABLE IF NOT EXISTS ervaringsdeskundige_beperkingen (
         ervaringsdeskundige_id INTEGER,
         beperking_id INTEGER,
+        intensiteit_beperking_id INTEGER,
         PRIMARY KEY (ervaringsdeskundige_id, beperking_id),
         FOREIGN KEY (ervaringsdeskundige_id) REFERENCES ervaringsdeskundige (id),
-        FOREIGN KEY (beperking_id) REFERENCES beperking(id)
+        FOREIGN KEY (beperking_id) REFERENCES beperking(id),
+        FOREIGN KEY (intensiteit_beperking_id) REFERENCES intensiteit_beperking(id)
         )
     ''')
 
@@ -165,12 +150,13 @@ def create_organisatie_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS organisaties (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            type TEXT NOT NULL UNIQUE,
+            naam TEXT NOT NULL UNIQUE,
+            type TEXT,
             website TEXT,
             beschrijving TEXT,
             email TEXT,
             telefoonnummer INTEGER,
-            overige details TEXT
+            overige_details TEXT
         )
     ''')
 

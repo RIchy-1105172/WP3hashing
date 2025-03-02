@@ -1,0 +1,42 @@
+[
+    {
+        "organisatie_id": 1,
+        "contactpersoon_id": 1
+    },
+    {
+        "organisatie_id": 2,
+        "contactpersoon_id": 2
+    },
+    {
+        "organisatie_id": 3,
+        "contactpersoon_id": 3
+    },
+    {
+        "organisatie_id": 4,
+        "contactpersoon_id": 4
+    },
+    {
+        "organisatie_id": 5,
+        "contactpersoon_id": 5
+    },
+    {
+        "organisatie_id": 6,
+        "contactpersoon_id": 6
+    },
+    {
+        "organisatie_id": 7,
+        "contactpersoon_id": 7
+    },
+    {
+        "organisatie_id": 8,
+        "contactpersoon_id": 8
+    },
+    {
+        "organisatie_id": 9,
+        "contactpersoon_id": 9
+    },
+    {
+        "organisatie_id": 10,
+        "contactpersoon_id": 10
+    }
+]

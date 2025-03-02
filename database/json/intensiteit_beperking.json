@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Licht",
+        "description": "Lichte beperking"
+    },
+    {
+        "name": "Matig",
+        "description": "Matige beperking"
+    },
+    {
+        "name": "Ernstig",
+        "description": "Ernstige beperking"
+    }
+]
