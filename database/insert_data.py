@@ -1,13 +1,23 @@
 import json
 from database.database import get_db
 
-
+beheerders_json = ''
 ervarings_deskundigen_json = 'ervaringsdeskundigen.json'
+onderzoeken_json = ''
 
-def insert_into_ervaringsdeskundigen():
-    db = get_db()
-    cursor = db.cursor()
+def insert_beheerders():
+    with open(beheerders_json, 'r', encoding='utf-8') as file:
+        data = json.load(file)
 
+    query = '''
+    INSERT INTO beheerders (
+    ) VALUES ()
+    '''
+
+    for beheerder in data:
+        cursor.execute(query, ())
+
+def insert_evaringsdeskundigen():
     with open(ervarings_deskundigen_json, 'r', encoding='utf-8') as file:
         data = json.load(file)
 
@@ -20,19 +30,47 @@ def insert_into_ervaringsdeskundigen():
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     '''
 
-    for persoon in data:
+    for ervaringsdeskundige in data:
         cursor.execute(query, (
-            persoon["voornaam"], persoon["achternaam"], persoon["postcode"], persoon["geslacht"],
-            persoon["emailadres"], persoon["telefoonnummer"], persoon["geboortedatum"], persoon["type_beperking"],
-            persoon["gebruikte_hulpmiddelen"], persoon["kort_voorstellen"], persoon["bijzonderheden"],
-            persoon["akkoord_met_voorwaarden"], persoon["toezichthouder"], persoon["naam_voogd_of_toezichthouder"],
-            persoon["emailadres_voogd_of_toezichthouder"], persoon["telefoonnummer_voogd_of_toezichthouder"],
-            persoon["voorkeur_benadering"], persoon["type_onderzoek"], persoon["bijzonderheden_beschikbaarheid"]
+            ervaringsdeskundige["voornaam"], ervaringsdeskundige["achternaam"], ervaringsdeskundige["postcode"], ervaringsdeskundige["geslacht"],
+            ervaringsdeskundige["emailadres"], ervaringsdeskundige["telefoonnummer"], ervaringsdeskundige["geboortedatum"], ervaringsdeskundige["type_beperking"],
+            ervaringsdeskundige["gebruikte_hulpmiddelen"], ervaringsdeskundige["kort_voorstellen"], ervaringsdeskundige["bijzonderheden"],
+            ervaringsdeskundige["akkoord_met_voorwaarden"], ervaringsdeskundige["toezichthouder"], ervaringsdeskundige["naam_voogd_of_toezichthouder"],
+            ervaringsdeskundige["emailadres_voogd_of_toezichthouder"], ervaringsdeskundige["telefoonnummer_voogd_of_toezichthouder"],
+            ervaringsdeskundige["voorkeur_benadering"], ervaringsdeskundige["type_onderzoek"], ervaringsdeskundige["bijzonderheden_beschikbaarheid"]
         ))
 
-    db.commit()
-    db.close()
-    print("Data succesvol toegevoegd aan de database.")
+def insert_onderzoeken():
+    with open(onderzoeken_json, 'r', encoding='utf-8') as file:
+        data = json.load(file)
+
+    query = '''
+    INSERT INTO onderzoeken (
+    ) VALUES ()
+    '''
+
+    for onderzoek in data:
+        cursor.execute(query, ())
 
 if __name__ == '__main__':
-    insert_into_ervaringsdeskundigen()
+    #5C: Connect, Cursor, Change, Commit, Close
+    #Connect
+    db = get_db()
+    #Cursor
+    cursor = db.cursor()
+
+    #Change
+    try:
+        insert_beheerders()
+        insert_evaringsdeskundigen()
+        insert_beheerders()
+    except Exception as e:
+        print(e)
+
+    #Commit
+    db.commit()
+
+    #Close
+    cursor.close()
+    db.close()
+    print("Data succesvol toegevoegd aan de database.")
