@@ -8,19 +8,23 @@ def init_db():
     cursor = conn.cursor()
 
     # "Change"
-    create_user_table(cursor)
-    create_type_beperking_table(cursor)
-    create_intensiteit_beperking_table(cursor)
-    create_beperking_table(cursor)
-    create_benadering_ervaringsdeskundige_table(cursor)
-    create_ervaringsdeskundige_table(cursor)
-    create_ervaringsdeskundige_beperking_table(cursor)
-    create_status_onderzoek_table(cursor)
-    create_type_onderzoek_table(cursor)
-    create_onderzoek_table(cursor)
-    create_organisatie_table(cursor)
-    create_contactpersoon_table(cursor)
-    create_contactpersoon_organisatie_table(cursor)
+    try:
+        create_user_table(cursor)
+        create_type_beperking_table(cursor)
+        create_intensiteit_beperking_table(cursor)
+        create_beperking_table(cursor)
+        create_benadering_ervaringsdeskundige_table(cursor)
+        create_ervaringsdeskundige_table(cursor)
+        create_ervaringsdeskundige_beperking_table(cursor)
+        create_status_onderzoek_table(cursor)
+        create_type_onderzoek_table(cursor)
+        create_onderzoek_table(cursor)
+        create_organisatie_table(cursor)
+        create_contactpersoon_table(cursor)
+        create_contactpersoon_organisatie_table(cursor)
+        print('Succesfully created database and tables!')
+    except Exception as e:
+        print(e)
 
     # Commit, Close
     conn.commit()
@@ -36,14 +40,12 @@ def create_user_table(cursor):
         username TEXT NOT NULL UNIQUE,
         email TEXT NOT NULL UNIQUE,
         password TEXT NOT NULL,
-        
         voornaam TEXT NOT NULL,
         achternaam TEXT NOT NULL,
         postcode TEXT,
         geslacht TEXT,
         telefoonnummer TEXT,
         geboortedatum DATE,
-        
         is_mod BOOLEAN DEFAULT 0,
         is_admin BOOLEAN DEFAULT 0
     )
@@ -113,7 +115,6 @@ def create_ervaringsdeskundige_table(cursor):
 def create_ervaringsdeskundige_beperking_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS ervaringsdeskundige_beperkingen (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
         ervaringsdeskundige_id INTEGER,
         beperking_id INTEGER,
         PRIMARY KEY (ervaringsdeskundige_id, beperking_id),

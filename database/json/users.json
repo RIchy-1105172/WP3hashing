@@ -1,0 +1,112 @@
+[
+    {
+        "username": "johndoe",
+        "email": "johndoe@example.com",
+        "password": "password123",
+        "voornaam": "John",
+        "achternaam": "Doe",
+        "postcode": "1234 AB",
+        "geslacht": "Male",
+        "telefoonnummer": "0612345678",
+        "geboortedatum": "1990-01-01"
+    },
+    {
+        "username": "janedoe",
+        "email": "janedoe@example.com",
+        "password": "password123",
+        "voornaam": "Jane",
+        "achternaam": "Doe",
+        "postcode": "5678 CD",
+        "geslacht": "Female",
+        "telefoonnummer": "0687654321",
+        "geboortedatum": "1985-02-02"
+    },
+    {
+        "username": "alicew",
+        "email": "alicew@example.com",
+        "password": "password123",
+        "voornaam": "Alice",
+        "achternaam": "Wonder",
+        "postcode": "9101 EF",
+        "geslacht": "Female",
+        "telefoonnummer": "0623456789",
+        "geboortedatum": "1992-03-03"
+    },
+    {
+        "username": "bobsmith",
+        "email": "bobsmith@example.com",
+        "password": "password123",
+        "voornaam": "Bob",
+        "achternaam": "Smith",
+        "postcode": "1121 GH",
+        "geslacht": "Male",
+        "telefoonnummer": "0676543210",
+        "geboortedatum": "1988-04-04"
+    },
+    {
+        "username": "charlieb",
+        "email": "charlieb@example.com",
+        "password": "password123",
+        "voornaam": "Charlie",
+        "achternaam": "Brown",
+        "postcode": "3141 IJ",
+        "geslacht": "Male",
+        "telefoonnummer": "0654321987",
+        "geboortedatum": "1995-05-05"
+    },
+    {
+        "username": "davidj",
+        "email": "davidj@example.com",
+        "password": "password123",
+        "voornaam": "David",
+        "achternaam": "Johnson",
+        "postcode": "5161 KL",
+        "geslacht": "Male",
+        "telefoonnummer": "0698765432",
+        "geboortedatum": "1991-06-06"
+    },
+    {
+        "username": "elliea",
+        "email": "elliea@example.com",
+        "password": "password123",
+        "voornaam": "Ellie",
+        "achternaam": "Anderson",
+        "postcode": "7181 MN",
+        "geslacht": "Female",
+        "telefoonnummer": "0643219876",
+        "geboortedatum": "1987-07-07"
+    },
+    {
+        "username": "frankl",
+        "email": "frankl@example.com",
+        "password": "password123",
+        "voornaam": "Frank",
+        "achternaam": "Lee",
+        "postcode": "9201 OP",
+        "geslacht": "Male",
+        "telefoonnummer": "0632198765",
+        "geboortedatum": "1993-08-08"
+    },
+    {
+        "username": "graceh",
+        "email": "graceh@example.com",
+        "password": "password123",
+        "voornaam": "Grace",
+        "achternaam": "Hill",
+        "postcode": "1223 QR",
+        "geslacht": "Female",
+        "telefoonnummer": "0678912345",
+        "geboortedatum": "1989-09-09"
+    },
+    {
+        "username": "harryk",
+        "email": "harryk@example.com",
+        "password": "password123",
+        "voornaam": "Harry",
+        "achternaam": "Kane",
+        "postcode": "3245 ST",
+        "geslacht": "Male",
+        "telefoonnummer": "0667891234",
+        "geboortedatum": "1986-10-10"
+    }
+]

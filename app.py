@@ -1,7 +1,7 @@
 import sqlite3
 from flask import Flask, g, render_template
 from routes import main_routes, beheerder, ervaringsdeskundige_routes
-from database.database import close_connection
+from database.db import close_connection
 
 app = Flask(__name__)
 

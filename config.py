@@ -1,2 +1,3 @@
+import os
 
-DATABASE = 'database/database.db'
+DATABASE = os.path.join(os.path.dirname(__file__), 'database', 'database.db')
