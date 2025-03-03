@@ -1,18 +1,18 @@
 [
     {
         "name": "Auditieve beperkingen",
-        "description": ""
+        "description": "Beperkingen die het gehoor beïnvloeden, zoals doofheid of slechthorendheid."
     },
     {
         "name": "Visuele beperkingen",
-        "description": ""
+        "description": "Beperkingen die het zicht beïnvloeden, zoals blindheid of slechtziendheid."
     },
     {
         "name": "Motorische / lichamelijke beperkingen",
-        "description": ""
+        "description": "Beperkingen die de mobiliteit of fysieke capaciteiten beïnvloeden, zoals verlamming of amputatie."
     },
     {
         "name": "Cognitieve / neurologische beperkingen",
-        "description": ""
+        "description": "Beperkingen die de cognitieve of neurologische functies beïnvloeden, zoals autisme of ADHD."
     }
 ]

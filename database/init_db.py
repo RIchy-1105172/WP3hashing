@@ -1,4 +1,5 @@
 import sqlite3
+from insert_data import insert_all
 from config import DATABASE
 
 
@@ -69,7 +70,7 @@ def create_beperking_table(cursor):
     CREATE TABLE IF NOT EXISTS beperking (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         naam TEXT NOT NULL,
-        beschrijving TEXT NOT NULL,
+        beschrijving TEXT,
         type_beperking_id INTEGER,
         FOREIGN KEY (type_beperking_id) REFERENCES type_beperking(id)
     )
@@ -89,9 +90,7 @@ def create_ervaringsdeskundige_table(cursor):
             telefoonnummer_voogd_of_toezichthouder TEXT,
             voorkeur_benadering TEXT,
             type_onderzoek TEXT,
-            bijzonderheden_beschikbaarheid TEXT,
-            beperking_id INTEGER,
-            FOREIGN KEY (beperking_id) REFERENCES beperking(id)
+            bijzonderheden_beschikbaarheid TEXT
         )
     ''')
 
