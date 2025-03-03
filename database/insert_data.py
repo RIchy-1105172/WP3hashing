@@ -1,20 +1,26 @@
 import json
+import os
+from init_db import init_db
 from flask import Flask
 from database.db import get_db
 
-users_json = 'database/json/users.json'
-type_beperking_json = 'database/json/type_beperking.json'
-intensiteit_beperking_json = 'database/json/intensiteit_beperking.json'
-beperking_json = 'database/json/beperking.json'
-ervaringsdeskundige_json = 'database/json/ervaringsdeskundigen.json'
-ervaringsdeskundige_beperking_json = 'database/json/ervaringsdeskundige_beperking.json'
-status_onderzoek_json = 'database/json/status_onderzoek.json'
-type_onderzoek_json = 'database/json/type_onderzoek.json'
-onderzoek_json = 'database/json/onderzoeken.json'
-organisatie_json = 'database/json/organisaties.json'
-contactpersoon_json = 'database/json/contactpersonen.json'
-contactpersoon_organisatie_json = 'database/json/contactpersoon_organisatie.json'
+basedir = os.path.abspath(os.path.dirname(__file__))
 
+def get_json_path(filename):
+    return os.path.join(basedir, 'json', filename)
+
+users_json = get_json_path('users.json')
+type_beperking_json = get_json_path('type_beperking.json')
+intensiteit_beperking_json = get_json_path('intensiteit_beperking.json')
+beperking_json = get_json_path('beperking.json')
+ervaringsdeskundige_json = get_json_path('ervaringsdeskundigen.json')
+ervaringsdeskundige_beperking_json = get_json_path('ervaringsdeskundige_beperking.json')
+status_onderzoek_json = get_json_path('status_onderzoek.json')
+type_onderzoek_json = get_json_path('type_onderzoek.json')
+onderzoek_json = get_json_path('onderzoeken.json')
+organisatie_json = get_json_path('organisaties.json')
+contactpersoon_json = get_json_path('contactpersonen.json')
+contactpersoon_organisatie_json = get_json_path('contactpersoon_organisatie.json')
 
 def load_data_json(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
@@ -199,6 +205,7 @@ if __name__ == '__main__':
         cursor = db.cursor()
 
         # Change
+        init_db()
         insert_all()
 
         # Commit

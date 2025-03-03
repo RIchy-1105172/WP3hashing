@@ -1,31 +1,51 @@
 import sqlite3
-from insert_data import insert_all
 from config import DATABASE
 
 
 def init_db():
-    # Connect, Cursor
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
+    try:
+        # Connect, Cursor
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
 
-    # "Change"
-    create_user_table(cursor)
-    create_type_beperking_table(cursor)
-    create_intensiteit_beperking_table(cursor)
-    create_beperking_table(cursor)
-    create_ervaringsdeskundige_table(cursor)
-    create_ervaringsdeskundige_beperking_table(cursor)
-    create_status_onderzoek_table(cursor)
-    create_type_onderzoek_table(cursor)
-    create_onderzoek_table(cursor)
-    create_organisatie_table(cursor)
-    create_contactpersoon_table(cursor)
-    create_contactpersoon_organisatie_table(cursor)
-    print('Succesfully created database and tables!')
+        drop_tables(cursor)
 
-    # Commit, Close
-    conn.commit()
-    conn.close()
+        # "Change"
+        create_user_table(cursor)
+        create_type_beperking_table(cursor)
+        create_intensiteit_beperking_table(cursor)
+        create_beperking_table(cursor)
+        create_ervaringsdeskundige_table(cursor)
+        create_ervaringsdeskundige_beperking_table(cursor)
+        create_status_onderzoek_table(cursor)
+        create_type_onderzoek_table(cursor)
+        create_onderzoek_table(cursor)
+        create_organisatie_table(cursor)
+        create_contactpersoon_table(cursor)
+        create_contactpersoon_organisatie_table(cursor)
+
+        # Commit, Close
+        conn.commit()
+        print('Succesfully created database and tables!')
+    except Exception as e:
+        conn.rollback()
+        print(f'Error: {e}')
+    finally:
+        conn.close()
+
+def drop_tables(cursor):
+    cursor.execute('DROP TABLE IF EXISTS users')
+    cursor.execute('DROP TABLE IF EXISTS type_beperking')
+    cursor.execute('DROP TABLE IF EXISTS intensiteit_beperking')
+    cursor.execute('DROP TABLE IF EXISTS beperking')
+    cursor.execute('DROP TABLE IF EXISTS ervaringsdeskundigen')
+    cursor.execute('DROP TABLE IF EXISTS ervaringsdeskundige_beperkingen')
+    cursor.execute('DROP TABLE IF EXISTS status_onderzoek')
+    cursor.execute('DROP TABLE IF EXISTS type_onderzoek')
+    cursor.execute('DROP TABLE IF EXISTS onderzoeken')
+    cursor.execute('DROP TABLE IF EXISTS organisaties')
+    cursor.execute('DROP TABLE IF EXISTS contactpersoon')
+    cursor.execute('DROP TABLE IF EXISTS contactpersoon_organisatie')
 
 def create_user_table(cursor):
     # is_mod <- Kan goedkeuren
