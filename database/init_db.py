@@ -48,8 +48,10 @@ def drop_tables(cursor):
     cursor.execute('DROP TABLE IF EXISTS contactpersoon_organisatie')
 
 def create_user_table(cursor):
+    # elk account heeft deze basis
+    # ervaringsdeskundige krijgen extra informatie bij de "ervaringsdeskundige" tabel
     # is_mod <- Kan goedkeuren
-    # is_admin <- kan beheerders aanmaken/aanpassen
+    # is_admin <- kan beheerders aanmaken/aanpassen, Je bent ook mod als je admin bent
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -100,6 +102,7 @@ def create_ervaringsdeskundige_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS ervaringsdeskundigen (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL UNIQUE,
             gebruikte_hulpmiddelen TEXT,
             kort_voorstellen TEXT,
             bijzonderheden TEXT,
@@ -110,7 +113,8 @@ def create_ervaringsdeskundige_table(cursor):
             telefoonnummer_voogd_of_toezichthouder TEXT,
             voorkeur_benadering TEXT,
             type_onderzoek TEXT,
-            bijzonderheden_beschikbaarheid TEXT
+            bijzonderheden_beschikbaarheid TEXT,
+            FOREIGN KEY (user_id) REFERENCES users(id)
         )
     ''')
 

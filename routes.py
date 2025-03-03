@@ -13,7 +13,7 @@ def main_routes(app):
 def dashboard():
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM ervaringsdeskundigen")
+    cursor.execute("SELECT * FROM users")
     ervaringsdeskundigen = cursor.fetchall()
     return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen)
 

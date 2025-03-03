@@ -6,8 +6,10 @@ from database.db import get_db
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 
+
 def get_json_path(filename):
     return os.path.join(basedir, 'json', filename)
+
 
 users_json = get_json_path('users.json')
 type_beperking_json = get_json_path('type_beperking.json')
@@ -22,24 +24,26 @@ organisatie_json = get_json_path('organisaties.json')
 contactpersoon_json = get_json_path('contactpersonen.json')
 contactpersoon_organisatie_json = get_json_path('contactpersoon_organisatie.json')
 
+
 def load_data_json(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
         data = json.load(file)
     return data
 
+
 def insert_users():
     data = load_data_json(users_json)
 
     query = '''
-        INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum
-        ) VALUES (?,?,?,?,?,?,?,?,?)
+        INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, is_mod, is_admin
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
     '''
 
     for user in data:
         cursor.execute(query, (
             user['username'], user['email'], user['password'], user['voornaam'],
             user['achternaam'], user['postcode'], user['geslacht'],
-            user['telefoonnummer'], user['geboortedatum']))
+            user['telefoonnummer'], user['geboortedatum'], user['is_mod'], user['is_admin']))
 
 
 def insert_type_beperking():
@@ -75,16 +79,18 @@ def insert_beperking():
         cursor.execute(query, (
             item['naam'], item['beschrijving'], item['type_beperking_id']))
 
+
 def insert_ervaringsdeskundigen():
     data = load_data_json(ervaringsdeskundige_json)
 
     query = '''
-        INSERT INTO ervaringsdeskundigen (gebruikte_hulpmiddelen, kort_voorstellen, bijzonderheden, akkoord_met_voorwaarden, heeft_toezichthouder, naam_voogd_of_toezichthouder, emailadres_voogd_of_toezichthouder, telefoonnummer_voogd_of_toezichthouder, voorkeur_benadering, type_onderzoek, bijzonderheden_beschikbaarheid
-        ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO ervaringsdeskundigen (user_id, gebruikte_hulpmiddelen, kort_voorstellen, bijzonderheden, akkoord_met_voorwaarden, heeft_toezichthouder, naam_voogd_of_toezichthouder, emailadres_voogd_of_toezichthouder, telefoonnummer_voogd_of_toezichthouder, voorkeur_benadering, type_onderzoek, bijzonderheden_beschikbaarheid
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
     '''
 
     for item in data:
         cursor.execute(query, (
+            item['user_id'],
             item['gebruikte_hulpmiddelen'], item['kort_voorstellen'], item['bijzonderheden'],
             item['akkoord_met_voorwaarden'],
             item['heeft_toezichthouder'], item['naam_voogd_of_toezichthouder'],
@@ -193,6 +199,7 @@ def insert_all():
     insert_contactpersoon_organisatie()
     insert_type_onderzoek()
     insert_type_beperking()
+
 
 if __name__ == '__main__':
     app = Flask(__name__)

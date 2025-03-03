@@ -1,7 +1,8 @@
 [
   {
+    "user_id": 7,
     "gebruikte_hulpmiddelen": "Rolstoel, Stok",
-    "kort_voorstellen": "Hallo, ik ben Jeroen, een ervaringsdeskundige met mobiliteitsbeperkingen.",
+    "kort_voorstellen": "Hallo, ik ben Elliea, een ervaringsdeskundige met mobiliteitsbeperkingen.",
     "bijzonderheden": "Gevoelig voor geluid",
     "akkoord_met_voorwaarden": true,
     "heeft_toezichthouder": false,
@@ -13,8 +14,10 @@
     "bijzonderheden_beschikbaarheid": "Beschikbaar in de middag"
   },
   {
+        "user_id": 8,
+
     "gebruikte_hulpmiddelen": "Gehoorapparaat",
-    "kort_voorstellen": "Ik ben Anne, ervaringsdeskundige met een auditieve beperking.",
+    "kort_voorstellen": "Ik ben frankl, ervaringsdeskundige met een auditieve beperking.",
     "bijzonderheden": "Lichte slaapproblemen",
     "akkoord_met_voorwaarden": true,
     "heeft_toezichthouder": true,
@@ -26,8 +29,10 @@
     "bijzonderheden_beschikbaarheid": "Beschikbaar in de ochtend"
   },
   {
+        "user_id": 9,
+
     "gebruikte_hulpmiddelen": "Visueel hulpmiddel",
-    "kort_voorstellen": "Mijn naam is Mark, ervaringsdeskundige met visuele beperkingen.",
+    "kort_voorstellen": "Mijn naam is graceh, ervaringsdeskundige met visuele beperkingen.",
     "bijzonderheden": "Specifieke dieetwensen",
     "akkoord_met_voorwaarden": false,
     "heeft_toezichthouder": false,
@@ -39,8 +44,9 @@
     "bijzonderheden_beschikbaarheid": "Beschikbaar in de avond"
   },
   {
+        "user_id": 10,
     "gebruikte_hulpmiddelen": "Rolstoel",
-    "kort_voorstellen": "Ik ben Laura, een ervaringsdeskundige met mobiliteitsbeperkingen.",
+    "kort_voorstellen": "Ik ben harryk, een ervaringsdeskundige met mobiliteitsbeperkingen.",
     "bijzonderheden": "Kost tijd om zich te concentreren",
     "akkoord_met_voorwaarden": true,
     "heeft_toezichthouder": false,
@@ -50,18 +56,5 @@
     "voorkeur_benadering": "Video call",
     "type_onderzoek": "Observatie",
     "bijzonderheden_beschikbaarheid": "Beschikbaar in het weekend"
-  },
-  {
-    "gebruikte_hulpmiddelen": "Gehoorapparaat, Communicatiehulpmiddel",
-    "kort_voorstellen": "Ik heet Sam, ervaringsdeskundige met zowel auditieve als spraakbeperkingen.",
-    "bijzonderheden": "Overprikkeld in drukke ruimtes",
-    "akkoord_met_voorwaarden": false,
-    "heeft_toezichthouder": true,
-    "naam_voogd_of_toezichthouder": "Emma van Dam",
-    "emailadres_voogd_of_toezichthouder": "emma.vandam@example.com",
-    "telefoonnummer_voogd_of_toezichthouder": "0623456789",
-    "voorkeur_benadering": "E-mail",
-    "type_onderzoek": "Experiment",
-    "bijzonderheden_beschikbaarheid": "Beschikbaar tijdens kantooruren"
   }
 ]
