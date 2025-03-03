@@ -89,9 +89,10 @@
                     {% for persoon in ervaringsdeskundigen %}
                         <tr>
                             <td>{{ persoon.voornaam }} {{ persoon.achternaam }}</td>
-                            <td>{{ persoon.emailadres }}</td>
+                            <td>{{ persoon.email }}</td>
                             <td>{{ persoon.telefoonnummer }}</td>
                             <td>{{ persoon.type_beperking }}</td>
+                            <td>{{ persoon.intensiteit }}</td>
                         </tr>
                     {% endfor %}
 

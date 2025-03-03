@@ -23,3 +23,22 @@ def get_onderzoek_details(cursor, onderzoek_id):
         return None
 
 
+def get_ervaringdeskundige_details(cursor, user_id):
+    query = '''
+        SELECT e.*, u.*, b.*, ib.name as intensiteit
+        FROM ervaringsdeskundigen e
+        LEFT JOIN users u ON e.user_id = u.id
+        LEFT JOIN ervaringsdeskundige_beperkingen eb ON e.id = eb.ervaringsdeskundige_id
+        LEFT JOIN beperking b ON eb.beperking_id = b.id
+        LEFT JOIN intensiteit_beperking ib ON eb.intensiteit_beperking_id = ib.id
+        WHERE e.id = ?
+    '''
+
+    cursor.execute(query, (user_id,))
+    row = cursor.fetchone()
+    print(dict(row))
+
+    if row:
+        return dict(row)
+    else:
+        return None

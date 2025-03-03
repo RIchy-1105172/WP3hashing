@@ -1,7 +1,7 @@
 from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint
 from werkzeug.exceptions import abort
-from queries import get_onderzoek_details
+from queries import get_onderzoek_details, get_ervaringdeskundige_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -16,7 +16,7 @@ def dashboard():
     cursor = db.cursor()
 
     #everything from users/onderzoeken table
-    ervaringsdeskundigen = cursor.execute("SELECT * FROM users WHERE is_mod = 0").fetchall()
+    ervaringsdeskundigen = cursor.execute("SELECT * FROM ervaringsdeskundigen").fetchall()
     onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
 
     onderzoeken_with_details = []
@@ -28,7 +28,6 @@ def dashboard():
     for onderzoek in onderzoeken:
         onderzoek_dict = dict(onderzoek)
         onderzoek_details = get_onderzoek_details(cursor, onderzoek['id'])
-        print(onderzoek_details)
 
         if onderzoek_details:
             onderzoek_dict.update({
@@ -45,7 +44,18 @@ def dashboard():
 
             onderzoeken_with_details.append(onderzoek_dict)
 
-    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen, onderzoeken=onderzoeken_with_details)
+    ervaringsdeskundige_with_details = []
+    for ervaringsdeskundige in ervaringsdeskundigen:
+        ervaringsdeskundige_dict = dict(ervaringsdeskundige)
+        ervaringsdeskundige_details = get_ervaringdeskundige_details(cursor, ervaringsdeskundige['id'])
+        if ervaringsdeskundige_details:
+            ervaringsdeskundige_dict.update({
+                'intensiteit': ervaringsdeskundige_details.get('intensiteit', 'N/A'),
+            })
+        print(ervaringsdeskundige_details)
+        ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
+
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details)
 
 @beheerder.route("/overview")
 def overview():
