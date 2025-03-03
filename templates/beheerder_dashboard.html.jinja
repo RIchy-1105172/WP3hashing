@@ -47,7 +47,7 @@
                 <table>
                     <tr class="list">
                         <th>Beschikbaar</th>
-                        <th>Doel</th>
+                        <th>beperking</th>
                         <th>Organisatie</th>
                         <th>Aanmeldingen</th>
                         <th>Doelgroep</th>
@@ -56,10 +56,10 @@
                     </tr>
                     {% for onderzoek in onderzoeken %}
                         <tr>
-                            <td>{{ onderzoek.beschikbaar }}</td>
-                            <td>{{ onderzoek.type_beperking_id }} {% if onderzoek.beperking_id is not none %}
-                                {{ onderzoek.beperking_id }} {% endif %}</td>
-                            <td>{{ onderzoek.organisatie_id }} </td>
+                            <td>{% if onderzoek.beschikbaar %} beschikbaar {% else %} onbeschikbaar {% endif %}</td>
+                            <td>{{ onderzoek.type_beperking_naam }} {% if onderzoek.beperking_id is not none %}
+                                {{ onderzoek.beperking_naam }} {% endif %}</td>
+                            <td>{{ onderzoek.organisatie_naam }} </td>
                             <td>{{ onderzoek.telefoonnummer }}</td>
                             <td>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</td>
                         </tr>

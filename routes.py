@@ -1,6 +1,7 @@
 from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint
 from werkzeug.exceptions import abort
+from queries import get_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -13,9 +14,36 @@ def main_routes(app):
 def dashboard():
     db = get_db()
     cursor = db.cursor()
+
+    #everything from users/onderzoeken table
     ervaringsdeskundigen = cursor.execute("SELECT * FROM users WHERE is_mod = 0").fetchall()
     onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
-    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen, onderzoeken=onderzoeken)
+
+    onderzoeken_with_details = []
+    #loop through all the onderzoeken
+    #convert the onderzoek in a dict since you cannot update a row
+    #Use the onderzoek id to get the correct beperking and type_beperking
+    #If there is data "update" the dict otherwise "N/A"
+    #Create new list with updated details
+    for onderzoek in onderzoeken:
+        onderzoek_dict = dict(onderzoek)
+        onderzoek_details = get_onderzoek_details(cursor, onderzoek['id'])
+        print(onderzoek_details)
+
+        if onderzoek_details:
+            onderzoek_dict.update({
+                'beperking_naam': onderzoek_details.get('beperking_naam', 'N/A'),
+                'beperking_beschrijving': onderzoek_details.get('beperking_beschrijving', 'N/A'),
+                'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
+                'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
+                'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
+                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A')
+            })
+
+
+            onderzoeken_with_details.append(onderzoek_dict)
+
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen, onderzoeken=onderzoeken_with_details)
 
 @beheerder.route("/overview")
 def overview():
