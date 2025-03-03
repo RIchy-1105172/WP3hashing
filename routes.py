@@ -37,7 +37,9 @@ def dashboard():
                 'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
                 'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
                 'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
-                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A')
+                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
+                'status': onderzoek_details.get('status', 'N/A'),
+                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
             })
 
 

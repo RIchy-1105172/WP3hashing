@@ -1,27 +1,26 @@
 [
     {
-        "id": 1,
-        "name": "In uitvoering",
-        "beschrijving": "Het onderzoek is momenteel bezig."
-    },
-    {
-        "id": 2,
-        "name": "Voltooid",
-        "beschrijving": "Het onderzoek is afgerond."
-    },
-    {
-        "id": 3,
         "name": "Gepland",
         "beschrijving": "Het onderzoek is gepland, maar nog niet gestart."
     },
     {
-        "id": 4,
-        "name": "Geannuleerd",
-        "beschrijving": "Het onderzoek is geannuleerd."
+        "name": "In uitvoering",
+        "beschrijving": "Het onderzoek is momenteel bezig."
     },
     {
-        "id": 5,
         "name": "Onder revisie",
         "beschrijving": "Het onderzoek wordt momenteel herzien."
+    },
+    {
+        "name": "Validatie",
+        "beschrijving": "Het onderzoek wacht op goedkeuring of afkeuring."
+    },
+    {
+        "name": "Voltooid",
+        "beschrijving": "Het onderzoek is afgerond."
+    },
+    {
+        "name": "Geannuleerd",
+        "beschrijving": "Het onderzoek is geannuleerd."
     }
 ]

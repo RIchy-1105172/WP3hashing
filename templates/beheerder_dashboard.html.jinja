@@ -51,6 +51,8 @@
                         <th>Organisatie</th>
                         <th>Aanmeldingen</th>
                         <th>Doelgroep</th>
+                        <th>status</th>
+                        <th>goedkeuring</th>
                         <th>Details</th>
 
                     </tr>
@@ -62,6 +64,8 @@
                             <td>{{ onderzoek.organisatie_naam }} </td>
                             <td>{{ onderzoek.telefoonnummer }}</td>
                             <td>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</td>
+                            <td>{{ onderzoek.status }}</td>
+                            <td>{% if onderzoek.status_onderzoek_id == 4 %}goedkeuren / afkeuren{% endif %}</td>
                         </tr>
                     {% endfor %}
 
