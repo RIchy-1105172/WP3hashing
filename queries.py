@@ -25,7 +25,7 @@ def get_onderzoek_details(cursor, onderzoek_id):
 
 def get_ervaringdeskundige_details(cursor, user_id):
     query = '''
-        SELECT e.*, u.*, b.*, ib.name as intensiteit
+        SELECT e.*, u.*, b.*, ib.name as beperking_intensiteit, b.naam as beperking_naam
         FROM ervaringsdeskundigen e
         LEFT JOIN users u ON e.user_id = u.id
         LEFT JOIN ervaringsdeskundige_beperkingen eb ON e.id = eb.ervaringsdeskundige_id
@@ -36,7 +36,7 @@ def get_ervaringdeskundige_details(cursor, user_id):
 
     cursor.execute(query, (user_id,))
     row = cursor.fetchone()
-    print(dict(row))
+    print("Raw Query Result:", dict(row))
 
     if row:
         return dict(row)

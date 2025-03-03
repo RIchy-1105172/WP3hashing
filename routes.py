@@ -50,7 +50,8 @@ def dashboard():
         ervaringsdeskundige_details = get_ervaringdeskundige_details(cursor, ervaringsdeskundige['id'])
         if ervaringsdeskundige_details:
             ervaringsdeskundige_dict.update({
-                'intensiteit': ervaringsdeskundige_details.get('intensiteit', 'N/A'),
+                'beperking_intensiteit': ervaringsdeskundige_details.get('beperking_intensiteit', 'N/A'),
+                'beperking_naam': ervaringsdeskundige_details.get('beperking_naam', 'N/A'),
             })
         print(ervaringsdeskundige_details)
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
