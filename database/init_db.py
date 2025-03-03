@@ -149,26 +149,6 @@ def create_type_onderzoek_table(cursor):
         )
     ''')
 
-def create_onderzoek_table(cursor):
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS onderzoeken (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            beschikbaar BOOLEAN DEFAULT 0,
-            beschrijving TEXT,
-            datum_vanaf DATE DEFAULT CURRENT_TIMESTAMP,
-            datum_tot DATE,
-            locatie TEXT,
-            met_beloning BOOLEAN DEFAULT 0,
-            beloning TEXT,
-            doelgroep_leeftijd_van INTEGER, 
-            doelgroep_leeftijd_tot INTEGER,
-            status_onderzoek_id INTEGER,
-            type_onderzoek_id INTEGER,
-            FOREIGN KEY (status_onderzoek_id) REFERENCES status_onderzoek(id),
-            FOREIGN KEY (type_onderzoek_id) REFERENCES type_onderzoek(id)
-        )
-    ''')
-
 def create_organisatie_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS organisaties (
@@ -180,6 +160,32 @@ def create_organisatie_table(cursor):
             email TEXT,
             telefoonnummer INTEGER,
             overige_details TEXT
+        )
+    ''')
+
+def create_onderzoek_table(cursor):
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS onderzoeken (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            organisatie_id INTEGER NOT NULL UNIQUE,
+            beschikbaar BOOLEAN DEFAULT 0,
+            beschrijving TEXT,
+            datum_vanaf DATE DEFAULT CURRENT_TIMESTAMP,
+            datum_tot DATE,
+            locatie TEXT,
+            met_beloning BOOLEAN DEFAULT 0,
+            beloning TEXT,
+            type_beperking_id INTEGER NOT NULL,
+            beperking_id INTEGER,
+            doelgroep_leeftijd_van INTEGER, 
+            doelgroep_leeftijd_tot INTEGER,
+            status_onderzoek_id INTEGER,
+            type_onderzoek_id INTEGER,
+            FOREIGN KEY (organisatie_id) REFERENCES organisaties(id)
+            FOREIGN KEY (type_beperking_id) REFERENCES type_beperking(id)
+            FOREIGN KEY (beperking_id) REFERENCES beperking(id)
+            FOREIGN KEY (status_onderzoek_id) REFERENCES status_onderzoek(id),
+            FOREIGN KEY (type_onderzoek_id) REFERENCES type_onderzoek(id)
         )
     ''')
 

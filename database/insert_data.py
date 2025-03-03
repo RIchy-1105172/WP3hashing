@@ -137,15 +137,16 @@ def insert_onderzoek():
     data = load_data_json(onderzoek_json)
 
     query = '''
-        INSERT INTO onderzoeken (beschikbaar, beschrijving, datum_vanaf, datum_tot, locatie, met_beloning, beloning,
-                                 doelgroep_leeftijd_van, doelgroep_leeftijd_tot, status_onderzoek_id, type_onderzoek_id)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO onderzoeken (organisatie_id, beschikbaar, beschrijving, datum_vanaf, datum_tot, locatie, met_beloning, beloning, beperking_id,
+                                 type_beperking_id, doelgroep_leeftijd_van, doelgroep_leeftijd_tot, status_onderzoek_id, type_onderzoek_id)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     '''
 
     for onderzoek in data:
         cursor.execute(query, (
+            onderzoek['organisatie_id'],
             onderzoek['beschikbaar'], onderzoek['beschrijving'], onderzoek['datum_vanaf'], onderzoek['datum_tot'],
-            onderzoek['locatie'], onderzoek['met_beloning'], onderzoek['beloning'], onderzoek['doelgroep_leeftijd_van'],
+            onderzoek['locatie'], onderzoek['met_beloning'], onderzoek['beloning'], onderzoek['beperking_id'], onderzoek['type_beperking_id'], onderzoek['doelgroep_leeftijd_van'],
             onderzoek['doelgroep_leeftijd_tot'], onderzoek['status_onderzoek_id'], onderzoek['type_onderzoek_id']))
 
 

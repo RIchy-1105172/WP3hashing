@@ -1,5 +1,6 @@
 [
     {
+        "organisatie_id": 1,
         "beschikbaar": true,
         "beschrijving": "Onderzoek naar de effecten van meditatie op stressniveaus.",
         "datum_vanaf": "2025-01-01",
@@ -7,12 +8,15 @@
         "locatie": "Rotterdam",
         "met_beloning": true,
         "beloning": "Cadeaubon",
+        "type_beperking_id": 1,
+        "beperking_id": 2,
         "doelgroep_leeftijd_van": 18,
         "doelgroep_leeftijd_tot": 65,
         "status_onderzoek_id": 1,
         "type_onderzoek_id": 2
     },
     {
+        "organisatie_id": 2,
         "beschikbaar": false,
         "beschrijving": "Studie naar eetgewoonten en hun invloed op de gezondheid.",
         "datum_vanaf": "2024-05-15",
@@ -20,12 +24,15 @@
         "locatie": "Amsterdam",
         "met_beloning": false,
         "beloning": null,
+        "type_beperking_id": 2,
+        "beperking_id": 4,
         "doelgroep_leeftijd_van": 25,
         "doelgroep_leeftijd_tot": 50,
         "status_onderzoek_id": 2,
         "type_onderzoek_id": 1
     },
     {
+        "organisatie_id": 3,
         "beschikbaar": true,
         "beschrijving": "Analyse van werktevredenheid in verschillende sectoren.",
         "datum_vanaf": "2025-03-01",
@@ -33,12 +40,15 @@
         "locatie": "Den Haag",
         "met_beloning": true,
         "beloning": "Geldbedrag",
+        "type_beperking_id": 3,
+        "beperking_id": 8,
         "doelgroep_leeftijd_van": 21,
         "doelgroep_leeftijd_tot": 55,
         "status_onderzoek_id": 3,
         "type_onderzoek_id": 3
     },
     {
+        "organisatie_id": 4,
         "beschikbaar": true,
         "beschrijving": "Onderzoek naar de impact van sociale media op zelfbeeld.",
         "datum_vanaf": "2025-02-01",
@@ -46,12 +56,15 @@
         "locatie": "Utrecht",
         "met_beloning": false,
         "beloning": null,
+        "type_beperking_id": 4,
+        "beperking_id": 17,
         "doelgroep_leeftijd_van": 15,
         "doelgroep_leeftijd_tot": 30,
         "status_onderzoek_id": 1,
         "type_onderzoek_id": 4
     },
     {
+        "organisatie_id": 5,
         "beschikbaar": false,
         "beschrijving": "Effect van lichaamsbeweging op de mentale gezondheid bij ouderen.",
         "datum_vanaf": "2024-09-01",
@@ -59,6 +72,8 @@
         "locatie": "Eindhoven",
         "met_beloning": true,
         "beloning": "Sportabonnement",
+        "type_beperking_id": 3,
+        "beperking_id": 9,
         "doelgroep_leeftijd_van": 60,
         "doelgroep_leeftijd_tot": 80,
         "status_onderzoek_id": 2,

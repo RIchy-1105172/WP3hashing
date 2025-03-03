@@ -13,9 +13,9 @@ def main_routes(app):
 def dashboard():
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM users")
-    ervaringsdeskundigen = cursor.fetchall()
-    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen)
+    ervaringsdeskundigen = cursor.execute("SELECT * FROM users WHERE is_mod = 0").fetchall()
+    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundigen, onderzoeken=onderzoeken)
 
 @beheerder.route("/overview")
 def overview():

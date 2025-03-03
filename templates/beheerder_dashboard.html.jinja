@@ -46,20 +46,22 @@
 
                 <table>
                     <tr class="list">
-                        <th>Onderzoek</th>
+                        <th>Beschikbaar</th>
+                        <th>Doel</th>
                         <th>Organisatie</th>
                         <th>Aanmeldingen</th>
-                        <th>Tijd</th>
+                        <th>Doelgroep</th>
                         <th>Details</th>
 
                     </tr>
-                    {% for persoon in ervaringsdeskundigen %}
+                    {% for onderzoek in onderzoeken %}
                         <tr>
-                            <td>{{ persoon.achternaam }}</td>
-                            <td>{{ persoon.voornaam }} </td>
-
-                            <td>{{ persoon.telefoonnummer }}</td>
-                            <td>{{ persoon.type_beperking }}</td>
+                            <td>{{ onderzoek.beschikbaar }}</td>
+                            <td>{{ onderzoek.type_beperking_id }} {% if onderzoek.beperking_id is not none %}
+                                {{ onderzoek.beperking_id }} {% endif %}</td>
+                            <td>{{ onderzoek.organisatie_id }} </td>
+                            <td>{{ onderzoek.telefoonnummer }}</td>
+                            <td>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</td>
                         </tr>
                     {% endfor %}
 
