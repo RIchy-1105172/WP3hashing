@@ -32,5 +32,9 @@ def overview():
 def login():
     return render_template('loginpage.html')
 
+@app.route('/logout', methods=['GET', 'POST'])
+def logout():
+    return redirect('/login')
+
 if __name__ == '__main__':
     app.run(debug=True)
