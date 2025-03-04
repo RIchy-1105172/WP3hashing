@@ -3,6 +3,12 @@
 <head>
     <title>Uitlogpagina</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <script>
+        function redirectToLogin(event) {
+            event.preventDefault();
+            window.location.href = "/login";
+        }
+    </script>
 </head>
 
 <body>
@@ -11,7 +17,7 @@
     <h1>UITLOGGEN</h1>
 
     <div class="gegevens">
-        <form method="POST" action="/logout">
+        <form method="POST" action="/logout" onsubmit="redirectToLogin(event)">
             <p>Weet je zeker dat je wilt uitloggen?</p>
             <div class="inputbutton">
                 <button type="submit" class="logoutbutton">UITLOGGEN</button>
