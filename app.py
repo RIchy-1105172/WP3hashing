@@ -35,6 +35,14 @@ def profile_list():
     ervaringsdeskundigen = cursor.fetchall()
     return render_template('profile_list.html', ervaringsdeskundigen=ervaringsdeskundigen)
 
+@app.route('/personal_profile', methods=['GET', 'POST'])
+def personal_profile():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('personal_profile.html', ervaringsdeskundigen=ervaringsdeskundigen)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
