@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <title>Uitlogpagina</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <script>
+        function redirectToLogin(event) {
+            event.preventDefault();
+            window.location.href = "/login";
+        }
+    </script>
+</head>
+
+<body>
+<div class="center">
+    <img class="logo" alt="" src="/static/images/logo_accessibility.jpg">
+    <h1>UITLOGGEN</h1>
+
+    <div class="gegevens">
+        <form method="POST" action="/logout" onsubmit="redirectToLogin(event)">
+            <h2>Weet je zeker dat je wilt uitloggen?</h2>
+            <div class="inputbutton">
+                <button type="submit" class="logoutbutton">UITLOGGEN</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
