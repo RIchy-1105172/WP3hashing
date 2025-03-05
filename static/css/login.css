@@ -86,7 +86,7 @@ input::placeholder {
     justify-content: center;
 }
 
-.loginbutton {
+.loginbutton, .logoutbutton {
     background-color: #1925A3;
     color: white;
     font-weight: 900;
@@ -101,6 +101,14 @@ input::placeholder {
     font-family: "Arial Black", serif;
 }
 
-.loginbutton:hover {
+.loginbutton {
+    background-color: #1925A3;
+}
+
+.logoutbutton {
+    background-color: #d9534f;
+}
+
+.loginbutton, .logoutbutton:hover {
     opacity: 0.8;
 }

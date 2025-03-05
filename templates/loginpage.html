@@ -1,26 +1,23 @@
 <html lang="nl">
 <head>
     <title>Inlogpagina</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
-
 
 <body>
 <div class="center">
     <img class="logo" alt="" src="/static/images/logo_accessibility.jpg">
     <h1>INLOGGEN</h1>
 
-
     <div class="gegevens">
-        <form method="POST" action="/login">
+        <form id="loginForm">
             <div class="inputbox">
-                <input type="email" name="login" class="email" placeholder="emailadres" required>
+                <input type="email" name="email" id="email" class="email" placeholder="emailadres" required>
                 <label for=""><ion-icon name="person-outline" aria-hidden="true"></ion-icon>Emailadres</label>
             </div>
 
             <div class="inputbox">
-                <input type="password" name="password" class="password" placeholder="wachtwoord" required>
+                <input type="password" name="password" id="password" class="password" placeholder="wachtwoord" required>
                 <label for=""><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>Wachtwoord</label>
             </div>
 
@@ -28,10 +25,32 @@
                 <button type="submit" class="loginbutton">INLOGGEN</button>
             </div>
         </form>
+        <div id="message"></div>
     </div>
 </div>
 
 <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("/login", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("message").innerText = data.message;
+        if (data.success) {
+            window.location.href = "/dashboard";
+        }
+    })
+    .catch(error => console.error("Error:", error));
+});
+</script>
 </body>
 </html>
