@@ -1,16 +1,78 @@
-from database import get_db  # Import from database.py
-from flask import render_template, request, redirect, url_for, flash
+from database.db import get_db  # Import from db.py
+from flask import render_template, request, redirect, url_for, flash, Blueprint
 from werkzeug.exceptions import abort
+from queries import get_onderzoek_details, get_ervaringdeskundige_details
+
+beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
 def main_routes(app):
     @app.route('/')
     def index():
         return "index"
 
-def beheerder_routes(app):
-    @app.route("/beheerder")
-    def home():
-        return render_template('beheerder_dashboard.html.jinja')
+@beheerder.route("/dashboard")
+def dashboard():
+    db = get_db()
+    cursor = db.cursor()
+
+    #everything from users/onderzoeken table
+    ervaringsdeskundigen = cursor.execute("SELECT * FROM ervaringsdeskundigen").fetchall()
+    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+
+    onderzoeken_with_details = []
+    #loop through all the onderzoeken
+    #convert the onderzoek in a dict since you cannot update a row
+    #Use the onderzoek id to get the correct beperking and type_beperking
+    #If there is data "update" the dict otherwise "N/A"
+    #Create new list with updated details
+    for onderzoek in onderzoeken:
+        onderzoek_dict = dict(onderzoek)
+        onderzoek_details = get_onderzoek_details(cursor, onderzoek['id'])
+
+        if onderzoek_details:
+            onderzoek_dict.update({
+                'beperking_naam': onderzoek_details.get('beperking_naam', 'N/A'),
+                'beperking_beschrijving': onderzoek_details.get('beperking_beschrijving', 'N/A'),
+                'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
+                'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
+                'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
+                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
+                'status': onderzoek_details.get('status', 'N/A'),
+                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
+            })
+
+
+            onderzoeken_with_details.append(onderzoek_dict)
+
+    ervaringsdeskundige_with_details = []
+    for ervaringsdeskundige in ervaringsdeskundigen:
+        ervaringsdeskundige_dict = dict(ervaringsdeskundige)
+        ervaringsdeskundige_details = get_ervaringdeskundige_details(cursor, ervaringsdeskundige['id'])
+        if ervaringsdeskundige_details:
+            ervaringsdeskundige_dict.update({
+                'beperking_intensiteit': ervaringsdeskundige_details.get('beperking_intensiteit', 'N/A'),
+                'beperking_naam': ervaringsdeskundige_details.get('beperking_naam', 'N/A'),
+            })
+        print(ervaringsdeskundige_details)
+        ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
+
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details)
+
+@beheerder.route("/overview")
+def overview():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('beheerder_overview.html.jinja', ervaringsdeskundigen = ervaringsdeskundigen)
+
+@beheerder.route("/profile/<int:user_id>")
+def profile(user_id):
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen WHERE id = ?", (user_id,))
+    user_id = cursor.fetchone()
+    return render_template('beheerder_profile.html.jinja', user=user_id)
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])
@@ -70,3 +132,11 @@ def ervaringsdeskundige_routes(app):
                     flash(f"Error saving data: {e}", "error")
 
         return render_template('ervaringsdeskundige.html')
+
+def onderzoek(app):
+
+    @app.route("onderzoek", methods=['GET', 'POST'])
+    def onderzoek():
+        return render_template('onderzoek.html.jinja')
+
+

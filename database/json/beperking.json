@@ -1,0 +1,127 @@
+[
+  {
+    "naam": "Doof",
+    "beschrijving": "Een toestand waarbij iemand geen geluid kan waarnemen.",
+    "type_beperking_id": 1
+  },
+  {
+    "naam": "Slechthorend",
+    "beschrijving": "Een toestand waarbij iemand een verminderd gehoorvermogen heeft.",
+    "type_beperking_id": 1
+  },
+  {
+    "naam": "Doofblind",
+    "beschrijving": "Een combinatie van zowel doofheid als blindheid.",
+    "type_beperking_id": 1
+  },
+  {
+    "naam": "Blind",
+    "beschrijving": "Een toestand waarbij iemand niets kan zien.",
+    "type_beperking_id": 2
+  },
+  {
+    "naam": "Slechtziend",
+    "beschrijving": "Een toestand waarbij iemand een verminderd zicht heeft.",
+    "type_beperking_id": 2
+  },
+  {
+    "naam": "Kleurenblind",
+    "beschrijving": "Een aandoening waarbij iemand kleuren niet goed kan onderscheiden.",
+    "type_beperking_id": 2
+  },
+  {
+    "naam": "Doofblind",
+    "beschrijving": "Een combinatie van zowel doofheid als blindheid.",
+    "type_beperking_id": 2
+  },
+  {
+    "naam": "Amputatie en mismaaktheid",
+    "beschrijving": "Een toestand waarbij iemand een of meer ledematen mist of misvormd zijn.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Artritus",
+    "beschrijving": "Een aandoening die ontsteking van de gewrichten veroorzaakt.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Fibromyalgie",
+    "beschrijving": "Een chronische aandoening die spierpijn en vermoeidheid veroorzaakt.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Reuma",
+    "beschrijving": "Een aandoening die pijn en ontsteking in de gewrichten veroorzaakt.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Verminderde handvaardigheid",
+    "beschrijving": "Een toestand waarbij iemand moeite heeft met het gebruik van hun handen.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Spierdystrofie",
+    "beschrijving": "Een groep genetische aandoeningen die spierzwakte en verlies van spiermassa veroorzaken.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "RSI",
+    "beschrijving": "Een aandoening die ontstaat door repetitieve bewegingen en overbelasting van spieren en pezen.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Tremor en Spasmen",
+    "beschrijving": "Onwillekeurige bewegingen van de spieren die schudden of samentrekken veroorzaken.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "Quadriplegie of tetraplegie",
+    "beschrijving": "Verlamming van alle vier de ledematen.",
+    "type_beperking_id": 3
+  },
+  {
+    "naam": "ADHD",
+    "beschrijving": "Een aandoening die wordt gekenmerkt door aandachtsproblemen, hyperactiviteit en impulsiviteit.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Autisme",
+    "beschrijving": "Een ontwikkelingsstoornis die communicatie- en interactieproblemen veroorzaakt.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Dyslexie",
+    "beschrijving": "Een leerstoornis die wordt gekenmerkt door problemen met lezen en schrijven.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Dyscalculie",
+    "beschrijving": "Een leerstoornis die wordt gekenmerkt door problemen met rekenen en wiskunde.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Leerstoornis",
+    "beschrijving": "Een algemene term voor verschillende stoornissen die invloed hebben op het leren.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Geheugen beperking",
+    "beschrijving": "Een aandoening die het vermogen om informatie te onthouden beïnvloedt.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Multiple Sclerose",
+    "beschrijving": "Een chronische aandoening die het centrale zenuwstelsel aantast.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Epilepsie",
+    "beschrijving": "Een neurologische aandoening die aanvallen veroorzaakt.",
+    "type_beperking_id": 4
+  },
+  {
+    "naam": "Migraine",
+    "beschrijving": "Een aandoening die ernstige hoofdpijn en andere symptomen veroorzaakt.",
+    "type_beperking_id": 4
+  }
+]

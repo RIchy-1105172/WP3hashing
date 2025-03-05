@@ -1,0 +1,62 @@
+[
+    {
+        "voornaam": "Sophie",
+        "achternaam": "de Boer",
+        "telefoonnummer": "0612345678",
+        "email": "sophie.deboer@example.com"
+    },
+    {
+        "voornaam": "Lars",
+        "achternaam": "Jansen",
+        "telefoonnummer": "0612345679",
+        "email": "lars.jansen@example.com"
+    },
+    {
+        "voornaam": "Emma",
+        "achternaam": "Visser",
+        "telefoonnummer": "0612345680",
+        "email": "emma.visser@example.com"
+    },
+    {
+        "voornaam": "Noah",
+        "achternaam": "Bakker",
+        "telefoonnummer": "0612345681",
+        "email": "noah.bakker@example.com"
+    },
+    {
+        "voornaam": "Fleur",
+        "achternaam": "Smit",
+        "telefoonnummer": "0612345682",
+        "email": "fleur.smit@example.com"
+    },
+    {
+        "voornaam": "Milan",
+        "achternaam": "Willems",
+        "telefoonnummer": "0612345683",
+        "email": "milan.willems@example.com"
+    },
+    {
+        "voornaam": "Sanne",
+        "achternaam": "van Dijk",
+        "telefoonnummer": "0612345684",
+        "email": "sanne.vandijk@example.com"
+    },
+    {
+        "voornaam": "Daan",
+        "achternaam": "de Graaf",
+        "telefoonnummer": "0612345685",
+        "email": "daan.degraaf@example.com"
+    },
+    {
+        "voornaam": "Tess",
+        "achternaam": "van den Berg",
+        "telefoonnummer": "0612345686",
+        "email": "tess.vandenberg@example.com"
+    },
+    {
+        "voornaam": "Jesse",
+        "achternaam": "de Vries",
+        "telefoonnummer": "0612345687",
+        "email": "jesse.devries@example.com"
+    }
+]

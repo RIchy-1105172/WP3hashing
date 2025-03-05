@@ -1,0 +1,60 @@
+[
+  {
+    "user_id": 7,
+    "gebruikte_hulpmiddelen": "Rolstoel, Stok",
+    "kort_voorstellen": "Hallo, ik ben Elliea, een ervaringsdeskundige met mobiliteitsbeperkingen.",
+    "bijzonderheden": "Gevoelig voor geluid",
+    "akkoord_met_voorwaarden": true,
+    "heeft_toezichthouder": false,
+    "naam_voogd_of_toezichthouder": null,
+    "emailadres_voogd_of_toezichthouder": null,
+    "telefoonnummer_voogd_of_toezichthouder": null,
+    "voorkeur_benadering": "Telefonisch",
+    "type_onderzoek": "Enquête",
+    "bijzonderheden_beschikbaarheid": "Beschikbaar in de middag"
+  },
+  {
+        "user_id": 8,
+
+    "gebruikte_hulpmiddelen": "Gehoorapparaat",
+    "kort_voorstellen": "Ik ben frankl, ervaringsdeskundige met een auditieve beperking.",
+    "bijzonderheden": "Lichte slaapproblemen",
+    "akkoord_met_voorwaarden": true,
+    "heeft_toezichthouder": true,
+    "naam_voogd_of_toezichthouder": "Jan de Vries",
+    "emailadres_voogd_of_toezichthouder": "jan.devries@example.com",
+    "telefoonnummer_voogd_of_toezichthouder": "0612345678",
+    "voorkeur_benadering": "E-mail",
+    "type_onderzoek": "Interview",
+    "bijzonderheden_beschikbaarheid": "Beschikbaar in de ochtend"
+  },
+  {
+        "user_id": 9,
+
+    "gebruikte_hulpmiddelen": "Visueel hulpmiddel",
+    "kort_voorstellen": "Mijn naam is graceh, ervaringsdeskundige met visuele beperkingen.",
+    "bijzonderheden": "Specifieke dieetwensen",
+    "akkoord_met_voorwaarden": false,
+    "heeft_toezichthouder": false,
+    "naam_voogd_of_toezichthouder": null,
+    "emailadres_voogd_of_toezichthouder": null,
+    "telefoonnummer_voogd_of_toezichthouder": null,
+    "voorkeur_benadering": "Persoonlijk gesprek",
+    "type_onderzoek": "Focusgroep",
+    "bijzonderheden_beschikbaarheid": "Beschikbaar in de avond"
+  },
+  {
+        "user_id": 10,
+    "gebruikte_hulpmiddelen": "Rolstoel",
+    "kort_voorstellen": "Ik ben harryk, een ervaringsdeskundige met mobiliteitsbeperkingen.",
+    "bijzonderheden": "Kost tijd om zich te concentreren",
+    "akkoord_met_voorwaarden": true,
+    "heeft_toezichthouder": false,
+    "naam_voogd_of_toezichthouder": null,
+    "emailadres_voogd_of_toezichthouder": null,
+    "telefoonnummer_voogd_of_toezichthouder": null,
+    "voorkeur_benadering": "Video call",
+    "type_onderzoek": "Observatie",
+    "bijzonderheden_beschikbaarheid": "Beschikbaar in het weekend"
+  }
+]
