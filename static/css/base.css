@@ -138,3 +138,17 @@ footer nav ul {
     justify-content: space-around;
     gap: 1rem;
 }
+
+.menu {
+    display: flex;
+    align-items: center;
+}
+
+.logout {
+    color: red;
+    margin-top: 0.55vh;
+}
+
+.logout:hover {
+    opacity: 0.8;
+}
