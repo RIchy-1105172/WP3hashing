@@ -1,6 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+        .profile-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            max-width: 400px;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+        }
+        h2 {
+            margin: 10px 0;
+            color: #333;
+        }
+        p {
+            color: #777;
+        }
+        .social-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #3498db;
+            font-size: 20px;
+        }
+        .info-section {
+            margin-top: 15px;
+            text-align: left;
+        }
+        .info-section h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .info-section p {
+            color: #555;
+        }
+        .upload-section {
+            margin-top: 15px;
+        }
+    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile Page</title>
@@ -8,7 +58,20 @@
 </head>
 <body>
     <div class="profile-container">
-        <img class="profile-pic" src="profile.jpg" alt="Profile Picture">
+        <img id ="profile-pic" class="profile-pic" src="profile.jpg" alt="Profile Picture">
+        <p><input type="file" id="fileinput" accept="image/*"></p>
+        <script>
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            var file = event.target.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-pic').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
         <h2>NAME</h2>
         <p>Kort voorstellen:</p>
         <p>...</p>
@@ -21,7 +84,6 @@
             <p>type beperking:</p>
             <p>bijzonderheden:</p>
             <p>Type onderzoek:</p>
-    <p></p>
         </div>
 
             <h3>Contact</h3>
