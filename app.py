@@ -3,7 +3,6 @@ from routes import main_routes, beheerder, ervaringsdeskundige_routes
 from database.db import close_connection
 from flask import Flask, render_template, redirect, request, session, flash, g, jsonify, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
-from flask_session import Session
 
 app = Flask(__name__)
 app.secret_key = '7bb04475b3aca681950ae2110d410890dd9df44dcdfe6083c316f283b0e3f1f9'
@@ -24,12 +23,7 @@ DATABASE = 'database/database.db'
 #         db.row_factory = sqlite3.Row
 #     return db
 
-app.config['SESSION_TYPE'] = 'filesystem'
-app.config['SESSION_PERMANENT'] = False
-app.config['SESSION_USE_SIGNER'] = True
-app.config['SESSION_FILE_DIR'] = './flask_session'
-
-Session(app)
+app.secret_key = 'WP3'
 
 @app.route('/')
 def home():
