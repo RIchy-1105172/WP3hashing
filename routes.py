@@ -1,5 +1,5 @@
 from database.db import get_db  # Import from db.py
-from flask import render_template, request, redirect, url_for, flash, Blueprint
+from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
 from werkzeug.exceptions import abort
 from queries import get_onderzoek_details, get_ervaringdeskundige_details, get_deelname_onderzoek_details
 
@@ -12,6 +12,7 @@ def main_routes(app):
 
 @beheerder.route("/dashboard")
 def dashboard():
+    session['logged_in'] = True
     db = get_db()
     cursor = db.cursor()
 
@@ -69,6 +70,8 @@ def dashboard():
 
 @beheerder.route("/overview")
 def overview():
+    if session.get('logged_in'):
+        print(f'logged in')
     db = get_db()
     cursor = db.cursor()
     cursor.execute("SELECT * FROM ervaringsdeskundigen")
@@ -82,6 +85,24 @@ def profile(user_id):
     cursor.execute("SELECT * FROM ervaringsdeskundigen WHERE id = ?", (user_id,))
     user_id = cursor.fetchone()
     return render_template('beheerder_profile.html.jinja', user=user_id)
+
+@beheerder.route("/change_status/<int:onderzoek_id>", methods=['GET', 'POST'])
+def change_status(onderzoek_id):
+    new_status = request.json.get('status')
+    print(f'new status: {new_status}')
+    db = get_db()
+    cursor = db.cursor()
+
+    try:
+        cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
+        db.commit()
+        return jsonify(success=True)
+    except Exception as e:
+        db.rollback()
+        return jsonify(success=False, error=str(e))
+    finally:
+        cursor.close()
+
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])

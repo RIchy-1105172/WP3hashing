@@ -65,7 +65,10 @@
                             <td>{{ onderzoek.telefoonnummer }}</td>
                             <td>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</td>
                             <td>{{ onderzoek.status }}</td>
-                            <td>{% if onderzoek.status_onderzoek_id == 4 %}goedkeuren / afkeuren{% endif %}</td>
+                            <td>{% if onderzoek.status_onderzoek_id == 2 %}
+                                <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}">goedkeuren</button>
+                                <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}">afwijzen</button>
+                            {% endif %}</td>
                         </tr>
                     {% endfor %}
 
