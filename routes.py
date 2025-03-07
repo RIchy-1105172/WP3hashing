@@ -1,7 +1,7 @@
 from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint
 from werkzeug.exceptions import abort
-from queries import get_onderzoek_details, get_ervaringdeskundige_details
+from queries import get_onderzoek_details, get_ervaringdeskundige_details, get_deelname_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -18,6 +18,16 @@ def dashboard():
     #everything from users/onderzoeken table
     ervaringsdeskundigen = cursor.execute("SELECT * FROM ervaringsdeskundigen").fetchall()
     onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+    deelname_onderzoek = cursor.execute("SELECT * FROM deelname_onderzoek").fetchall()
+
+    for deelnemer in deelname_onderzoek:
+        deelname_details = get_deelname_onderzoek_details(cursor, deelnemer['deelname_id'])
+        print(f'deelnemer {deelname_details['username']}: {deelname_details}')
+
+    onderzoek_deelname = cursor.execute("SELECT * FROM deelname_onderzoek WHERE onderzoek_id = 2").fetchall()
+    for deelnemer in onderzoek_deelname:
+        print(f'onderzoek {deelnemer['onderzoek_id']}: {deelnemer['deelname_id']}')
+
 
     onderzoeken_with_details = []
     #loop through all the onderzoeken
@@ -53,7 +63,6 @@ def dashboard():
                 'beperking_intensiteit': ervaringsdeskundige_details.get('beperking_intensiteit', 'N/A'),
                 'beperking_naam': ervaringsdeskundige_details.get('beperking_naam', 'N/A'),
             })
-        print(ervaringsdeskundige_details)
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
 
     return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details)
