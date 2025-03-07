@@ -49,6 +49,15 @@ def drop_tables(cursor):
     cursor.execute('DROP TABLE IF EXISTS contactpersoon')
     cursor.execute('DROP TABLE IF EXISTS contactpersoon_organisatie')
 
+def create_status_onderzoek_table(cursor):
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS status_onderzoek (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL UNIQUE,
+            beschrijving TEXT
+        )
+    ''')
+
 def create_user_table(cursor):
     # elk account heeft deze basis
     # ervaringsdeskundige krijgen extra informatie bij de "ervaringsdeskundige" tabel
@@ -66,8 +75,10 @@ def create_user_table(cursor):
         geslacht TEXT,
         telefoonnummer TEXT,
         geboortedatum DATE,
+        user_status INTEGER,
         is_mod BOOLEAN DEFAULT 0,
-        is_admin BOOLEAN DEFAULT 0
+        is_admin BOOLEAN DEFAULT 0,
+        FOREIGN KEY (user_status) REFERENCES status_onderzoek(user_id)
     )
     ''')
 
@@ -130,15 +141,6 @@ def create_ervaringsdeskundige_beperking_table(cursor):
         FOREIGN KEY (ervaringsdeskundige_id) REFERENCES ervaringsdeskundige (id),
         FOREIGN KEY (beperking_id) REFERENCES beperking(id),
         FOREIGN KEY (intensiteit_beperking_id) REFERENCES intensiteit_beperking(id)
-        )
-    ''')
-
-def create_status_onderzoek_table(cursor):
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS status_onderzoek (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL UNIQUE,
-            beschrijving TEXT
         )
     ''')
 

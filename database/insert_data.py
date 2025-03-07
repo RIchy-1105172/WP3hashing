@@ -36,15 +36,15 @@ def insert_users():
     data = load_data_json(users_json)
 
     query = '''
-        INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, is_mod, is_admin
-        ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, user_status, is_mod, is_admin
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
     '''
 
     for user in data:
         cursor.execute(query, (
             user['username'], user['email'], user['password'], user['voornaam'],
             user['achternaam'], user['postcode'], user['geslacht'],
-            user['telefoonnummer'], user['geboortedatum'], user['is_mod'], user['is_admin']))
+            user['telefoonnummer'], user['geboortedatum'],user['user_status'], user['is_mod'], user['is_admin']))
 
 
 def insert_type_beperking():
