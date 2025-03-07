@@ -1,8 +1,9 @@
 import sqlite3
 from routes import main_routes, beheerder, ervaringsdeskundige_routes
 from database.db import close_connection
-from flask import Flask, render_template, redirect, request, session, flash, g, jsonify
+from flask import Flask, render_template, redirect, request, session, flash, g, jsonify, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
+from flask_session import Session
 
 app = Flask(__name__)
 app.secret_key = '7bb04475b3aca681950ae2110d410890dd9df44dcdfe6083c316f283b0e3f1f9'
@@ -23,6 +24,18 @@ DATABASE = 'database/database.db'
 #         db.row_factory = sqlite3.Row
 #     return db
 
+app.config['SESSION_TYPE'] = 'filesystem'
+app.config['SESSION_PERMANENT'] = False
+app.config['SESSION_USE_SIGNER'] = True
+app.config['SESSION_FILE_DIR'] = './flask_session'
+
+Session(app)
+
+@app.route('/')
+def home():
+    if 'username' in session:
+        return f"Welcome {session['username']}"
+    return "You are not logged in. <a href='/login'>Login to your account</a>"
 
 def get_db():
     db = sqlite3.connect(DATABASE)
@@ -84,6 +97,7 @@ def login():
 
 @app.route('/logout', methods=['GET', 'POST'])
 def logout():
+    session.pop('user_id', None)
     return render_template('logoutpage.html')
 
 if __name__ == '__main__':
