@@ -21,6 +21,7 @@ def init_db():
         create_type_onderzoek_table(cursor)
         create_onderzoek_table(cursor)
         create_organisatie_table(cursor)
+        create_deelname_onderzoek_table(cursor)
         create_contactpersoon_table(cursor)
         create_contactpersoon_organisatie_table(cursor)
 
@@ -44,6 +45,7 @@ def drop_tables(cursor):
     cursor.execute('DROP TABLE IF EXISTS type_onderzoek')
     cursor.execute('DROP TABLE IF EXISTS onderzoeken')
     cursor.execute('DROP TABLE IF EXISTS organisaties')
+    cursor.execute('DROP TABLE IF EXISTS deelname_onderzoek')
     cursor.execute('DROP TABLE IF EXISTS contactpersoon')
     cursor.execute('DROP TABLE IF EXISTS contactpersoon_organisatie')
 
@@ -188,6 +190,18 @@ def create_onderzoek_table(cursor):
             FOREIGN KEY (type_onderzoek_id) REFERENCES type_onderzoek(id)
         )
     ''')
+
+def create_deelname_onderzoek_table(cursor):
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS deelname_onderzoek (
+    deelname_id INTEGER,
+    onderzoek_id INTEGER,
+    deelname_status INTEGER,
+    PRIMARY KEY (deelname_id, onderzoek_id)
+    FOREIGN KEY (deelname_id) REFERENCES users(id)
+    FOREIGN KEY (onderzoek_id) REFERENCES onderzoeken(id)
+    FOREIGN KEY (deelname_status) REFERENCES status_onderzoek(id)
+    )''')
 
 def create_contactpersoon_table(cursor):
     cursor.execute('''
