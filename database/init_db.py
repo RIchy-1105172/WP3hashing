@@ -171,7 +171,7 @@ def create_onderzoek_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS onderzoeken (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            organisatie_id INTEGER NOT NULL UNIQUE,
+            organisatie_id INTEGER,
             beschikbaar BOOLEAN DEFAULT 0,
             beschrijving TEXT,
             datum_vanaf DATE DEFAULT CURRENT_TIMESTAMP,
