@@ -13,18 +13,19 @@
         <form id="loginForm">
             <div class="inputbox">
                 <input type="email" name="email" id="email" class="email" placeholder="emailadres" required>
-                <label for=""><ion-icon name="person-outline" aria-hidden="true"></ion-icon>Emailadres</label>
+                <label for="email"><ion-icon name="person-outline" aria-hidden="true"></ion-icon>Emailadres</label>
             </div>
 
             <div class="inputbox">
                 <input type="password" name="password" id="password" class="password" placeholder="wachtwoord" required>
-                <label for=""><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>Wachtwoord</label>
+                <label for="password"><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>Wachtwoord</label>
             </div>
 
             <div class="inputbutton">
                 <button type="submit" class="loginbutton">INLOGGEN</button>
                 <a href="{{ url_for('register') }}">
                     <button type="button" class="registerbutton">REGISTREREN</button>
+                </a>
             </div>
         </form>
         <div id="message"></div>
