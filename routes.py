@@ -103,6 +103,11 @@ def change_status(onderzoek_id):
     finally:
         cursor.close()
 
+@beheerder.route("/onderzoek/<int:onderzoek_id>", methods=['GET', 'POST'])
+def onderzoek(onderzoek_id):
+    db = get_db()
+    cursor = db.cursor()
+    return render_template('onderzoek_profile.html.jinja')
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])
