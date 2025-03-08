@@ -5,19 +5,27 @@
     <table>
         <thead>
         <tr>
+            <th>username</th>
             <th>voornaam</th>
             <th>achternaam</th>
+            <th>telefoon</th>
+            <th>email</th>
             <th>Profile</th>
         </tr>
         </thead>
-        {% for beheerder in ervaringsdeskundigen %}
+        {% for user in users %}
             <tr>
-                <td>{{ beheerder.voornaam }}</td>
-                <td>{{ beheerder.achternaam }}</td>
-                <td><a href="profile/{{ beheerder.id }}">details</a></td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.voornaam }}</td>
+                <td>{{ user.achternaam }}</td>
+                <td>{{ user.telefoonnummer }}</td>
+                <td>{{ user.email }}</td>
+                <td><a href="profile/{{ user.id }}">details
+                    {% if user.is_admin == 1 %}*{% endif %}</a></td>
             </tr>
 
         {% endfor %}
     </table>
+    <p>* users are administrators</p>
 
 {% endblock %}

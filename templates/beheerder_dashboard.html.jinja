@@ -14,7 +14,7 @@
                 <p>Language</p>
                 <p>Language</p>
             </div>
-                        <div class="card-body">
+            <div class="card-body">
                 <h3>beperking</h3>
                 <p>Language</p>
                 <p>Language</p>
@@ -26,41 +26,42 @@
         <!-- Single row cards-->
         <h2>onderzoeken</h2>
         <div class="card-container">
-            {% for onderzoek in onderzoeken %}
-                <div class="card-body card-onderzoek">
-                    <div class="card-left">
-                        <h3>{{ onderzoek.beperking_naam }}</h3>
-                        <p>{{ onderzoek.beschrijving }}</p>
-                        <h6>{{ onderzoek.organisatie_naam }}</h6>
+                {% for onderzoek in onderzoeken %}
+                    <div class="card-body card-onderzoek">
+                        <div class="card-left">
+                            <h3>{{ onderzoek.beperking_naam }}</h3>
+                            <p>{{ onderzoek.beschrijving }}</p>
+                            <h6>{{ onderzoek.organisatie_naam }}</h6>
+                        </div>
+                        <div class="card-right">
+                            <a href="/beheerder/onderzoek/{{ onderzoek.id }}">details</a>
+                            <h5>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }} <i
+                                    class="fa-regular fa-user"></i></h5>
+                            <h5>
+                                {% if onderzoek.type_beperking_id == 1 %}
+                                    auditief <i class="fa-regular fa-file-audio"></i>
+                                {% elif onderzoek.type_beperking_id == 2 %}
+                                    visueel <i class="fa-regular fa-eye"></i>
+                                {% elif onderzoek.type_beperking_id == 3 %}
+                                    motorisch <i class="fa-regular fa-hand"></i>
+                                {% elif onderzoek.type_beperking_id == 4 %}
+                                    cognitief <i class="fa-regular fa-comment"></i>
+                                {% endif %}</h5>
+                            <h5>{{ onderzoek.locatie }}</h5>
+                            <h5>{{ onderzoek.datum_vanaf }} open</h5><h5>{{ onderzoek.datum_tot }} dicht</h5>
+                        </div>
+                        <div class="card-bottom">
+                            {% if onderzoek.status_onderzoek_id == 3 %}
+                                <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}">goedkeuren</button>
+                            {% endif %}
+                            <p>status: {{ onderzoek.status }}</p>
+                            {% if onderzoek.status_onderzoek_id == 3 %}
+                                <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}">afwijzen</button>
+                            {% endif %}
+                        </div>
                     </div>
-                    <div class="card-right">
-                        <button>details</button>
-                        <h5>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }} <i
-                                class="fa-regular fa-user"></i></h5>
-                        <h5>
-                            {% if onderzoek.type_beperking_id == 1 %}
-                                auditief <i class="fa-regular fa-file-audio"></i>
-                            {% elif onderzoek.type_beperking_id == 2 %}
-                                visueel <i class="fa-regular fa-eye"></i>
-                            {% elif onderzoek.type_beperking_id == 3 %}
-                                motorisch <i class="fa-regular fa-hand"></i>
-                            {% elif onderzoek.type_beperking_id == 4 %}
-                                cognitief <i class="fa-regular fa-comment"></i>
-                            {% endif %}</h5>
-                        <h5>{{ onderzoek.locatie }}</h5>
-                    </div>
-                    <div class="card-bottom">
-                        {% if onderzoek.status_onderzoek_id == 3 %}
-                            <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}">goedkeuren</button>
-                        {% endif %}
-                        <p>status: {{ onderzoek.status }}</p>
-                        {% if onderzoek.status_onderzoek_id == 3 %}
-                            <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}">afwijzen</button>
-                        {% endif %}
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
+                {% endfor %}
+            </div>
     </section>
     <section>
         <h2>ervaringsdeskundige</h2>
@@ -76,7 +77,8 @@
                         <button>details</button>
                     </div>
                     <div class="card-bottom">
-                        <p>{{ persoon.telefoonnummer }} {{ persoon.email }}</p>
+                        <p>{{ persoon.telefoonnummer }}</p>
+                        <p>{{ persoon.email }}</p>
                     </div>
                 </div>
             {% endfor %}

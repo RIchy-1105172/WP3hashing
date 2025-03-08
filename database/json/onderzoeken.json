@@ -12,7 +12,7 @@
         "beperking_id": 2,
         "doelgroep_leeftijd_van": 18,
         "doelgroep_leeftijd_tot": 65,
-        "status_onderzoek_id": 4,
+        "status_onderzoek_id": 3,
         "type_onderzoek_id": 2
     },
     {
@@ -28,7 +28,7 @@
         "beperking_id": 4,
         "doelgroep_leeftijd_van": 25,
         "doelgroep_leeftijd_tot": 50,
-        "status_onderzoek_id": 2,
+        "status_onderzoek_id": 3,
         "type_onderzoek_id": 1
     },
     {
@@ -60,7 +60,7 @@
         "beperking_id": 17,
         "doelgroep_leeftijd_van": 15,
         "doelgroep_leeftijd_tot": 30,
-        "status_onderzoek_id": 1,
+        "status_onderzoek_id": 4,
         "type_onderzoek_id": 4
     },
     {
@@ -92,7 +92,7 @@
         "beperking_id": 3,
         "doelgroep_leeftijd_van": 20,
         "doelgroep_leeftijd_tot": 50,
-        "status_onderzoek_id": 1,
+        "status_onderzoek_id": 3,
         "type_onderzoek_id": 1
     },
     {
@@ -124,7 +124,7 @@
         "beperking_id": 6,
         "doelgroep_leeftijd_van": 18,
         "doelgroep_leeftijd_tot": 45,
-        "status_onderzoek_id": 1,
+        "status_onderzoek_id": 3,
         "type_onderzoek_id": 3
     },
     {
@@ -172,7 +172,7 @@
         "beperking_id": 11,
         "doelgroep_leeftijd_van": 18,
         "doelgroep_leeftijd_tot": 55,
-        "status_onderzoek_id": 2,
+        "status_onderzoek_id": 3,
         "type_onderzoek_id": 1
     },
     {

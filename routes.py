@@ -10,6 +10,7 @@ def main_routes(app):
     def index():
         return "index"
 
+#Weergeven van alle informatie gezamenlijk
 @beheerder.route("/dashboard")
 def dashboard():
     session['logged_in'] = True
@@ -21,14 +22,12 @@ def dashboard():
     onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
     deelname_onderzoek = cursor.execute("SELECT * FROM deelname_onderzoek").fetchall()
 
-    for deelnemer in deelname_onderzoek:
-        deelname_details = get_deelname_onderzoek_details(cursor, deelnemer['deelname_id'])
-        print(f'deelnemer {deelname_details['username']}: {deelname_details}')
+    deelname_with_details = []
 
-    onderzoek_deelname = cursor.execute("SELECT * FROM deelname_onderzoek WHERE onderzoek_id = 2").fetchall()
+    onderzoek_deelname = cursor.execute("SELECT * FROM deelname_onderzoek").fetchall()
     for deelnemer in onderzoek_deelname:
-        print(f'onderzoek {deelnemer['onderzoek_id']}: {deelnemer['deelname_id']}')
-
+        deelname_dict = dict(deelnemer)
+        deelname_with_details.append(deelnemer)
 
     onderzoeken_with_details = []
     #loop through all the onderzoeken
@@ -66,18 +65,20 @@ def dashboard():
             })
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
 
-    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details)
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details)
 
+#Weergeven van een lijst van alle beheerders
 @beheerder.route("/overview")
 def overview():
     if session.get('logged_in'):
         print(f'logged in')
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM ervaringsdeskundigen")
-    ervaringsdeskundigen = cursor.fetchall()
-    return render_template('beheerder_overview.html.jinja', ervaringsdeskundigen = ervaringsdeskundigen)
+    cursor.execute("SELECT * FROM users WHERE is_mod == 1")
+    users = cursor.fetchall()
+    return render_template('beheerder_overview.html.jinja', users=users)
 
+#Weergeven van een profiel van een gebruiker zowel, admin, mod of ervaringsdeskundige
 @beheerder.route("/profile/<int:user_id>")
 def profile(user_id):
     db = get_db()
@@ -86,6 +87,29 @@ def profile(user_id):
     user_id = cursor.fetchone()
     return render_template('beheerder_profile.html.jinja', user=user_id)
 
+#Weergeven van een lijst van alle onderzoeken
+@beheerder.route("/onderzoek/overview")
+def onderzoek_overview():
+    return render_template('onderzoek_overview.html.jinja')
+
+#Weergeven van details van een onderzoek
+@beheerder.route("/onderzoek/<int:onderzoek_id>", methods=['GET', 'POST'])
+def onderzoek(onderzoek_id):
+    db = get_db()
+    cursor = db.cursor()
+
+    onderzoek_details = get_onderzoek_details(cursor, onderzoek_id)
+    for key, value in onderzoek_details.items():
+        print(key, value)
+
+    return render_template('onderzoek_profile.html.jinja', onderzoek=onderzoek_details)
+
+#weergeven van een lijst van alle ervaringsdeskundige
+@beheerder.route("/ervaringsdeskundige/overview")
+def ervaringsdeskundige_overview():
+    return render_template('ervaringsdeskundige_overview.html.jinja')
+
+#Nodig voor het veranderen van status van de onderzoek
 @beheerder.route("/change_status/<int:onderzoek_id>", methods=['GET', 'POST'])
 def change_status(onderzoek_id):
     new_status = request.json.get('status')
@@ -103,11 +127,7 @@ def change_status(onderzoek_id):
     finally:
         cursor.close()
 
-@beheerder.route("/onderzoek/<int:onderzoek_id>", methods=['GET', 'POST'])
-def onderzoek(onderzoek_id):
-    db = get_db()
-    cursor = db.cursor()
-    return render_template('onderzoek_profile.html.jinja')
+
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])

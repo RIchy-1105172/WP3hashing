@@ -9,16 +9,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ status: 4 })
+                body: JSON.stringify({status: 4})
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Status changed successfully')
-                } else {
-                    alert('Failed to change status')
-                }
-            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Status changed successfully')
+                        location.reload();
+                    } else {
+                        alert('Failed to change status')
+                    }
+                })
                 .catch((err) => console.log('Error: ', err));
         })
     } else {
@@ -37,16 +38,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ status: 6 })
+                body: JSON.stringify({status: 6})
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Status changed successfully')
-                } else {
-                    alert('Failed to change status')
-                }
-            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Status changed successfully')
+                        location.reload();
+                    } else {
+                        alert('Failed to change status')
+                    }
+                })
                 .catch((err) => console.log('Error: ', err));
         })
     } else {

@@ -2,9 +2,37 @@
 
 {% block main %}
     <h1>Onderzoek</h1>
-
-    <section>
-    <h2>informatie</h2>
-    <p></p>
-    </section>
+    <div class="section-container">
+        <section>
+            <h2>details</h2>
+            <p>doelgroep: {{ onderzoek.datum_vanaf }} tot {{ onderzoek.datum_tot }}</p>
+            <p>locatie: {{ onderzoek.locatie }}</p>
+            <p>beloning: {% if onderzoek.met_beloning == 1 %} {{ onderzoek.beloning }} {% else %} N.V.T {% endif %}</p>
+        </section>
+        <section>
+            <h2>doel</h2>
+            <h4>{{ onderzoek.beschrijving }}</h4>
+            <p>{{ onderzoek.beperking_naam }} ({{ onderzoek.type_beperking_naam }})</p>
+            <p></p>
+        </section>
+        <section>
+            <h2>informatie</h2>
+            <p>{{ onderzoek.organisatie_naam }}</p>
+            <p>{{ onderzoek.organisatie_beschrijving }}</p>
+        </section>
+        <section>
+            <h2>status</h2>
+            <p>{{ onderzoek.status_beschrijving }}</p>
+            <div class="change-status-container">
+                <label for="change-status">Change status</label>
+                <select id="change-status">
+                    <option value="Gepland">Gepland</option>
+                    <option value="In-uitvoering">In uitvoering</option>
+                    <option value="Onder-revisie">Onder revisie</option>
+                    <option value="Validatie">Validatie</option>
+                    <option value="Voltooid">Voltooid</option>
+                    <option value="Geannuleerd">Geannuleerd</option>
+                </select></div>
+        </section>
+    </div>
 {% endblock %}
