@@ -1,7 +1,7 @@
 from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
 from werkzeug.exceptions import abort
-from queries import get_onderzoek_details, get_ervaringdeskundige_details, get_deelname_onderzoek_details
+from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -19,7 +19,6 @@ def dashboard():
 
     #everything from users/onderzoeken table
     ervaringsdeskundigen = cursor.execute("SELECT * FROM ervaringsdeskundigen").fetchall()
-    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
     deelname_onderzoek = cursor.execute("SELECT * FROM deelname_onderzoek").fetchall()
 
     deelname_with_details = []
@@ -29,30 +28,6 @@ def dashboard():
         deelname_dict = dict(deelnemer)
         deelname_with_details.append(deelnemer)
 
-    onderzoeken_with_details = []
-    #loop through all the onderzoeken
-    #convert the onderzoek in a dict since you cannot update a row
-    #Use the onderzoek id to get the correct beperking and type_beperking
-    #If there is data "update" the dict otherwise "N/A"
-    #Create new list with updated details
-    for onderzoek in onderzoeken:
-        onderzoek_dict = dict(onderzoek)
-        onderzoek_details = get_onderzoek_details(cursor, onderzoek['id'])
-
-        if onderzoek_details:
-            onderzoek_dict.update({
-                'beperking_naam': onderzoek_details.get('beperking_naam', 'N/A'),
-                'beperking_beschrijving': onderzoek_details.get('beperking_beschrijving', 'N/A'),
-                'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
-                'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
-                'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
-                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
-                'status': onderzoek_details.get('status', 'N/A'),
-                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
-            })
-
-
-            onderzoeken_with_details.append(onderzoek_dict)
 
     ervaringsdeskundige_with_details = []
     for ervaringsdeskundige in ervaringsdeskundigen:
@@ -65,6 +40,8 @@ def dashboard():
             })
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
 
+    onderzoeken_with_details = get_onderzoek_details(cursor)
+
     return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details)
 
 #Weergeven van een lijst van alle beheerders
@@ -75,8 +52,8 @@ def overview():
     db = get_db()
     cursor = db.cursor()
     cursor.execute("SELECT * FROM users WHERE is_mod == 1")
-    users = cursor.fetchall()
-    return render_template('beheerder_overview.html.jinja', users=users)
+    beheerders = cursor.fetchall()
+    return render_template('beheerder_overview.html.jinja', beheerders=beheerders)
 
 #Weergeven van een profiel van een gebruiker zowel, admin, mod of ervaringsdeskundige
 @beheerder.route("/profile/<int:user_id>")
@@ -90,7 +67,12 @@ def profile(user_id):
 #Weergeven van een lijst van alle onderzoeken
 @beheerder.route("/onderzoek/overview")
 def onderzoek_overview():
-    return render_template('onderzoek_overview.html.jinja')
+    db = get_db()
+    cursor = db.cursor()
+
+    onderzoeken = get_onderzoek_details(cursor)
+
+    return render_template('onderzoek_overview.html.jinja', onderzoeken=onderzoeken)
 
 #Weergeven van details van een onderzoek
 @beheerder.route("/onderzoek/<int:onderzoek_id>", methods=['GET', 'POST'])
@@ -98,16 +80,18 @@ def onderzoek(onderzoek_id):
     db = get_db()
     cursor = db.cursor()
 
-    onderzoek_details = get_onderzoek_details(cursor, onderzoek_id)
-    for key, value in onderzoek_details.items():
-        print(key, value)
+    onderzoek_details = join_onderzoek_data(cursor, onderzoek_id)
 
     return render_template('onderzoek_profile.html.jinja', onderzoek=onderzoek_details)
 
 #weergeven van een lijst van alle ervaringsdeskundige
 @beheerder.route("/ervaringsdeskundige/overview")
 def ervaringsdeskundige_overview():
-    return render_template('ervaringsdeskundige_overview.html.jinja')
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM users WHERE is_mod == 0")
+    ervaringdeskundigen = cursor.fetchall()
+    return render_template('ervaringsdeskundige_overview.html.jinja', ervaringdeskundigen=ervaringdeskundigen)
 
 #Nodig voor het veranderen van status van de onderzoek
 @beheerder.route("/change_status/<int:onderzoek_id>", methods=['GET', 'POST'])

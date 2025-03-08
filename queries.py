@@ -1,4 +1,4 @@
-def get_onderzoek_details(cursor, onderzoek_id):
+def join_onderzoek_data(cursor, onderzoek_id):
     #Get everything from the onderzoek, the beperking, type_beperking and organisatie naam and beschrijving
     query = '''
         SELECT o.*, b.naam as beperking_naam, b.beschrijving as beperking_beschrijving,
@@ -59,3 +59,33 @@ def get_deelname_onderzoek_details(cursor, user_id):
         return dict(row)
     else:
         return None
+
+def get_onderzoek_details(cursor):
+    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+    onderzoeken_with_details = []
+    #loop through all the onderzoeken
+    #convert the onderzoek in a dict since you cannot update a row
+    #Use the onderzoek id to get the correct beperking and type_beperking
+    #If there is data "update" the dict otherwise "N/A"
+    #Create new list with updated details
+    for onderzoek in onderzoeken:
+        onderzoek_dict = dict(onderzoek)
+
+        onderzoek_details = join_onderzoek_data(cursor, onderzoek['id'])
+
+        if onderzoek_details:
+            onderzoek_dict.update({
+                'beperking_naam': onderzoek_details.get('beperking_naam', 'N/A'),
+                'beperking_beschrijving': onderzoek_details.get('beperking_beschrijving', 'N/A'),
+                'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
+                'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
+                'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
+                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
+                'status': onderzoek_details.get('status', 'N/A'),
+                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
+            })
+
+
+            onderzoeken_with_details.append(onderzoek_dict)
+
+    return onderzoeken_with_details

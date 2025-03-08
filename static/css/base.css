@@ -181,6 +181,10 @@ main {
     gap: 1rem;
 }
 
+table thead {
+    background-color: lightgray;
+}
+
 table tbody tr:nth-child(odd) {
     background-color: whitesmoke;
 }
