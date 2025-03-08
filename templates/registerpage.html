@@ -35,6 +35,24 @@
 </div>
 
 <script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("/register", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("message").innerText = data.message;
+        if (data.success) {
+            window.location.href = "/login";
+        }
+    })
+    .catch(error => console.error("Error:", error));
+});
 </script>
 </body>
 </html>
