@@ -89,5 +89,9 @@ def login():
 def logout():
     return render_template('logoutpage.html')
 
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    return render_template('registerpage.html')
+
 if __name__ == '__main__':
     app.run(debug=True)

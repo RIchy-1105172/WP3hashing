@@ -1,0 +1,40 @@
+<html lang="nl">
+<head>
+    <title>Registreren</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+<div class="center">
+    <img class="logo" alt="" src="/static/images/logo_accessibility.jpg">
+    <h1>REGISTREREN</h1>
+
+    <div class="gegevens">
+        <form id="registerForm">
+            <div class="inputbox">
+                <input type="text" name="name" id="name" placeholder="Naam" required>
+                <label>Naam</label>
+            </div>
+            <div class="inputbox">
+                <input type="email" name="email" id="email" placeholder="Emailadres" required>
+                <label>Emailadres</label>
+            </div>
+            <div class="inputbox">
+                <input type="password" name="password" id="password" placeholder="Wachtwoord" required>
+                <label>Wachtwoord</label>
+            </div>
+            <div class="inputbox">
+                <input type="password" name="confirm_password" id="confirm_password" placeholder="Bevestig Wachtwoord" required>
+                <label>Bevestig Wachtwoord</label>
+            </div>
+            <div class="inputbutton">
+                <button type="submit" class="registerbutton">REGISTREREN</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+</script>
+</body>
+</html>

@@ -86,7 +86,7 @@ input::placeholder {
     justify-content: center;
 }
 
-.loginbutton, .logoutbutton {
+.loginbutton, .logoutbutton, .registerbutton {
     background-color: #1925A3;
     color: white;
     font-weight: 900;
@@ -107,6 +107,10 @@ input::placeholder {
 
 .logoutbutton {
     background-color: #d9534f;
+}
+
+.registerbutton {
+    background-color: forestgreen; (aanpassen)
 }
 
 .loginbutton, .logoutbutton:hover {
