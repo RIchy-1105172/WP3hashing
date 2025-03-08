@@ -93,5 +93,20 @@ def logout():
     session.pop('user_id', None)
     return render_template('logoutpage.html')
 
-if __name__ == '__main__':
+@app.route('/user_dashboard')
+def dashboard():
+    db = get_db()
+    cursor = db.cursor()
+    
+    cursor.execute("""
+        SELECT id, organisatie_id, beschrijving, beschikbaar, doelgroep_leeftijd_van, 
+               doelgroep_leeftijd_tot, status_onderzoek_id 
+        FROM onderzoeken
+    """)
+    onderzoeken = cursor.fetchall()
+
+    return render_template('dashboard.html.jinja', onderzoeken=onderzoeken)
+
+if __name__ == "__main__":
     app.run(debug=True)
+
