@@ -13,19 +13,19 @@
         <form id="registerForm">
             <div class="inputbox">
                 <input type="text" name="name" id="name" placeholder="Naam" required>
-                <label>Naam</label>
+                <label for=""><ion-icon name="person-outline" aria-hidden="true"></ion-icon>Naam</label>
             </div>
             <div class="inputbox">
                 <input type="email" name="email" id="email" placeholder="Emailadres" required>
-                <label>Emailadres</label>
+                <label for=""><ion-icon name="person-outline" aria-hidden="true"></ion-icon>Emailadres</label>
             </div>
             <div class="inputbox">
                 <input type="password" name="password" id="password" placeholder="Wachtwoord" required>
-                <label>Wachtwoord</label>
+                <label for=""><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>Wachtwoord</label>
             </div>
             <div class="inputbox">
                 <input type="password" name="confirm_password" id="confirm_password" placeholder="Bevestig Wachtwoord" required>
-                <label>Bevestig Wachtwoord</label>
+                <label for=""><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>Bevestig Wachtwoord</label>
             </div>
             <div class="inputbutton">
                 <button type="submit" class="registerbutton">REGISTREREN</button>
@@ -35,6 +35,9 @@
         </form>
     </div>
 </div>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
 <script>
 document.getElementById("registerForm").addEventListener("submit", function(event) {
