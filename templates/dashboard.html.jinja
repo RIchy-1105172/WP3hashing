@@ -11,7 +11,7 @@
                     <h5>Organisatie {{ onderzoek.organisatie_id }}</h5>
                     <p>{{ onderzoek.beschrijving }}</p>
                     <p>Leeftijd: {{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</p>
-                    <button class="btn">Interesse tonen</button>
+                    <a href="/onderzoek-{{ onderzoek.id }}" class="btn">Interesse tonen</a>
                 </div>
             {% endfor %}
         </div>
