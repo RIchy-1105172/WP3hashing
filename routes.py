@@ -14,6 +14,8 @@ def main_routes(app):
 @beheerder.route("/dashboard")
 def dashboard():
     session['logged_in'] = True
+    session['user_id'] = 5
+    session['is_mod'] = True
     db = get_db()
     cursor = db.cursor()
 
