@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Telefonisch",
+        "beschrijving": "Onderzoek uitgevoerd via telefoon."
+    },
+    {
+        "name": "Fysiek",
+        "beschrijving": "Onderzoek uitgevoerd op een fysieke locatie."
+    },
+    {
+        "name": "Digitaal",
+        "beschrijving": "Onderzoek uitgevoerd via digitale middelen zoals e-mail of videoconferentie."
+    },
+    {
+        "name": "Enquête",
+        "beschrijving": "Een onderzoeksmethode waarbij een vragenlijst wordt gebruikt."
+    },
+    {
+        "name": "Interview",
+        "beschrijving": "Een onderzoeksmethode waarbij persoonlijke gesprekken worden gevoerd."
+    }
+]

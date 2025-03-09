@@ -1,31 +1,40 @@
 import sqlite3
-from flask import Flask, render_template, redirect
-from flask import Flask, render_template, redirect, request, session, flash, g, jsonify
-from werkzeug.security import check_password_hash
+from routes import main_routes, beheerder, ervaringsdeskundige_routes
+from database.db import close_connection
+from flask import Flask, render_template, redirect, request, session, flash, g, jsonify, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
-DATABASE = 'database.db'
 app.secret_key = '7bb04475b3aca681950ae2110d410890dd9df44dcdfe6083c316f283b0e3f1f9'
 
-def get_db():
-    db = getattr(g, '_database', None)
-    if db is None:
-        db = g._database = sqlite3.connect(DATABASE)
-        db.row_factory = sqlite3.Row
-    return db
+app.teardown_appcontext(close_connection)
 
+# adding routes
+main_routes(app)
+app.register_blueprint(beheerder, url_prefix='/beheerder')
+ervaringsdeskundige_routes(app)
 
-import sqlite3
-from werkzeug.security import generate_password_hash
+DATABASE = 'database/database.db'
 
-DATABASE = 'database.db'
+# def get_db():
+#     db = getattr(g, '_database', None)
+#     if db is None:
+#         db = g._database = sqlite3.connect(DATABASE)
+#         db.row_factory = sqlite3.Row
+#     return db
 
+app.secret_key = 'WP3'
+
+@app.route('/')
+def home():
+    if 'username' in session:
+        return f"Welcome {session['username']}"
+    return "You are not logged in. <a href='/login'>Login to your account</a>"
 
 def get_db():
     db = sqlite3.connect(DATABASE)
     db.row_factory = sqlite3.Row
     return db
-
 
 def hash_passwords():
     db = get_db()
@@ -42,10 +51,8 @@ def hash_passwords():
     db.commit()
     print("Passwords updated successfully.")
 
-
 if __name__ == '__main__':
     hash_passwords()
-
 
 @app.teardown_appcontext
 def close_connection(exception):
@@ -53,9 +60,6 @@ def close_connection(exception):
     if db is not None:
         db.close()
 
-@app.route('/dashboard')
-def index():
-    return render_template('beheerder_dashboard.html.jinja')
 @app.route('/profile_list', methods=['GET', 'POST'])
 def profielenlijst():
     return render_template('profile_list.html')
@@ -63,7 +67,6 @@ def profielenlijst():
 @app.route('/')
 def overview():
     return redirect('/login')
-
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -87,11 +90,23 @@ def login():
 
 @app.route('/logout', methods=['GET', 'POST'])
 def logout():
+    session.pop('user_id', None)
     return render_template('logoutpage.html')
 
-@app.route('/register', methods=['GET', 'POST'])
-def register():
-    return render_template('registerpage.html')
+@app.route('/user_dashboard')
+def dashboard():
+    db = get_db()
+    cursor = db.cursor()
+    
+    cursor.execute("""
+        SELECT id, organisatie_id, beschrijving, beschikbaar, doelgroep_leeftijd_van, 
+               doelgroep_leeftijd_tot, status_onderzoek_id 
+        FROM onderzoeken
+    """)
+    onderzoeken = cursor.fetchall()
 
-if __name__ == '__main__':
+    return render_template('dashboard.html.jinja', onderzoeken=onderzoeken)
+
+if __name__ == "__main__":
     app.run(debug=True)
+

@@ -1,7 +1,6 @@
 import sqlite3
 from flask import g
-
-DATABASE = 'database.db'
+from config import DATABASE
 
 def get_db():
     db = getattr(g, '_database', None)
