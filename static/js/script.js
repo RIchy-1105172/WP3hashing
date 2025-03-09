@@ -54,18 +54,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-function updateUser(userId) {
-    let inputValue = document.getElementById("Ausername").value
-    console.log(inputValue)
+function updateUser(userId, button) {
+    let columnType = button.getAttribute("data-column-type");
+    let value = button.getAttribute("data-input-value")
+    let inputValue = document.getElementById(value).value;
+
     let xhr = new XMLHttpRequest();
 
     xhr.open("POST", "/beheerder/change_user", true);
-    console.log(xhr.responseText);
     xhr.setRequestHeader('Content-type', 'application/json');
     xhr.onreadystatechange = function () {
         if (xhr.readyState == 4 && xhr.status == 200) {
-            document.getElementById('response').innerText = 'Username updated!';
+            document.getElementById('response').innerText = columnType + ' veranderd naar ' + inputValue + '!';
         }
     };
-    xhr.send(JSON.stringify({id: userId, input_value: inputValue}));
+    xhr.send(JSON.stringify({id: userId, column_type: columnType, input_value: inputValue}));
 }

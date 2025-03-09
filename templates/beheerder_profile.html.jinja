@@ -7,14 +7,72 @@
     <div class="section-container">
 
         <section>
-            <div>
-                <h3>informatie</h3>
-                <h4>Ajax</h4>
+            <h3>informatie</h3>
+            <h4>Ajax</h4>
+            <section class="ajax-container">
                 <label for="Ausername">username</label>
                 <input type="text" id="Ausername" name="Ausername" placeholder="{{ user.username }}">
-                <div id="response"></div>
-                <button onclick="updateUser({{ user.id }})">Change username</button>
-            </div>
+                <button data-column-type="username" data-input-value="Ausername"
+                        onclick="updateUser({{ user.id }}, this)">Change username
+                </button>
+
+                <label for="Aemail">email</label>
+                <input type="text" id="Aemail" name="Aemail" placeholder="{{ user.email }}">
+                <button data-column-type="email" data-input-value="Aemail" onclick="updateUser({{ user.id }}, this)">
+                    Change email
+                </button>
+
+                <label for="Apassword">password</label>
+                <input type="password" id="Apassword" name="Apassword" placeholder="******">
+                <button data-column-type="password" data-input-value="Apassword"
+                        onclick="updateUser({{ user.id }}, this)">
+                    Change password
+                </button>
+
+                <label for="Avoornaam">voornaam</label>
+                <input type="text" id="Avoornaam" name="Avoornaam" placeholder="{{ user.voornaam }}">
+                <button data-column-type="voornaam" data-input-value="Avoornaam"
+                        onclick="updateUser({{ user.id }}, this)">
+                    Change voornaam
+                </button>
+
+                <label for="Aachternaam">achternaam</label>
+                <input type="text" id="Aachternaam" name="Aachternaam" placeholder="{{ user.achternaam }}">
+                <button data-column-type="achternaam" data-input-value="Aachternaam"
+                        onclick="updateUser({{ user.id }}, this)">
+                    Change achternaam
+                </button>
+
+                <label for="Apostcode">postcode</label>
+                <input type="text" id="Apostcode" name="Apostcode" placeholder="{{ user.postcode }}">
+                <button data-column-type="postcode" data-input-value="Apostcode"
+                        onclick="updateUser({{ user.id }}, this)">
+                    Change postcode
+                </button>
+
+                <label for="Ageslacht">geslacht</label>
+                <p>{{ user.geslacht }}</p>
+                <select name="Ageslacht" id="Ageslacht" data-column-type="geslacht" data-input-value="Ageslacht"
+                        onchange="updateUser({{ user.id }}, this)">
+                    <option value="man" {% if user.geslacht == "man" %}selected{% endif %}>man</option>
+                    <option value="vrouw" {% if user.geslacht == "vrouw" %}selected{% endif %}>vrouw</option>
+                    <option value="niet-binair" {% if user.geslacht == "niet-binair" %}selected{% endif %}>niet-binair</option>
+                </select>
+
+                <label for="Atelefoonnummer">telefoonnummer</label>
+                <input type="text" id="Atelefoonnummer" name="Atelefoonnummer" placeholder="{{ user.telefoonnummer }}">
+                <button data-column-type="telefoonnummer" data-input-value="Atelefoonnummer"
+                        onclick="updateUser({{ user.id }}, this)">
+                    Change telefoonnummer
+                </button>
+
+                <label for="Ageboortedatum">geboortedatum</label>
+                <p>{{ user.geboortedatum }}</p>
+                <input type="date" id="Ageboortedatum" name="Ageboortedatum" data-column-type="geboortedatum"
+                       data-input-value="Ageboortedatum" onchange="updateUser({{ user.id }}, this)" value="{{ user.geboortedatum }}">
+            </section>
+            <div id="response"></div>
+            <!--
             <h4>Form</h4>
             <form method="post" action="{{ url_for("beheerder.overview") }}" class="form-container">
                 <label for="username">username</label>
@@ -41,7 +99,7 @@
                 <input type="date" id="geboortedatum" name="geboortedatum" placeholder="{{ user.geboortedatum }}">
 
                 <input type="submit" value="Submit">
-            </form>
+            </form>-->
 
         </section>
         <section><h3>

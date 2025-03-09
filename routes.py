@@ -82,14 +82,14 @@ def profile(user_id):
 @beheerder.route("/change_user", methods=['GET', 'POST'])
 def change_user():
     data = request.get_json()
-    print(data)
     user_id = data.get('id')
+    column_type = data.get('column_type')
     new_input_value = data.get('input_value')
 
     conn = get_db()
     cursor = conn.cursor()
 
-    query = "update users set username = ? where id = ?"
+    query = f"update users set {column_type} = ? where id = ?"
     cursor.execute(query, (new_input_value, user_id))
     conn.commit()
     conn.close()
