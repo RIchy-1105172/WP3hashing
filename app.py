@@ -93,6 +93,10 @@ def logout():
     session.pop('user_id', None)
     return render_template('logoutpage.html')
 
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    return render_template('registerpage.html')
+
 @app.route('/user_dashboard')
 def dashboard():
     db = get_db()
