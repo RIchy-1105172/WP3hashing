@@ -110,7 +110,7 @@ input::placeholder {
 }
 
 .registerbutton {
-    background-color: forestgreen; (aanpassen)
+    background-color: #218721;
 }
 
 .loginbutton, .logoutbutton:hover {
