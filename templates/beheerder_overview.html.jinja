@@ -25,7 +25,7 @@
             </tr>
         {% endfor %}
     </table>
-    <form method="post" action="{{ url_for("beheerder.overview") }}">
+    <form method="post" action="{{ url_for("beheerder.overview") }}" class="form-container">
         <label for="username">username</label>
         <input type="text" id="username" name="username">
         <label for="email">email</label>

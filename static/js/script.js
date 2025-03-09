@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
-                        alert('Status changed successfully')
                         location.reload();
                     } else {
                         alert('Failed to change status')
@@ -43,7 +42,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
-                        alert('Status changed successfully')
                         location.reload();
                     } else {
                         alert('Failed to change status')
@@ -56,3 +54,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+function updateUser(userId) {
+    let inputValue = document.getElementById("Ausername").value
+    console.log(inputValue)
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("POST", "/beheerder/change_user", true);
+    console.log(xhr.responseText);
+    xhr.setRequestHeader('Content-type', 'application/json');
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            document.getElementById('response').innerText = 'Username updated!';
+        }
+    };
+    xhr.send(JSON.stringify({id: userId, input_value: inputValue}));
+}

@@ -75,9 +75,29 @@ def overview():
 def profile(user_id):
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM ervaringsdeskundigen WHERE id = ?", (user_id,))
+    cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     user_id = cursor.fetchone()
     return render_template('beheerder_profile.html.jinja', user=user_id)
+
+@beheerder.route("/change_user", methods=['GET', 'POST'])
+def change_user():
+    data = request.get_json()
+    print(data)
+    user_id = data.get('id')
+    new_input_value = data.get('input_value')
+
+    conn = get_db()
+    cursor = conn.cursor()
+
+    query = "update users set username = ? where id = ?"
+    cursor.execute(query, (new_input_value, user_id))
+    conn.commit()
+    conn.close()
+
+    if cursor.rowcount > 0:
+        return jsonify({'message': f'Record {user_id} updated successfully'}), 200
+    else:
+        return jsonify({'message': 'Record not found'}), 404
 
 #Weergeven van een lijst van alle onderzoeken
 @beheerder.route("/onderzoek/overview")
