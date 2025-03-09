@@ -23,9 +23,34 @@
                 <td><a href="profile/{{ beheerder.id }}">details
                     {% if beheerder.is_admin == 1 %}*{% endif %}</a></td>
             </tr>
-
         {% endfor %}
     </table>
+    <form method="post" action="{{ url_for("beheerder.overview") }}">
+        <label for="username">username</label>
+        <input type="text" id="username" name="username">
+        <label for="email">email</label>
+        <input type="text" id="email" name="email">
+        <label for="password">password</label>
+        <input type="password" id="password" name="password">
+        <label for="voornaam">voornaam</label>
+        <input type="text" id="voornaam" name="voornaam">
+        <label for="achternaam">achternaam</label>
+        <input type="text" id="achternaam" name="achternaam">
+        <label for="postcode">postcode</label>
+        <input type="text" id="postcode" name="postcode">
+        <label for="geslacht">geslacht</label>
+        <select name="geslacht" id="geslacht">
+            <option value="man">man</option>
+            <option value="vrouw">vrouw</option>
+            <option value="niet-binair">niet-binair</option>
+        </select>
+        <label for="telefoonnummer">telefoonnummer</label>
+        <input type="number" id="telefoonnummer" name="telefoonnummer">
+        <label for="geboortedatum">geboortedatum</label>
+        <input type="date" id="geboortedatum" name="geboortedatum">
+
+        <input type="submit" value="Submit">
+    </form>
     <p>* users are administrators</p>
 
 {% endblock %}

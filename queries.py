@@ -1,3 +1,6 @@
+from database.db import get_db
+from flask import flash
+
 def join_onderzoek_data(cursor, onderzoek_id):
     #Get everything from the onderzoek, the beperking, type_beperking and organisatie naam and beschrijving
     query = '''
@@ -89,3 +92,22 @@ def get_onderzoek_details(cursor):
             onderzoeken_with_details.append(onderzoek_dict)
 
     return onderzoeken_with_details
+
+def create_user(username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum):
+    try:
+        db = get_db()
+
+        cursor = db.cursor()
+
+        query = 'INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, user_status, is_mod) VALUES (?,?,?,?,?,?,?,?,?,3,1)'
+        cursor.execute(query, (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum))
+
+        db.commit()
+
+        cursor.close()
+        db.close()
+        print(f'succes creating new user')
+        flash('User created!', 'success')
+    except Exception as e:
+        print(f'Error: {e}')
+        flash('Creating user failed', 'failed')
