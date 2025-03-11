@@ -11,7 +11,7 @@
                     <h5>Organisatie {{ onderzoek.organisatie_id }}</h5>
                     <p>{{ onderzoek.beschrijving }}</p>
                     <p>Leeftijd: {{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</p>
-                    <a href="/onderzoek-{{ onderzoek.id }}" class="btn">Interesse tonen</a>
+                    <button class="btn show-popup" data-id="{{ onderzoek.id }}" data-beschrijving="{{ onderzoek.beschrijving }}" data-organisatie="{{ onderzoek.organisatie_id }}" data-leeftijd="{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}">Interesse tonen</button>
                 </div>
             {% endfor %}
         </div>
@@ -45,6 +45,48 @@
             {% endfor %}
         </div>
     </div>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h3 id="popup-title"></h3>
+            <p id="popup-description"></p>
+            <p><strong>Leeftijd:</strong> <span id="popup-age"></span></p>
+            <p><strong>Organisatie:</strong> <span id="popup-organization"></span></p>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let popup = document.getElementById("popup");
+            let popupTitle = document.getElementById("popup-title");
+            let popupDescription = document.getElementById("popup-description");
+            let popupAge = document.getElementById("popup-age");
+            let popupOrganization = document.getElementById("popup-organization");
+            let closeBtn = document.querySelector(".close");
+
+            document.querySelectorAll(".show-popup").forEach(button => {
+                button.addEventListener("click", function() {
+                    popupTitle.innerText = "Onderzoek " + this.dataset.id;
+                    popupDescription.innerText = this.dataset.beschrijving;
+                    popupAge.innerText = this.dataset.leeftijd;
+                    popupOrganization.innerText = this.dataset.organisatie;
+                    popup.style.display = "flex";
+                });
+            });
+
+            closeBtn.addEventListener("click", function() {
+                popup.style.display = "none";
+            });
+
+            window.addEventListener("click", function(event) {
+                if (event.target === popup) {
+                    popup.style.display = "none";
+                }
+            });
+        });
+    </script>
 
     <style>
         body {
