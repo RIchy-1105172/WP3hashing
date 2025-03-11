@@ -124,9 +124,7 @@ def user_dashboard():
     cursor = db.cursor()
 
     cursor.execute("""
-        SELECT id, organisatie_id, beschrijving, beschikbaar, doelgroep_leeftijd_van, 
-               doelgroep_leeftijd_tot, status_onderzoek_id 
-        FROM onderzoeken
+        SELECT * FROM onderzoeken
     """)
     onderzoeken = cursor.fetchall()
 
