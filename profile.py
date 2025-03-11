@@ -5,7 +5,7 @@ def __init__(self):
     database = get_db()
 
 def show_all_profiles(self):
-    result = self.cursor.execute("SELECT voornaam, achternaam, postcode, emailadres, telefoonnummer, geboortedatum FROM ervaringsdeskundigen").fetchall()
+    result = self.cursor.execute("SELECT voornaam, achternaam, postcode, emailadres, telefoonnummer, geboortedatum FROM users").fetchall()
     return result
 
 def show_profile(self):

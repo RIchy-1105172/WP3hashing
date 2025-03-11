@@ -73,17 +73,17 @@ def dashboard():
 def profile_list():
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT voornaam, achternaam, postcode, emailadres, telefoonnummer, geboortedatum FROM ervaringsdeskundigen")
-    ervaringsdeskundigen = cursor.fetchall()
-    return render_template('profile_list.html', ervaringsdeskundigen=ervaringsdeskundigen)
+    cursor.execute("SELECT voornaam, achternaam, postcode, email, telefoonnummer, geboortedatum FROM users")
+    users = cursor.fetchall()
+    return render_template('profile_list.html',users=users)
 
 @app.route('/personal_profile', methods=['GET', 'POST'])
 def personal_profile():
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM ervaringsdeskundigen")
-    ervaringsdeskundigen = cursor.fetchall()
-    return render_template('personal_profile.html', ervaringsdeskundigen=ervaringsdeskundigen)
+    cursor.execute("SELECT * FROM users")
+    users = cursor.fetchall()
+    return render_template('personal_profile.html', users=users)
 
 @app.route('/')
 def overview():
