@@ -1,8 +1,6 @@
 import sqlite3
 from flask import Flask, g, render_template
-from routes import main_routes, beheerder_routes, ervaringsdeskundige_routes
-from database import close_connection
-from routes import main_routes, beheerder, ervaringsdeskundige_routes
+from routes import beheerder, ervaringsdeskundige_routes
 from database.db import close_connection
 from flask import Flask, render_template, redirect, request, session, flash, g, jsonify, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -12,19 +10,14 @@ app = Flask(__name__)
 app.teardown_appcontext(close_connection)
 
 # adding routes
-main_routes(app)
-beheerder_routes(app)
 ervaringsdeskundige_routes(app)
 
-DATABASE = 'database.db'
 app.secret_key = '7bb04475b3aca681950ae2110d410890dd9df44dcdfe6083c316f283b0e3f1f9'
 
 app.teardown_appcontext(close_connection)
 
 # adding routes
-main_routes(app)
 app.register_blueprint(beheerder, url_prefix='/beheerder')
-ervaringsdeskundige_routes(app)
 
 DATABASE = 'database/database.db'
 
@@ -73,7 +66,7 @@ def close_connection(exception):
         db.close()
 
 @app.route('/dashboard')
-def index():
+def dashboard():
     return render_template('beheerder_dashboard.html.jinja')
 
 @app.route('/profile_list', methods=['GET', 'POST'])
@@ -126,7 +119,7 @@ def register():
     return render_template('registerpage.html')
 
 @app.route('/user_dashboard')
-def dashboard():
+def user_dashboard():
     db = get_db()
     cursor = db.cursor()
 

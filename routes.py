@@ -5,11 +5,6 @@ from queries import get_onderzoek_details, get_ervaringdeskundige_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
-def main_routes(app):
-    @app.route('/')
-    def index():
-        return "index"
-
 @beheerder.route("/dashboard")
 def dashboard():
     db = get_db()
