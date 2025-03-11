@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Zeer licht",
+        "description": "Zeer lichte beperking"
+    },
+    {
+        "name": "Licht",
+        "description": "Lichte beperking"
+    },
+    {
+        "name": "Matig",
+        "description": "Matige beperking"
+    },
+    {
+        "name": "Ernstig",
+        "description": "Ernstige beperking"
+    },
+    {
+        "name": "Zeer ernstig",
+        "description": "Zeer ernstige beperking"
+    },
+    {
+        "name": "Kritiek",
+        "description": "Kritieke beperking"
+    }
+]

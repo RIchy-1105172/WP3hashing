@@ -1,0 +1,27 @@
+[
+    {
+        "ervaringsdeskundige_id": 1,
+        "beperking_id": 2,
+        "intensiteit_beperking_id": 3
+    },
+    {
+        "ervaringsdeskundige_id": 2,
+        "beperking_id": 1,
+        "intensiteit_beperking_id": 2
+    },
+    {
+        "ervaringsdeskundige_id": 3,
+        "beperking_id": 4,
+        "intensiteit_beperking_id": 1
+    },
+    {
+        "ervaringsdeskundige_id": 4,
+        "beperking_id": 5,
+        "intensiteit_beperking_id": 4
+    },
+    {
+        "ervaringsdeskundige_id": 1,
+        "beperking_id": 3,
+        "intensiteit_beperking_id": 5
+    }
+]

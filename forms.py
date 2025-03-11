@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, BooleanField, DateField, TextAreaField, SelectField, SubmitField
+from wtforms import StringField, BooleanField, DateField, TextAreaField, SelectField, SubmitField, IntegerField
 from wtforms.validators import DataRequired, Email, Optional
 
 class ErvaringsdeskundigeForm(FlaskForm):
@@ -22,4 +22,20 @@ class ErvaringsdeskundigeForm(FlaskForm):
     voorkeur_benadering = SelectField("Voorkeur benadering", choices=[("Telefonisch", "Telefonisch"), ("Email", "Email")])
     type_onderzoek = SelectField("Type onderzoek", choices=[("Telefonisch", "Telefonisch"), ("Internet", "Internet"), ("Op locatie", "Op locatie")])
     bijzonderheden_beschikbaarheid = TextAreaField("Bijzonderheden beschikbaarheid", validators=[Optional()])
+    submit = SubmitField("Opslaan")
+
+class OnderzoekenForm(FlaskForm):
+    titel = StringField("Titel", validators=[DataRequired()])
+    status = SelectField("Status", choices=[("Nieuw", "Nieuw"), ("Goedgekeurd", "Goedgekeurd"), ("Afgekeurd", "Afgekeurd"), ("Gesloten", "Gesloten")])
+    beschikbaar = BooleanField("Beschikbaar")
+    beschrijving = TextAreaField("Beschrijving", validators=[Optional()])
+    datum_vanaf = DateField("Datum vanaf", validators=[DataRequired()])
+    datum_tot = DateField("Datum tot", validators=[Optional()])
+    type_onderzoek = SelectField("Type onderzoek", choices=[("Op locatie", "Op locatie"), ("Telefonisch", "Telefonisch"), ("Online", "Online")])
+    locatie = StringField("Locatie", validators=[Optional()])
+    met_beloning = BooleanField("Met beloning")
+    beloning = TextAreaField("Beloning", validators=[Optional()])
+    doelgroep_leeftijd_van = IntegerField("Doelgroep leeftijd van", validators=[Optional()])
+    doelgroep_leeftijd_tot = IntegerField("Doelgroep leeftijd tot", validators=[Optional()])
+    doelgroep_beperking = SelectField("Doelgroep beperking", choices=[("Beperking1", "Beperking1"), ("Beperking2", "Beperking2")])
     submit = SubmitField("Opslaan")

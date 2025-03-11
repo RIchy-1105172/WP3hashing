@@ -1,0 +1,92 @@
+[
+    {
+        "naam": "Stichting Welzijn",
+        "type": "Non-profit",
+        "website": "https://www.stichtingwelzijn.nl",
+        "beschrijving": "Een organisatie die zich inzet voor het welzijn van ouderen.",
+        "email": "info@stichtingwelzijn.nl",
+        "telefoonnummer": "0201234567",
+        "overige_details": "Biedt verschillende activiteiten en ondersteuning aan."
+    },
+    {
+        "naam": "Tech Innovaties BV",
+        "type": "Bedrijf",
+        "website": "https://www.techinnovatiesbv.nl",
+        "beschrijving": "Een technologiebedrijf dat zich richt op innovatieve oplossingen.",
+        "email": "contact@techinnovatiesbv.nl",
+        "telefoonnummer": "0302345678",
+        "overige_details": "Gespecialiseerd in kunstmatige intelligentie en machine learning."
+    },
+    {
+        "naam": "Gezondheidszorg Nederland",
+        "type": "Non-profit",
+        "website": "https://www.gezondheidszorgnederland.nl",
+        "beschrijving": "Een organisatie die zich richt op het verbeteren van de gezondheidszorg.",
+        "email": "info@gezondheidszorgnederland.nl",
+        "telefoonnummer": "0103456789",
+        "overige_details": "Werkt samen met ziekenhuizen en zorgverleners."
+    },
+    {
+        "naam": "EcoVrienden",
+        "type": "Non-profit",
+        "website": "https://www.ecovrienden.nl",
+        "beschrijving": "Een milieubewuste organisatie die zich inzet voor duurzaamheid.",
+        "email": "info@ecovrienden.nl",
+        "telefoonnummer": "0404567890",
+        "overige_details": "Organiseert jaarlijks evenementen voor natuurbehoud."
+    },
+    {
+        "naam": "Global Market Solutions",
+        "type": "Bedrijf",
+        "website": "https://www.globalmarketsolutions.nl",
+        "beschrijving": "Een internationaal bedrijf dat marketingoplossingen biedt.",
+        "email": "contact@globalmarketsolutions.nl",
+        "telefoonnummer": "0505678901",
+        "overige_details": "Heeft kantoren in meerdere landen."
+    },
+    {
+        "naam": "Kinderhulp",
+        "type": "Non-profit",
+        "website": "https://www.kinderhulp.nl",
+        "beschrijving": "Een organisatie die hulp biedt aan kinderen in nood.",
+        "email": "info@kinderhulp.nl",
+        "telefoonnummer": "0606789012",
+        "overige_details": "Biedt educatieve en financiële ondersteuning."
+    },
+    {
+        "naam": "IT Services BV",
+        "type": "Bedrijf",
+        "website": "https://www.itservicesbv.nl",
+        "beschrijving": "Een IT-bedrijf dat zich richt op softwareontwikkeling en netwerkbeheer.",
+        "email": "info@itservicesbv.nl",
+        "telefoonnummer": "0707890123",
+        "overige_details": "Werkt samen met grote bedrijven en overheden."
+    },
+    {
+        "naam": "Cultuur & Kunst",
+        "type": "Non-profit",
+        "website": "https://www.cultuurkunst.nl",
+        "beschrijving": "Een organisatie die kunst en cultuur promoot.",
+        "email": "info@cultuurkunst.nl",
+        "telefoonnummer": "0808901234",
+        "overige_details": "Organiseert tentoonstellingen en culturele evenementen."
+    },
+    {
+        "naam": "Veilig Thuis",
+        "type": "Non-profit",
+        "website": "https://www.veiligthuis.nl",
+        "beschrijving": "Een organisatie die zich inzet voor een veilige thuissituatie.",
+        "email": "info@veiligthuis.nl",
+        "telefoonnummer": "0909012345",
+        "overige_details": "Biedt ondersteuning en advies bij huiselijk geweld."
+    },
+    {
+        "naam": "Innovatie Hub",
+        "type": "Bedrijf",
+        "website": "https://www.innovatiehub.nl",
+        "beschrijving": "Een bedrijf dat innovatieve producten en diensten ontwikkelt.",
+        "email": "info@innovatiehub.nl",
+        "telefoonnummer": "1001234567",
+        "overige_details": "Focust op start-ups en nieuwe technologieën."
+    }
+]
