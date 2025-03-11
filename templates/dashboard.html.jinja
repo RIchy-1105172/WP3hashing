@@ -8,13 +8,22 @@
         <div class="card-container">
             {% for onderzoek in onderzoeken %}
                 <div class="card">
-                    <h5>Organisatie {{ onderzoek.organisatie_id }}</h5>
+                    <h5>Organisatie: {{ onderzoek.organisatie_naam }}</h5>
                     <p>{{ onderzoek.beschrijving }}</p>
                     <p>Leeftijd: {{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</p>
-                    <button class="btn show-popup" data-id="{{ onderzoek.id }}" data-beschrijving="{{ onderzoek.beschrijving }}" data-organisatie="{{ onderzoek.organisatie_id }}" data-leeftijd="{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}" data-locatie="{{ onderzoek.locatie }}" data-betaling="{{ onderzoek.beloning }}">Interesse tonen</button>
+                    <button class="btn show-popup" 
+                        data-id="{{ onderzoek.id }}" 
+                        data-beschrijving="{{ onderzoek.beschrijving }}" 
+                        data-organisatie="{{ onderzoek.organisatie_naam }}" 
+                        data-leeftijd="{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}" 
+                        data-locatie="{{ onderzoek.locatie }}" 
+                        data-betaling="{{ onderzoek.beloning }}">
+                        Interesse tonen
+                    </button>
                 </div>
             {% endfor %}
         </div>
+        
         
         <h3 class="section-title">Mijn Onderzoeken</h3>
         <h5 class="subsection-title">In afwachting van goedkeuring</h5>
@@ -51,8 +60,8 @@
             <span class="close">&times;</span>
             <h4 id="popup-title"></h4>
             <p id="popup-description"></p>
-            <p><strong>Leeftijd:</strong> <span id="popup-age"></span></p>
-            <p><strong>Organisatie:</strong> <span id="popup-organization"></span></p>
+            <p><strong>Verzochte leeftijd:</strong> <span id="popup-age"></span></p>
+            <p><strong>Organisatie naam:</strong> <span id="popup-organization"></span></p>
             <p><strong>Locatie:</strong> <span id="popup-location"></span></p>
             <p><strong>Beloning:</strong> <span id="popup-reward"></span></p>
         </div>
@@ -66,6 +75,8 @@
             let popupDescription = document.getElementById("popup-description");
             let popupAge = document.getElementById("popup-age");
             let popupOrganization = document.getElementById("popup-organization");
+            let popupLocation = document.getElementById("popup-location");
+            let popupReward = document.getElementById("popup-reward");
             let closeBtn = document.querySelector(".close");
 
             document.querySelectorAll(".show-popup").forEach(button => {
@@ -74,6 +85,8 @@
                     popupDescription.innerText = this.dataset.beschrijving;
                     popupAge.innerText = this.dataset.leeftijd;
                     popupOrganization.innerText = this.dataset.organisatie;
+                    popupLocation.innerText = this.dataset.locatie;
+                    popupReward.innerText = this.dataset.betaling;
                     popup.style.display = "flex";
                 });
             });

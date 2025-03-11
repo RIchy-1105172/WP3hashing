@@ -126,7 +126,15 @@ def user_dashboard():
     cursor.execute("""
         SELECT * FROM onderzoeken
     """)
-    onderzoeken = cursor.fetchall()
+    onderzoeken = [dict(row) for row in cursor.fetchall()]
+
+    cursor.execute("""
+        SELECT id, naam FROM organisaties
+    """)
+    organisaties = dict(cursor.fetchall())
+
+    for onderzoek in onderzoeken:
+        onderzoek['organisatie_naam'] = organisaties.get(onderzoek['organisatie_id'], "Onbekend")
 
     return render_template('dashboard.html.jinja', onderzoeken=onderzoeken)
 
