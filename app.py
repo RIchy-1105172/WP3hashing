@@ -1,7 +1,17 @@
 import sqlite3
-from flask import Flask, render_template, redirect
+from flask import Flask, g, render_template
+from routes import main_routes, beheerder_routes, ervaringsdeskundige_routes
+from database import close_connection
 
 app = Flask(__name__)
+
+app.teardown_appcontext(close_connection)
+
+# adding routes
+main_routes(app)
+beheerder_routes(app)
+ervaringsdeskundige_routes(app)
+
 DATABASE = 'database.db'
 
 def get_db():
@@ -20,9 +30,22 @@ def close_connection(exception):
 @app.route('/dashboard')
 def index():
     return render_template('beheerder_dashboard.html.jinja')
+
 @app.route('/profile_list', methods=['GET', 'POST'])
-def profielenlijst():
-    return render_template('profile_list.html')
+def profile_list():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT voornaam, achternaam, postcode, emailadres, telefoonnummer, geboortedatum FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('profile_list.html', ervaringsdeskundigen=ervaringsdeskundigen)
+
+@app.route('/personal_profile', methods=['GET', 'POST'])
+def personal_profile():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM ervaringsdeskundigen")
+    ervaringsdeskundigen = cursor.fetchall()
+    return render_template('personal_profile.html', ervaringsdeskundigen=ervaringsdeskundigen)
 
 @app.route('/')
 def overview():
