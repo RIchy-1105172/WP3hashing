@@ -36,7 +36,6 @@
                 </select>
             </div>
         </div>
-        </div>
     </section>
     <section>
         <h2>onderzoeken</h2>
@@ -91,10 +90,18 @@
                     </div>
                     <div class="card-right">
                         <a href="/beheerder/profile/{{ persoon.user_id }}">details</a>
-                    </div>
-                    <div class="card-bottom">
                         <p>{{ persoon.telefoonnummer }}</p>
                         <p>{{ persoon.email }}</p>
+                    </div>
+                    <div class="card-bottom">
+                        {% if persoon.user_status == 7 %}
+                            <button>goedkeuren</button>
+                        {% endif %}
+                        <p>{{ persoon.status }}</p>
+                        {% if persoon.user_status == 7 %}
+                            <button>afwijzen</button>
+                        {% endif %}
+
                     </div>
                 </div>
             {% endfor %}

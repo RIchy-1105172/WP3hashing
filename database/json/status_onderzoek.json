@@ -22,5 +22,17 @@
     {
         "name": "Geannuleerd",
         "beschrijving": "Het onderzoek is geannuleerd."
+    },
+    {
+        "name": "Nieuw",
+        "beschrijving": "Moet gecontrolleerd worden"
+    },
+        {
+        "name": "geaccepteerd",
+        "beschrijving": "Gecontrolleerd en geaccepteerd"
+    },
+        {
+        "name": "afgewezen",
+        "beschrijving": "Gecontrolleerd en afgewezen"
     }
 ]

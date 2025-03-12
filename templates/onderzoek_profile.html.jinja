@@ -29,11 +29,33 @@
                 <form action="">
                     <select id="change-status" onchange="updateStatus({{ onderzoek.id }}) ">
                         {% for status in statussen %}
-                            <option value="{{ status.id }}" {% if status.name == onderzoek.status %} selected {% endif %}>{{ status.name }}</option>
+                            <option value="{{ status.id }}" {% if status.name == onderzoek.status %}
+                                    selected {% endif %}>{{ status.name }}</option>
                         {% endfor %}
                     </select>
-                <div class="response">{{ onderzoek.status_id }}</div></form>
+                    <div class="response">{{ onderzoek.status_id }}</div>
+                </form>
             </div>
+        </section>
+        <section>
+            <h2>aanmeldingen</h2>
+            <table class="aanmelding-container">
+                <tr>
+                    <th>naam</th>
+                    <th>mail</th>
+                    <th>telefoon</th>
+                    <th>profiel</th>
+                </tr>
+                {% for deelname in deelnames %}
+                    <tr>
+                        <td>{{ deelname.voornaam }} {{ deelname.achternaam }}</td>
+                        <td>{{ deelname.email }}</td>
+                        <td>{{ deelname.telefoonnummer }}</td>
+                        <td><a href="/beheerder/profile/{{ deelname.id }}">details</a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+
         </section>
     </div>
 {% endblock %}

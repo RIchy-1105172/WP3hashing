@@ -3,7 +3,7 @@ from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
 from werkzeug.exceptions import abort
 from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
-    get_onderzoek_status, get_status_name, get_locaties
+    get_onderzoek_status, get_status_name, get_locaties, get_deelname_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -131,7 +131,10 @@ def onderzoek(onderzoek_id):
     onderzoek_details = join_onderzoek_data(cursor, onderzoek_id)
     onderzoek_statussen = get_onderzoek_status(cursor)
 
-    return render_template('onderzoek_profile.html.jinja', onderzoek=onderzoek_details, statussen=onderzoek_statussen)
+    deelnames = get_deelname_onderzoek_details(cursor, onderzoek_id)
+    for deelname in deelnames:
+        print(deelname)
+    return render_template('onderzoek_profile.html.jinja', deelnames=deelnames, onderzoek=onderzoek_details, statussen=onderzoek_statussen)
 
 #weergeven van een lijst van alle ervaringsdeskundige
 @beheerder.route("/ervaringsdeskundige/overview")

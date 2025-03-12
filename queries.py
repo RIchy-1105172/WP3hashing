@@ -1,8 +1,9 @@
 from database.db import get_db
 from flask import flash
 
+
 def join_onderzoek_data(cursor, onderzoek_id):
-    #Get everything from the onderzoek, the beperking, type_beperking and organisatie naam and beschrijving
+    # Get everything from the onderzoek, the beperking, type_beperking and organisatie naam and beschrijving
     query = '''
         SELECT o.*, b.naam as beperking_naam, b.beschrijving as beperking_beschrijving,
         tb.name as type_beperking_naam, tb.description as type_beperking_beschrijving,
@@ -21,21 +22,22 @@ def join_onderzoek_data(cursor, onderzoek_id):
     cursor.execute(query, (onderzoek_id,))
     row = cursor.fetchone()
 
-    #if empty return nothing
+    # if empty return nothing
     if row:
-        print(f'join data: {dict(row)}')
         return dict(row)
     else:
         return None
 
+
 def get_ervaringdeskundige_details(cursor, user_id):
     query = '''
-        SELECT e.*, u.*, b.*, ib.name as beperking_intensiteit, b.naam as beperking_naam
+        SELECT e.*, u.*, b.*, ib.name as beperking_intensiteit, b.naam as beperking_naam, s.name as status, s.beschrijving as status_beschrijving
         FROM ervaringsdeskundigen e
         LEFT JOIN users u ON e.user_id = u.id
         LEFT JOIN ervaringsdeskundige_beperkingen eb ON e.id = eb.ervaringsdeskundige_id
         LEFT JOIN beperking b ON eb.beperking_id = b.id
         LEFT JOIN intensiteit_beperking ib ON eb.intensiteit_beperking_id = ib.id
+        LEFT JOIN status_onderzoek s ON u.user_status = s.id
         WHERE e.id = ?
     '''
 
@@ -48,23 +50,29 @@ def get_ervaringdeskundige_details(cursor, user_id):
     else:
         return None
 
-def get_deelname_onderzoek_details(cursor, user_id):
-    query='''
+
+def get_deelname_onderzoek_details(cursor, onderzoek_id):
+    query = '''
         SELECT do.*, u.*, o.*
         FROM deelname_onderzoek do
         LEFT JOIN users u ON do.deelname_id = u.id
         LEFT JOIN onderzoeken o ON do.onderzoek_id = o.id
-        WHERE do.deelname_id = ?
+        WHERE do.onderzoek_id = ?
     '''
 
-    cursor.execute(query, (user_id,))
-    row = cursor.fetchone()
-    print("Raw Query Result:", dict(row))
+    cursor.execute(query, (onderzoek_id,))
+    rows = cursor.fetchall()
 
-    if row:
-        return dict(row)
+    if rows:
+        results = []
+        for row in rows:
+            result = {key: row[key] for key in row.keys()}
+            results.append(result)
+        print("Processed Query Results:", results)
+        return results
     else:
         return None
+
 
 def get_onderzoek_details(cursor, zoek_filters=None):
     query = 'SELECT * FROM onderzoeken WHERE 1=1'
@@ -76,11 +84,11 @@ def get_onderzoek_details(cursor, zoek_filters=None):
 
     onderzoeken = cursor.execute(query, query_filters).fetchall()
     onderzoeken_with_details = []
-    #loop through all the onderzoeken
-    #convert the onderzoek in a dict since you cannot update a row
-    #Use the onderzoek id to get the correct beperking and type_beperking
-    #If there is data "update" the dict otherwise "N/A"
-    #Create new list with updated details
+    # loop through all the onderzoeken
+    # convert the onderzoek in a dict since you cannot update a row
+    # Use the onderzoek id to get the correct beperking and type_beperking
+    # If there is data "update" the dict otherwise "N/A"
+    # Create new list with updated details
     for onderzoek in onderzoeken:
         onderzoek_dict = dict(onderzoek)
 
@@ -104,10 +112,10 @@ def get_onderzoek_details(cursor, zoek_filters=None):
                 'provincie': onderzoek_details.get('provincie', 'N/A'),
             })
 
-
             onderzoeken_with_details.append(onderzoek_dict)
 
     return onderzoeken_with_details
+
 
 def create_user(username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum):
     try:
@@ -116,7 +124,8 @@ def create_user(username, email, password, voornaam, achternaam, postcode, gesla
         cursor = db.cursor()
 
         query = 'INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, user_status, is_mod) VALUES (?,?,?,?,?,?,?,?,?,3,1)'
-        cursor.execute(query, (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum))
+        cursor.execute(query, (
+        username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum))
 
         db.commit()
 
@@ -128,16 +137,19 @@ def create_user(username, email, password, voornaam, achternaam, postcode, gesla
         print(f'Error: {e}')
         flash('Creating user failed', 'failed')
 
+
 def get_onderzoek_status(cursor):
     query = '''SELECT * FROM status_onderzoek'''
     cursor.execute(query)
     statussen = cursor.fetchall()
     return statussen
 
+
 def get_status_name(cursor, status_id):
     cursor.execute("SELECT * FROM status_onderzoek WHERE id = ?", (status_id,))
     data = cursor.fetchone()
     return data
+
 
 def get_locaties(cursor):
     cursor.execute("SELECT * FROM locaties")
