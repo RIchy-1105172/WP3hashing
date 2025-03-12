@@ -1,10 +1,11 @@
 import json
 import os
-from init_db import init_db
+from database.init_db import init_db
 from flask import Flask
 from database.db import get_db
-
+print(os.path.abspath(os.path.dirname(__file__)))
 basedir = os.path.abspath(os.path.dirname(__file__))
+print(basedir)
 
 
 def get_json_path(filename):

@@ -7,12 +7,6 @@ from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_ond
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
-def main_routes(app):
-    @app.route('/')
-    def index():
-        return "index"
-
-#Weergeven van alle informatie gezamenlijk
 @beheerder.route("/dashboard")
 def dashboard():
     session['logged_in'] = True

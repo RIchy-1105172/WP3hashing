@@ -1,163 +1,222 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% extends 'base.html.jinja' %}
+
+{% block main %}
+    <div class="dashboard-container">
+        <h1 class="dashboard-title">Welkom op het Dashboard</h1>
+        
+        <h3 class="section-title">Aanvragen van Organisaties</h3>
+        <div class="card-container">
+            {% for onderzoek in onderzoeken %}
+                <div class="card">
+                    <h5>Organisatie: {{ onderzoek.organisatie_naam }}</h5>
+                    <p>{{ onderzoek.beschrijving }}</p>
+                    <p>Leeftijd: {{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</p>
+                    <button class="btn show-popup" 
+                        data-id="{{ onderzoek.id }}" 
+                        data-beschrijving="{{ onderzoek.beschrijving }}" 
+                        data-organisatie="{{ onderzoek.organisatie_naam }}" 
+                        data-leeftijd="{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}" 
+                        data-locatie="{{ onderzoek.locatie }}" 
+                        data-betaling="{{ onderzoek.beloning }}">
+                        Interesse tonen
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+        
+        
+        <h3 class="section-title">Mijn Onderzoeken</h3>
+        <h5 class="subsection-title">In afwachting van goedkeuring</h5>
+        <div class="card-container">
+            {% for onderzoek in onderzoeken if onderzoek.status_onderzoek_id == 1 %}
+                <div class="card">
+                    <h5>Onderzoek {{ onderzoek.id }} - {{ onderzoek.beschrijving }}</h5>
+                    <p>Status: <span class="status status-pending">In afwachting</span></p>
+                </div>
+            {% endfor %}
+        </div>
+        <h5 class="subsection-title">Afgekeurde onderzoeken</h5>
+        <div class="card-container">
+            {% for onderzoek in onderzoeken if onderzoek.status_onderzoek_id == 2 %}
+                <div class="card">
+                    <h5>Onderzoek {{ onderzoek.id }} - {{ onderzoek.beschrijving }}</h5>
+                    <p>Status: <span class="status status-rejected">Afgekeurd</span></p>
+                </div>
+            {% endfor %}
+        </div>
+        <h5 class="subsection-title">Goedgekeurde onderzoeken</h5>
+        <div class="card-container">
+            {% for onderzoek in onderzoeken if onderzoek.status_onderzoek_id == 3 %}
+                <div class="card">
+                    <h5>Onderzoek {{ onderzoek.id }} - {{ onderzoek.beschrijving }}</h5>
+                    <p>Status: <span class="status status-approved">Goedgekeurd</span></p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h4 id="popup-title"></h4>
+            <p id="popup-description"></p>
+            <p><strong>Verzochte leeftijd:</strong> <span id="popup-age"></span></p>
+            <p><strong>Organisatie naam:</strong> <span id="popup-organization"></span></p>
+            <p><strong>Locatie:</strong> <span id="popup-location"></span></p>
+            <p><strong>Beloning:</strong> <span id="popup-reward"></span></p>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let popup = document.getElementById("popup");
+            let popupTitle = document.getElementById("popup-title");
+            let popupDescription = document.getElementById("popup-description");
+            let popupAge = document.getElementById("popup-age");
+            let popupOrganization = document.getElementById("popup-organization");
+            let popupLocation = document.getElementById("popup-location");
+            let popupReward = document.getElementById("popup-reward");
+            let closeBtn = document.querySelector(".close");
+
+            document.querySelectorAll(".show-popup").forEach(button => {
+                button.addEventListener("click", function() {
+                    popupTitle.innerText = "Onderzoek " + this.dataset.id;
+                    popupDescription.innerText = this.dataset.beschrijving;
+                    popupAge.innerText = this.dataset.leeftijd;
+                    popupOrganization.innerText = this.dataset.organisatie;
+                    popupLocation.innerText = this.dataset.locatie;
+                    popupReward.innerText = this.dataset.betaling;
+                    popup.style.display = "flex";
+                });
+            });
+
+            closeBtn.addEventListener("click", function() {
+                popup.style.display = "none";
+            });
+
+            window.addEventListener("click", function(event) {
+                if (event.target === popup) {
+                    popup.style.display = "none";
+                }
+            });
+        });
+    </script>
+
     <style>
-        .sidebar {
-            width: 200px;
-            height: 100vh;
-            background: #4a00e0;
-            color: white;
-            padding: 20px;
-            position: fixed;
+        body {
+            background: var(--background-color);
+            margin: 0;
+            padding: 0;
         }
-
-        .content {
-            margin-left: 220px;
+        .dashboard-container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0;
             padding: 20px;
+            background: var(--primary-background);
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
-
-        .card {
-            background: #6a11cb;
-            color: white;
-            padding: 20px;
+        .dashboard-title {
             text-align: center;
+            color: var(--blue);
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .section-title {
+            color: var(--blue);
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .subsection-title {
+            color: var(--blue);
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: var(--blue);
+            color: white;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
-            transition: 0.3s ease-in-out;
+            flex: 1 1 300px;
+            min-width: 250px;
+            max-width: 600px;
         }
-
-        .card:hover {
-            box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .status {
+        .btn {
+            background: var(--secondary-color);
             color: white;
-            background: green;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 10px auto 0 auto;
+            width: 100%;
+        }
+        .btn:hover {
+            background: var(--secondary-hover-color);
+        }
+        .status {
             padding: 5px 10px;
             border-radius: 5px;
-        }
-
-        .status-pending {
-            background: orange;
-        }
-
-        .status-rejected {
-            background: red;
-        }
-
-        .status-approved {
-            background: green;
-        }
-
-        .status-base {
-            border: 5px;
-            padding: 2px;
-            border-radius: 5px;
-        }
-
-        .nav-item {
-            background: #6a11cb;
             color: white;
-            padding: 10px;
-            margin-bottom: 10px;
+        }
+        .status-pending { background: orange; }
+        .status-rejected { background: red; }
+        .status-approved { background: green; }
+
+        .popup {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 20px;
             border-radius: 10px;
+            width: auto;
             text-align: center;
-            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
-            transition: 0.3s ease-in-out;
+            position: relative;
         }
 
-        .nav-item:hover {
-            background: #5a0fb8;
-            box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.3);
-            padding: 12px;
-        }
-
-        .nav-link {
-            color: white;
-            text-decoration: none;
+        .popup-content h4 {
+            font-size: 1.4em;
             font-weight: bold;
-            display: block;
+            margin-bottom: 10px;
         }
 
+        .popup p {
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
 
+        .popup-content span {
+            font-weight: bold;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
     </style>
-</head>
-<body>
-
-    <div class="sidebar">
-        <h3>Admin Panel</h3>
-        <ul class="nav flex-column">
-            <li class="nav-item"><a class="nav-link text-white" href="#">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link text-white" href="#">Articles</a></li>
-            <li class="nav-item"><a class="nav-link text-white" href="#">Settings</a></li>
-        </ul>
-    </div>
-
-   <div class="content">
-
-    <h3>Aanvragen van Organisaties</h3>
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card">
-                <h5>Organisatie X</h5>
-                <p>Filter: Leeftijd 18-35, Beschikbaar op maandag</p>
-                <button class="btn btn-primary w-100">Interesse tonen</button>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card">
-                <h5>Organisatie Y</h5>
-                <p>Filter: Beperking: Visueel, Leeftijd 25-50</p>
-                <button class="btn btn-primary w-100">Interesse tonen</button>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card">
-                <h5>Organisatie Z</h5>
-                <p>Filter: Beschikbaar in de avonden, Leeftijd 30-60</p>
-                <button class="btn btn-primary w-100">Interesse tonen</button>
-            </div>
-        </div>
-    </div>
-
-    <h3 class="mt-4">Mijn Onderzoeken</h3>
-
-    <h5>In afwachting van goedkeuring</h5>
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card">
-                <h5>Onderzoek A</h5>
-                <p>Status: <span class="status-base status-pending">In afwachting</span></p>
-            </div>
-        </div>
-    </div>
-
-    <h5 class="mt-3">Afgekeurde onderzoeken</h5>
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card">
-                <h5>Onderzoek B</h5>
-                <p>Status: <span class="status-base status-rejected">Afgekeurd</span></p>
-            </div>
-        </div>
-    </div>
-
-    <h5 class="mt-3">Goedgekeurde onderzoeken</h5>
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card">
-                <h5>Onderzoek C</h5>
-                <p>Status: <span class="status-base status-approved">Goedgekeurd</span></p>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-</body>
-</html>
+{% endblock %}
