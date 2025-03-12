@@ -141,9 +141,9 @@ function updateOnderzoekenList(onderzoeken) {
                 <h5>${onderzoek.doelgroep_leeftijd_van} - ${onderzoek.doelgroep_leeftijd_tot} <i class="fa-regular fa-user"></i></h5>
                 <h5>
                     ${onderzoek.type_beperking_id === 1 ? 'auditief <i class="fa-regular fa-file-audio"></i>' :
-                      onderzoek.type_beperking_id === 2 ? 'visueel <i class="fa-regular fa-eye"></i>' :
-                      onderzoek.type_beperking_id === 3 ? 'motorisch <i class="fa-regular fa-hand"></i>' :
-                      onderzoek.type_beperking_id === 4 ? 'cognitief <i class="fa-regular fa-comment"></i>' : ''}
+            onderzoek.type_beperking_id === 2 ? 'visueel <i class="fa-regular fa-eye"></i>' :
+                onderzoek.type_beperking_id === 3 ? 'motorisch <i class="fa-regular fa-hand"></i>' :
+                    onderzoek.type_beperking_id === 4 ? 'cognitief <i class="fa-regular fa-comment"></i>' : ''}
                 </h5>
                 <h5>${onderzoek.stad}</h5>  
                 <h5>${onderzoek.datum_vanaf} open</h5><h5>${onderzoek.datum_tot} dicht</h5>
@@ -157,3 +157,32 @@ function updateOnderzoekenList(onderzoeken) {
         onderzoekenList.appendChild(div);
     });
 }
+
+document.getElementById("makeAdmin").addEventListener("click", function() {
+    let userID = this.getAttribute("data-user-id");
+
+    // Fetch the latest is_admin status from the server
+    fetch(`/beheerder/get_user/${userID}`)
+        .then(response => response.json())
+        .then(data => {
+            let isAdmin = data.is_admin;
+
+            // Toggle the is_admin value
+            let newState = !isAdmin;
+
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", `/beheerder/make_admin`, true);
+            xhr.setRequestHeader('Content-type', 'application/json');
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    document.getElementById("adminShower").innerText = newState ? "beheerder" : "controle";
+                    document.getElementById("makeAdmin").innerText = newState ? "Remove Admin" : "Make Admin";
+                    console.log(xhr.responseText);
+                } else if (xhr.readyState === 4) {
+                    console.error("Failed to update admin status");
+                }
+            };
+            xhr.send(JSON.stringify({ user_id: userID, is_admin: newState }));
+        })
+        .catch(err => console.error("Error fetching user data:", err));
+});

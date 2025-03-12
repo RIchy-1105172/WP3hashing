@@ -2,7 +2,13 @@
 
 {% block main %}
     <h1>Profiel</h1>
+    <div>
     <h2>{{ user.voornaam }} {{ user.achternaam }}</h2>
+    <p id="adminShower">{% if user.is_admin %}
+    	beheerder
+        {% else %}
+        controle
+    {% endif %} </p></div>
 
     <!--If userId is logged in-->
     {% if session['user_id'] == user.id %}
@@ -127,9 +133,10 @@
             </form>-->
 
             </section>
-            <section><h3>
-                onderzoeken
-            </h3></section>
+            <section>
+                <h3>onderzoeken</h3>
+                <p>Geen aanmeldingen, <a href="/user_dashboard">interesse klik hier!</a></p>
+            </section>
         </div>
         <!--If userId is not logged in-->
     {% else %}
@@ -142,10 +149,16 @@
                 <p>{{ user.geslacht }}</p>
                 <p>{{ user.geboortedatum }}</p>
                 <p>{{ user.postcode }}</p>
+                {% if session['is_admin'] == true and user.is_mod == true %}
+                    <button data-user-id="{{ user.id }}" data-is-admin="{{ user.is_admin }}" id="makeAdmin">{% if user.is_admin %}
+                    	Remove Admin {% else %} Make Admin
+                    {% endif %} </button>
+                {% endif %}
             </section>
             {% if session['is_mod'] == True %}
                 <section>
                     <h3>onderzoeken</h3>
+                    <p>Geen aanmeldingen, <a href="/user_dashboard">interesse klik hier!</a></p>
                 </section>
             {% endif %}
         </div>

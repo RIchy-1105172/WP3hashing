@@ -12,6 +12,7 @@ def dashboard():
     session['logged_in'] = True
     session['user_id'] = 5
     session['is_mod'] = True
+    session['is_admin'] = True
     db = get_db()
     cursor = db.cursor()
 
@@ -88,6 +89,7 @@ def overview():
 def profile(user_id):
     db = get_db()
     cursor = db.cursor()
+
     cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     user_id = cursor.fetchone()
     return render_template('beheerder_profile.html.jinja', user=user_id)
@@ -156,6 +158,40 @@ def get_status():
     status = get_status_name(cursor, status_id)
 
     return jsonify({'status_naam': status['name'], 'status_beschrijving': status['beschrijving']})
+
+@beheerder.route("/make_admin", methods=['GET', 'POST'])
+def make_admin():
+    db = get_db()
+    cursor = db.cursor()
+
+    data = request.json
+    user_id = data.get('user_id')
+
+    cursor.execute("SELECT is_admin FROM users WHERE id = ?", (user_id,))
+    user = cursor.fetchone()
+    if user['is_admin']:
+        new_state = False
+    else:
+        new_state = True
+
+    cursor.execute("UPDATE users SET is_admin = ? WHERE id = ?", (new_state, user_id))
+    db.commit()
+
+    return jsonify(f"Updated {user_id} to {new_state}")
+
+
+@beheerder.route('/get_user/<int:user_id>', methods=['GET'])
+def get_user(user_id):
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute("SELECT is_admin FROM users WHERE id = ?", (user_id,))
+    user = cursor.fetchone()
+
+    if user:
+        return jsonify({"is_admin": user['is_admin']})
+    else:
+        return jsonify({"error": "User not found"}), 404
 
 #Nodig voor het veranderen van status van de onderzoek
 @beheerder.route("/update_status/<int:onderzoek_id>", methods=['GET', 'POST'])
