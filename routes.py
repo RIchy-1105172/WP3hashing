@@ -1,3 +1,5 @@
+from types import NoneType
+
 from database import db
 from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
@@ -134,8 +136,11 @@ def onderzoek(onderzoek_id):
     onderzoek_statussen = get_onderzoek_status(cursor)
 
     deelnames = get_deelname_onderzoek_details(cursor, onderzoek_id)
-    for deelname in deelnames:
-        print(deelname)
+    if deelnames:
+        for deelname in deelnames:
+            print(deelname)
+    else:
+        deelnames = get_deelname_onderzoek_details(cursor, 1)
     return render_template('onderzoek_profile.html.jinja', deelnames=deelnames, onderzoek=onderzoek_details, statussen=onderzoek_statussen)
 
 #weergeven van een lijst van alle ervaringsdeskundige
@@ -196,7 +201,7 @@ def get_user(user_id):
 #Nodig voor het veranderen van status van de onderzoek
 @beheerder.route("/update_status/<int:onderzoek_id>", methods=['GET', 'POST'])
 def update_status(onderzoek_id):
-    new_status = request.json.get('onderzoek_status')
+    new_status = request.json.get('status')
     print(f'new status: {new_status}')
     db = get_db()
     cursor = db.cursor()

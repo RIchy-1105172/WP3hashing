@@ -72,7 +72,7 @@ def get_deelname_onderzoek_details(cursor, onderzoek_id):
         print("Processed Query Results:", results)
         return results
     else:
-        return None
+        return False
 
 
 def get_onderzoek_details(cursor, zoek_filters=None):

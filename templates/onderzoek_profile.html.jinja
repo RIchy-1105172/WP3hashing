@@ -38,28 +38,31 @@
             </div>
         </section>
         <section class="section-aanmelding">
-            <h2>aanmeldingen</h2>
-            <table class="aanmelding-container">
-                <tr>
-                    <th>naam</th>
-                    <th>mail</th>
-                    <th>telefoon</th>
-                    <th>status</th>
-                    <th>toelating</th>
-                    <th>profiel</th>
-                </tr>
-                {% for deelname in deelnames %}
+                <h2>aanmeldingen</h2>
+                <table class="aanmelding-container">
                     <tr>
-                        <td>{{ deelname.voornaam }} {{ deelname.achternaam }}</td>
-                        <td>{{ deelname.email }}</td>
-                        <td>{{ deelname.telefoonnummer }}</td>
-                        <td>{{ deelname.status }}</td>
-                        <td><button>accepteren</button> - <button>afwijzen</button></td>
-                        <td><a href="/beheerder/profile/{{ deelname.id }}">details</a></td>
+                        <th>naam</th>
+                        <th>mail</th>
+                        <th>telefoon</th>
+                        <th>status</th>
+                        <th>toelating</th>
+                        <th>profiel</th>
                     </tr>
-                {% endfor %}
-            </table>
-
+                    {% for deelname in deelnames %}
+                        <tr>
+                            <td>{{ deelname.voornaam }} {{ deelname.achternaam }}</td>
+                            <td>{{ deelname.email }}</td>
+                            <td>{{ deelname.telefoonnummer }}</td>
+                            <td>{{ deelname.status }}</td>
+                            <td>
+                                <button>accepteren</button>
+                                -
+                                <button>afwijzen</button>
+                            </td>
+                            <td><a href="/beheerder/profile/{{ deelname.id }}">details</a></td>
+                        </tr>
+                    {% endfor %}
+                </table>
         </section>
     </div>
 {% endblock %}

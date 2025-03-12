@@ -3,23 +3,28 @@ document.addEventListener('DOMContentLoaded', function () {
     if (button) {
         button.addEventListener('click', function () {
             const onderzoek_id = this.getAttribute('data-onderzoek-id');
-            console.log('onderzoek_id: ' + onderzoek_id);
-            fetch(`/beheerder/change_status/${onderzoek_id}`, {
+            console.log('Button clicked, onderzoek_id:', onderzoek_id);
+
+            fetch(`/beheerder/update_status/${onderzoek_id}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({status: 4})
+                body: JSON.stringify({ status: 8 })
             })
-                .then(res => res.json())
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    return res.json();
+                })
                 .then(data => {
+                    console.log('Response data:', data);
                     if (data.success) {
                         location.reload();
                     } else {
                         alert('Failed to change status');
                     }
                 })
-                .catch((err) => console.log('Error: ', err));
+                .catch((err) => console.log('Error:', err));
         });
     } else {
         console.log('Could not find id "goedkeuren"');
@@ -31,23 +36,28 @@ document.addEventListener('DOMContentLoaded', function () {
     if (button) {
         button.addEventListener('click', function () {
             const onderzoek_id = this.getAttribute('data-onderzoek-id');
-            console.log('onderzoek_id: ' + onderzoek_id);
-            fetch(`/beheerder/change_status/${onderzoek_id}`, {
+            console.log('Button clicked, onderzoek_id:', onderzoek_id);
+
+            fetch(`/beheerder/update_status/${onderzoek_id}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({status: 6})
+                body: JSON.stringify({ status: 9 })
             })
-                .then(res => res.json())
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    return res.json();
+                })
                 .then(data => {
+                    console.log('Response data:', data);
                     if (data.success) {
                         location.reload();
                     } else {
                         alert('Failed to change status');
                     }
                 })
-                .catch((err) => console.log('Error: ', err));
+                .catch((err) => console.log('Error:', err));
         });
     } else {
         console.log('Could not find id "afkeuren"');
@@ -72,15 +82,29 @@ function updateUser(userId, button) {
 }
 
 function updateStatus(onderzoek_id) {
+    console.log(onderzoek_id);
     let xhr = new XMLHttpRequest();
     let newStatus = document.getElementById('change-status').value;
-    xhr.open("POST", `/beheerder/update_status/${onderzoek_id}`, true);
-    xhr.setRequestHeader('Content-type', 'application/json');
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-            getStatusName(newStatus);
-        }
-    };
+    fetch(`/beheerder/update_status/${onderzoek_id}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ status: newStatus })
+            })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('Response data:', data);
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Failed to change status');
+                    }
+                })
+                .catch((err) => console.log('Error:', err));
     xhr.send(JSON.stringify({onderzoek_status: newStatus}));
 }
 
