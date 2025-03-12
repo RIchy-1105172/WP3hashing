@@ -3,7 +3,7 @@ from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
 from werkzeug.exceptions import abort
 from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
-    get_onderzoek_status, get_status_name
+    get_onderzoek_status, get_status_name, get_locaties
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -14,6 +14,8 @@ def dashboard():
     session['is_mod'] = True
     db = get_db()
     cursor = db.cursor()
+
+    locaties = get_locaties(cursor)
 
     #everything from users/onderzoeken table
     ervaringsdeskundigen = cursor.execute("SELECT * FROM ervaringsdeskundigen").fetchall()
@@ -40,7 +42,20 @@ def dashboard():
 
     onderzoeken_with_details = get_onderzoek_details(cursor)
 
-    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details)
+    type_beperkingen = cursor.execute("SELECT * FROM type_beperking").fetchall()
+    status_onderzoek = cursor.execute("SELECT * FROM status_onderzoek").fetchall()
+    return render_template('beheerder_dashboard.html.jinja', status_onderzoek=status_onderzoek, type_beperkingen=type_beperkingen, ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details, locaties=locaties)
+
+@beheerder.route("/filter_onderzoeken", methods=['GET', 'POST'])
+def filter_onderzoeken():
+    db = get_db()
+    cursor = db.cursor()
+
+    filters = request.json
+    print(filters)
+    filtered_onderzoeken = get_onderzoek_details(cursor, filters)
+
+    return jsonify(filtered_onderzoeken)
 
 #Weergeven van een lijst van alle beheerders
 @beheerder.route("/overview", methods=['GET', 'POST'])

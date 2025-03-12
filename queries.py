@@ -7,12 +7,14 @@ def join_onderzoek_data(cursor, onderzoek_id):
         SELECT o.*, b.naam as beperking_naam, b.beschrijving as beperking_beschrijving,
         tb.name as type_beperking_naam, tb.description as type_beperking_beschrijving,
         og.naam as organisatie_naam, og.beschrijving as organisatie_beschrijving,
-        so.name as status, so.beschrijving as status_beschrijving
+        so.name as status, so.beschrijving as status_beschrijving,
+        l.naam as locatie_naam, l.beschrijving as locatie_beschrijving, l.postcode, l.huisnummer, l.stad, l.provincie
         FROM onderzoeken o
         LEFT JOIN beperking b ON o.beperking_id = b.id
         LEFT JOIN type_beperking tb ON b.type_beperking_id = tb.id
         LEFT JOIN organisaties og ON o.organisatie_id = og.id
         LEFT JOIN status_onderzoek so ON o.status_onderzoek_id = so.id
+        LEFT JOIN locaties l ON o.locatie_id = l.locatie_id
         WHERE o.id = ?
     '''
 
@@ -21,6 +23,7 @@ def join_onderzoek_data(cursor, onderzoek_id):
 
     #if empty return nothing
     if row:
+        print(f'join data: {dict(row)}')
         return dict(row)
     else:
         return None
@@ -63,8 +66,15 @@ def get_deelname_onderzoek_details(cursor, user_id):
     else:
         return None
 
-def get_onderzoek_details(cursor):
-    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+def get_onderzoek_details(cursor, zoek_filters=None):
+    query = 'SELECT * FROM onderzoeken WHERE 1=1'
+    query_filters = []
+
+    if zoek_filters and 'locatie_id' in zoek_filters and zoek_filters['locatie_id']:
+        query += ' AND locatie_id = ?'
+        query_filters.append((zoek_filters['locatie_id']))
+
+    onderzoeken = cursor.execute(query, query_filters).fetchall()
     onderzoeken_with_details = []
     #loop through all the onderzoeken
     #convert the onderzoek in a dict since you cannot update a row
@@ -85,7 +95,13 @@ def get_onderzoek_details(cursor):
                 'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
                 'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
                 'status': onderzoek_details.get('status', 'N/A'),
-                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
+                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A'),
+                'locatie_naam': onderzoek_details.get('locatie_naam', 'N/A'),
+                'locatie_beschrijving': onderzoek_details.get('locatie_beschrijving', 'N/A'),
+                'postcode': onderzoek_details.get('postcode', 'N/A'),
+                'huisnummer': onderzoek_details.get('huisnummer', 'N/A'),
+                'stad': onderzoek_details.get('stad', 'N/A'),
+                'provincie': onderzoek_details.get('provincie', 'N/A'),
             })
 
 
@@ -122,3 +138,8 @@ def get_status_name(cursor, status_id):
     cursor.execute("SELECT * FROM status_onderzoek WHERE id = ?", (status_id,))
     data = cursor.fetchone()
     return data
+
+def get_locaties(cursor):
+    cursor.execute("SELECT * FROM locaties")
+    locaties = cursor.fetchall()
+    return locaties

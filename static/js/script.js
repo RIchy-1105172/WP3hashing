@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const button = document.getElementById('goedkeuren')
+    const button = document.getElementById('goedkeuren');
     if (button) {
         button.addEventListener('click', function () {
-            const onderzoek_id = this.getAttribute('data-onderzoek-id')
-            console.log('onderzoek_id: ' + onderzoek_id)
+            const onderzoek_id = this.getAttribute('data-onderzoek-id');
+            console.log('onderzoek_id: ' + onderzoek_id);
             fetch(`/beheerder/change_status/${onderzoek_id}`, {
                 method: 'POST',
                 headers: {
@@ -16,22 +16,22 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (data.success) {
                         location.reload();
                     } else {
-                        alert('Failed to change status')
+                        alert('Failed to change status');
                     }
                 })
                 .catch((err) => console.log('Error: ', err));
-        })
+        });
     } else {
         console.log('Could not find id "goedkeuren"');
     }
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-    const button = document.getElementById('afkeuren')
+    const button = document.getElementById('afkeuren');
     if (button) {
         button.addEventListener('click', function () {
-            const onderzoek_id = this.getAttribute('data-onderzoek-id')
-            console.log('onderzoek_id: ' + onderzoek_id)
+            const onderzoek_id = this.getAttribute('data-onderzoek-id');
+            console.log('onderzoek_id: ' + onderzoek_id);
             fetch(`/beheerder/change_status/${onderzoek_id}`, {
                 method: 'POST',
                 headers: {
@@ -44,11 +44,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (data.success) {
                         location.reload();
                     } else {
-                        alert('Failed to change status')
+                        alert('Failed to change status');
                     }
                 })
                 .catch((err) => console.log('Error: ', err));
-        })
+        });
     } else {
         console.log('Could not find id "afkeuren"');
     }
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function updateUser(userId, button) {
     let columnType = button.getAttribute("data-column-type");
-    let value = button.getAttribute("data-input-value")
+    let value = button.getAttribute("data-input-value");
     let inputValue = document.getElementById(value).value;
 
     let xhr = new XMLHttpRequest();
@@ -80,8 +80,8 @@ function updateStatus(onderzoek_id) {
         if (xhr.readyState === 4 && xhr.status === 200) {
             getStatusName(newStatus);
         }
-    }
-    xhr.send(JSON.stringify({onderzoek_status: newStatus}))
+    };
+    xhr.send(JSON.stringify({onderzoek_status: newStatus}));
 }
 
 function getStatusName(status_id) {
@@ -92,15 +92,68 @@ function getStatusName(status_id) {
         if (xhr.readyState === 4 && xhr.status === 200) {
             let response = JSON.parse(xhr.responseText);
             let statusName = response.status_naam;
-            let onderzoek_status_beschrijving = response.status_beschrijving
+            let onderzoek_status_beschrijving = response.status_beschrijving;
             if (statusName && onderzoek_status_beschrijving) {
                 document.getElementById('onderzoek_status').innerText = statusName;
                 document.getElementById('onderzoek_status_beschrijving').innerText = onderzoek_status_beschrijving;
                 console.log('changed status: ' + statusName);
             } else {
-                console.error('Status description not found for status ID:', statusId);
+                console.error('Status description not found for status ID:', status_id);
             }
         }
-    }
-    xhr.send(JSON.stringify({ status_id: status_id }));
+    };
+    xhr.send(JSON.stringify({status_id: status_id}));
+}
+
+function filterOnderzoeken() {
+    let locatieId = document.getElementById('filter-locatie').value;
+    let filters = {
+        locatie_id: locatieId
+    };
+
+    let xhr = new XMLHttpRequest();
+    xhr.open("POST", `/beheerder/filter_onderzoeken`, true);
+    xhr.setRequestHeader('Content-type', 'application/json');
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            let onderzoeken = JSON.parse(xhr.responseText);
+            updateOnderzoekenList(onderzoeken);
+        }
+    };
+    xhr.send(JSON.stringify(filters));
+}
+
+function updateOnderzoekenList(onderzoeken) {
+    let onderzoekenList = document.getElementById('dynamic-onderzoek')
+    onderzoekenList.innerHTML = '';
+    onderzoeken.forEach(onderzoek => {
+        console.log(onderzoek);
+        let div = document.createElement('div');
+        div.classList.add('card-body', 'card-onderzoek');
+        div.innerHTML = `
+            <div class="card-left">
+                <h3>${onderzoek.beperking_naam}</h3>
+                <p>${onderzoek.beschrijving}</p>
+                <h6>${onderzoek.organisatie_naam}</h6>
+            </div>
+            <div class="card-right">
+                <a href="/beheerder/onderzoek/${onderzoek.id}">details</a>
+                <h5>${onderzoek.doelgroep_leeftijd_van} - ${onderzoek.doelgroep_leeftijd_tot} <i class="fa-regular fa-user"></i></h5>
+                <h5>
+                    ${onderzoek.type_beperking_id === 1 ? 'auditief <i class="fa-regular fa-file-audio"></i>' :
+                      onderzoek.type_beperking_id === 2 ? 'visueel <i class="fa-regular fa-eye"></i>' :
+                      onderzoek.type_beperking_id === 3 ? 'motorisch <i class="fa-regular fa-hand"></i>' :
+                      onderzoek.type_beperking_id === 4 ? 'cognitief <i class="fa-regular fa-comment"></i>' : ''}
+                </h5>
+                <h5>${onderzoek.stad}</h5>  
+                <h5>${onderzoek.datum_vanaf} open</h5><h5>${onderzoek.datum_tot} dicht</h5>
+            </div>
+            <div class="card-bottom">
+                ${onderzoek.status_onderzoek_id === 3 ? '<button id="goedkeuren" data-onderzoek-id="' + onderzoek.id + '">goedkeuren</button>' : ''}
+                <p>status: ${onderzoek.status}</p>
+                ${onderzoek.status_onderzoek_id === 3 ? '<button id="afkeuren" data-onderzoek-id="' + onderzoek.id + '">afwijzen</button>' : ''}
+            </div>
+        `;
+        onderzoekenList.appendChild(div);
+    });
 }

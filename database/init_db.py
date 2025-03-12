@@ -1,7 +1,6 @@
 import sqlite3
 from config import DATABASE
 
-
 def init_db():
     try:
         # Connect, Cursor
@@ -10,7 +9,7 @@ def init_db():
 
         drop_tables(cursor)
 
-        # "Change"
+        # Create tables
         create_user_table(cursor)
         create_type_beperking_table(cursor)
         create_intensiteit_beperking_table(cursor)
@@ -19,6 +18,7 @@ def init_db():
         create_ervaringsdeskundige_beperking_table(cursor)
         create_status_onderzoek_table(cursor)
         create_type_onderzoek_table(cursor)
+        create_locaties_table(cursor)
         create_onderzoek_table(cursor)
         create_organisatie_table(cursor)
         create_deelname_onderzoek_table(cursor)
@@ -27,7 +27,7 @@ def init_db():
 
         # Commit, Close
         conn.commit()
-        print('Succesfully created database and tables!')
+        print('Successfully created database and tables!')
     except Exception as e:
         conn.rollback()
         print(f'Error: {e}')
@@ -48,6 +48,7 @@ def drop_tables(cursor):
     cursor.execute('DROP TABLE IF EXISTS deelname_onderzoek')
     cursor.execute('DROP TABLE IF EXISTS contactpersoon')
     cursor.execute('DROP TABLE IF EXISTS contactpersoon_organisatie')
+    cursor.execute('DROP TABLE IF EXISTS locaties')
 
 def create_status_onderzoek_table(cursor):
     cursor.execute('''
@@ -59,10 +60,6 @@ def create_status_onderzoek_table(cursor):
     ''')
 
 def create_user_table(cursor):
-    # elk account heeft deze basis
-    # ervaringsdeskundige krijgen extra informatie bij de "ervaringsdeskundige" tabel
-    # is_mod <- Kan goedkeuren
-    # is_admin <- kan beheerders aanmaken/aanpassen, Je bent ook mod als je admin bent
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -167,6 +164,19 @@ def create_organisatie_table(cursor):
         )
     ''')
 
+def create_locaties_table(cursor):
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS locaties (
+            locatie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            naam TEXT NOT NULL,
+            beschrijving TEXT,
+            postcode TEXT,
+            huisnummer TEXT,
+            stad TEXT,
+            provincie TEXT
+        )
+    ''')
+
 def create_onderzoek_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS onderzoeken (
@@ -176,7 +186,7 @@ def create_onderzoek_table(cursor):
             beschrijving TEXT,
             datum_vanaf DATE DEFAULT CURRENT_TIMESTAMP,
             datum_tot DATE,
-            locatie TEXT,
+            locatie_id INTEGER,
             met_beloning BOOLEAN DEFAULT 0,
             beloning TEXT,
             type_beperking_id INTEGER NOT NULL,
@@ -189,7 +199,8 @@ def create_onderzoek_table(cursor):
             FOREIGN KEY (type_beperking_id) REFERENCES type_beperking(id)
             FOREIGN KEY (beperking_id) REFERENCES beperking(id)
             FOREIGN KEY (status_onderzoek_id) REFERENCES status_onderzoek(id),
-            FOREIGN KEY (type_onderzoek_id) REFERENCES type_onderzoek(id)
+            FOREIGN KEY (type_onderzoek_id) REFERENCES type_onderzoek(id),
+            FOREIGN KEY (locatie_id) REFERENCES locaties(locatie_id)
         )
     ''')
 
@@ -199,9 +210,9 @@ def create_deelname_onderzoek_table(cursor):
     deelname_id INTEGER,
     onderzoek_id INTEGER,
     deelname_status INTEGER,
-    PRIMARY KEY (deelname_id, onderzoek_id)
-    FOREIGN KEY (deelname_id) REFERENCES users(id)
-    FOREIGN KEY (onderzoek_id) REFERENCES onderzoeken(id)
+    PRIMARY KEY (deelname_id, onderzoek_id),
+    FOREIGN KEY (deelname_id) REFERENCES users(id),
+    FOREIGN KEY (onderzoek_id) REFERENCES onderzoeken(id),
     FOREIGN KEY (deelname_status) REFERENCES status_onderzoek(id)
     )''')
 
@@ -222,7 +233,7 @@ def create_contactpersoon_organisatie_table(cursor):
         organisatie_id INTEGER,
         contactpersoon_id INTEGER,
         PRIMARY KEY (organisatie_id, contactpersoon_id),
-        FOREIGN KEY (organisatie_id) REFERENCES organisatie(id),
+        FOREIGN KEY (organisatie_id) REFERENCES organisaties(id),
         FOREIGN KEY (contactpersoon_id) REFERENCES contactpersoon(id)
     )
     ''')

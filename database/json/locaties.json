@@ -1,0 +1,92 @@
+[
+    {
+        "locatie_id": 1,
+        "naam": "Rotterdam",
+        "beschrijving": "Grote stad in Zuid-Holland",
+        "postcode": "3011AA",
+        "huisnummer": "1",
+        "stad": "Rotterdam",
+        "provincie": "Zuid-Holland"
+    },
+    {
+        "locatie_id": 2,
+        "naam": "Amsterdam",
+        "beschrijving": "Hoofdstad van Nederland",
+        "postcode": "1011AB",
+        "huisnummer": "2",
+        "stad": "Amsterdam",
+        "provincie": "Noord-Holland"
+    },
+    {
+        "locatie_id": 3,
+        "naam": "Den Haag",
+        "beschrijving": "Politiek centrum van Nederland",
+        "postcode": "2511AD",
+        "huisnummer": "3",
+        "stad": "Den Haag",
+        "provincie": "Zuid-Holland"
+    },
+    {
+        "locatie_id": 4,
+        "naam": "Utrecht",
+        "beschrijving": "Centrale stad in Nederland",
+        "postcode": "3511AE",
+        "huisnummer": "4",
+        "stad": "Utrecht",
+        "provincie": "Utrecht"
+    },
+    {
+        "locatie_id": 5,
+        "naam": "Eindhoven",
+        "beschrijving": "Technologische hub in Brabant",
+        "postcode": "5611AK",
+        "huisnummer": "5",
+        "stad": "Eindhoven",
+        "provincie": "Noord-Brabant"
+    },
+    {
+        "locatie_id": 6,
+        "naam": "Leiden",
+        "beschrijving": "Historische stad met universiteit",
+        "postcode": "2311AW",
+        "huisnummer": "6",
+        "stad": "Leiden",
+        "provincie": "Zuid-Holland"
+    },
+    {
+        "locatie_id": 7,
+        "naam": "Groningen",
+        "beschrijving": "Noordelijke stad met universiteit",
+        "postcode": "9711AM",
+        "huisnummer": "7",
+        "stad": "Groningen",
+        "provincie": "Groningen"
+    },
+    {
+        "locatie_id": 8,
+        "naam": "Nijmegen",
+        "beschrijving": "Oude stad aan de Waal",
+        "postcode": "6511AH",
+        "huisnummer": "8",
+        "stad": "Nijmegen",
+        "provincie": "Gelderland"
+    },
+    {
+        "locatie_id": 9,
+        "naam": "Maastricht",
+        "beschrijving": "Stad in het zuiden van Nederland",
+        "postcode": "6211AA",
+        "huisnummer": "9",
+        "stad": "Maastricht",
+        "provincie": "Limburg"
+    },
+    {
+        "locatie_id": 10,
+        "naam": "Tilburg",
+        "beschrijving": "Industriële stad in Noord-Brabant",
+        "postcode": "5011AB",
+        "huisnummer": "10",
+        "stad": "Tilburg",
+        "provincie": "Noord-Brabant"
+    }
+]

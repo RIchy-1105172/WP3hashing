@@ -8,60 +8,76 @@
     <section>
         <h4>SEARCH FILTER</h4>
         <div class="card-container">
-            <div class="card-body">
-                <h3>Locatie</h3>
-                <p>Language</p>
-                <p>Language</p>
-                <p>Language</p>
+            <div id="card-filter" class="card-body">
+                <label for="filter-locatie">Locatie</label>
+                <select name="filter-locatie" id="filter-locatie" onchange="filterOnderzoeken()">
+                    <option value="">All</option>
+                    {% for locatie in locaties %}
+                        <option value="{{ locatie.locatie_id }}">{{ locatie.stad }}</option>
+                    {% endfor %}
+                </select>
             </div>
-            <div class="card-body">
-                <h3>beperking</h3>
-                <p>Language</p>
-                <p>Language</p>
-                <p>Language</p>
+            <div id="card-filter" class="card-body">
+                <label for="filter-beperking">doelgroep</label>
+                <select name="filter-beperking" id="filter-beperking" onchange="">
+                    <option value="">All</option>
+                    {% for type in type_beperkingen %}
+                        <option value="{{ type.id }}">{{ type.name }}</option>
+                    {% endfor %}
+                </select>
             </div>
+            <div id="card-filter" class="card-body">
+                <label for="filter-status">status</label>
+                <select name="filter-status" id="filter-status" onchange="">
+                    <option value="">All</option>
+                    {% for status in status_onderzoek %}
+                        <option value="{{ status.id }}">{{ status.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
         </div>
     </section>
     <section>
-        <!-- Single row cards-->
         <h2>onderzoeken</h2>
-        <div class="card-container">
-                {% for onderzoek in onderzoeken %}
-                    <div class="card-body card-onderzoek">
-                        <div class="card-left">
-                            <h3>{{ onderzoek.beperking_naam }}</h3>
-                            <p>{{ onderzoek.beschrijving }}</p>
-                            <h6>{{ onderzoek.organisatie_naam }}</h6>
-                        </div>
-                        <div class="card-right">
-                            <a href="/beheerder/onderzoek/{{ onderzoek.id }}">details</a>
-                            <h5>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }} <i
-                                    class="fa-regular fa-user"></i></h5>
-                            <h5>
-                                {% if onderzoek.type_beperking_id == 1 %}
-                                    auditief <i class="fa-regular fa-file-audio"></i>
-                                {% elif onderzoek.type_beperking_id == 2 %}
-                                    visueel <i class="fa-regular fa-eye"></i>
-                                {% elif onderzoek.type_beperking_id == 3 %}
-                                    motorisch <i class="fa-regular fa-hand"></i>
-                                {% elif onderzoek.type_beperking_id == 4 %}
-                                    cognitief <i class="fa-regular fa-comment"></i>
-                                {% endif %}</h5>
-                            <h5>{{ onderzoek.locatie }}</h5>
-                            <h5>{{ onderzoek.datum_vanaf }} open</h5><h5>{{ onderzoek.datum_tot }} dicht</h5>
-                        </div>
-                        <div class="card-bottom">
-                            {% if onderzoek.status_onderzoek_id == 3 %}
-                                <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}">goedkeuren</button>
-                            {% endif %}
-                            <p>status: {{ onderzoek.status }}</p>
-                            {% if onderzoek.status_onderzoek_id == 3 %}
-                                <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}">afwijzen</button>
-                            {% endif %}
-                        </div>
+        <div id="dynamic-onderzoek" class="card-container">
+            {% for onderzoek in onderzoeken %}
+                <div class="card-body card-onderzoek">
+                    <div class="card-left">
+                        <h3>{{ onderzoek.beperking_naam }}</h3>
+                        <p>{{ onderzoek.beschrijving }}</p>
+                        <h6>{{ onderzoek.organisatie_naam }}</h6>
                     </div>
-                {% endfor %}
-            </div>
+                    <div class="card-right">
+                        <a href="/beheerder/onderzoek/{{ onderzoek.id }}">details</a>
+                        <h5>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }} <i
+                                class="fa-regular fa-user"></i></h5>
+                        <h5>
+                            {% if onderzoek.type_beperking_id == 1 %}
+                                auditief <i class="fa-regular fa-file-audio"></i>
+                            {% elif onderzoek.type_beperking_id == 2 %}
+                                visueel <i class="fa-regular fa-eye"></i>
+                            {% elif onderzoek.type_beperking_id == 3 %}
+                                motorisch <i class="fa-regular fa-hand"></i>
+                            {% elif onderzoek.type_beperking_id == 4 %}
+                                cognitief <i class="fa-regular fa-comment"></i>
+                            {% endif %}
+                        </h5>
+                        <h5>{{ onderzoek.stad }}</h5>
+                        <h5>{{ onderzoek.datum_vanaf }} open</h5><h5>{{ onderzoek.datum_tot }} dicht</h5>
+                    </div>
+                    <div class="card-bottom">
+                        {% if onderzoek.status_onderzoek_id == 3 %}
+                            <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}">goedkeuren</button>
+                        {% endif %}
+                        <p>status: {{ onderzoek.status }}</p>
+                        {% if onderzoek.status_onderzoek_id == 3 %}
+                            <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}">afwijzen</button>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     </section>
     <section>
         <h2>ervaringsdeskundige</h2>

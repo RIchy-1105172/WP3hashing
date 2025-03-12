@@ -115,6 +115,19 @@ section {
     gap: 1rem
 }
 
+#card-filter {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+#card-filter select{
+    padding: 1rem;
+}
+
 .card-body {
     display: grid;
     grid-template-columns: auto auto;
