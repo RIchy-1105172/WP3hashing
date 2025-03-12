@@ -1,43 +1,31 @@
+from database import db
 from database.db import get_db  # Import from db.py
-from flask import render_template, request, redirect, url_for, flash, Blueprint
+from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
 from werkzeug.exceptions import abort
-from queries import get_onderzoek_details, get_ervaringdeskundige_details
+from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
+    get_onderzoek_status, get_status_name
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
 @beheerder.route("/dashboard")
 def dashboard():
+    session['logged_in'] = True
+    session['user_id'] = 5
+    session['is_mod'] = True
     db = get_db()
     cursor = db.cursor()
 
     #everything from users/onderzoeken table
     ervaringsdeskundigen = cursor.execute("SELECT * FROM ervaringsdeskundigen").fetchall()
-    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+    deelname_onderzoek = cursor.execute("SELECT * FROM deelname_onderzoek").fetchall()
 
-    onderzoeken_with_details = []
-    #loop through all the onderzoeken
-    #convert the onderzoek in a dict since you cannot update a row
-    #Use the onderzoek id to get the correct beperking and type_beperking
-    #If there is data "update" the dict otherwise "N/A"
-    #Create new list with updated details
-    for onderzoek in onderzoeken:
-        onderzoek_dict = dict(onderzoek)
-        onderzoek_details = get_onderzoek_details(cursor, onderzoek['id'])
+    deelname_with_details = []
 
-        if onderzoek_details:
-            onderzoek_dict.update({
-                'beperking_naam': onderzoek_details.get('beperking_naam', 'N/A'),
-                'beperking_beschrijving': onderzoek_details.get('beperking_beschrijving', 'N/A'),
-                'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
-                'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
-                'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
-                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
-                'status': onderzoek_details.get('status', 'N/A'),
-                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
-            })
+    onderzoek_deelname = cursor.execute("SELECT * FROM deelname_onderzoek").fetchall()
+    for deelnemer in onderzoek_deelname:
+        deelname_dict = dict(deelnemer)
+        deelname_with_details.append(deelnemer)
 
-
-            onderzoeken_with_details.append(onderzoek_dict)
 
     ervaringsdeskundige_with_details = []
     for ervaringsdeskundige in ervaringsdeskundigen:
@@ -48,26 +36,130 @@ def dashboard():
                 'beperking_intensiteit': ervaringsdeskundige_details.get('beperking_intensiteit', 'N/A'),
                 'beperking_naam': ervaringsdeskundige_details.get('beperking_naam', 'N/A'),
             })
-        print(ervaringsdeskundige_details)
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
 
-    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details)
+    onderzoeken_with_details = get_onderzoek_details(cursor)
 
-@beheerder.route("/overview")
+    return render_template('beheerder_dashboard.html.jinja', ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details)
+
+#Weergeven van een lijst van alle beheerders
+@beheerder.route("/overview", methods=['GET', 'POST'])
 def overview():
+    if session.get('logged_in'):
+        print(f'logged in')
+
+    if request.method=='POST':
+        username = request.form['username']
+        email = request.form['email']
+        password = request.form['password']
+        voornaam = request.form['voornaam']
+        achternaam = request.form['achternaam']
+        postcode = request.form['postcode']
+        geslacht = request.form['geslacht']
+        telefoonnummer = request.form['telefoonnummer']
+        geboortedatum =request.form['geboortedatum']
+
+        create_user(username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum)
+        return redirect(url_for('beheerder.overview'))
+
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM ervaringsdeskundigen")
-    ervaringsdeskundigen = cursor.fetchall()
-    return render_template('beheerder_overview.html.jinja', ervaringsdeskundigen = ervaringsdeskundigen)
+    cursor.execute("SELECT * FROM users WHERE is_mod == 1")
+    beheerders = cursor.fetchall()
+    return render_template('beheerder_overview.html.jinja', beheerders=beheerders)
 
+#Weergeven van een profiel van een gebruiker zowel, admin, mod of ervaringsdeskundige
 @beheerder.route("/profile/<int:user_id>")
 def profile(user_id):
     db = get_db()
     cursor = db.cursor()
-    cursor.execute("SELECT * FROM ervaringsdeskundigen WHERE id = ?", (user_id,))
+    cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     user_id = cursor.fetchone()
     return render_template('beheerder_profile.html.jinja', user=user_id)
+
+@beheerder.route("/change_user", methods=['GET', 'POST'])
+def change_user():
+    data = request.get_json()
+    user_id = data.get('id')
+    column_type = data.get('column_type')
+    new_input_value = data.get('input_value')
+
+    conn = get_db()
+    cursor = conn.cursor()
+
+    query = f"update users set {column_type} = ? where id = ?"
+    cursor.execute(query, (new_input_value, user_id))
+    conn.commit()
+    conn.close()
+
+    if cursor.rowcount > 0:
+        return jsonify({'message': f'Record {user_id} updated successfully'}), 200
+    else:
+        return jsonify({'message': 'Record not found'}), 404
+
+#Weergeven van een lijst van alle onderzoeken
+@beheerder.route("/onderzoek/overview", methods=['GET', 'POST'])
+def onderzoek_overview():
+    db = get_db()
+    cursor = db.cursor()
+
+    onderzoeken = get_onderzoek_details(cursor)
+
+    return render_template('onderzoek_overview.html.jinja', onderzoeken=onderzoeken)
+
+#Weergeven van details van een onderzoek
+@beheerder.route("/onderzoek/<int:onderzoek_id>", methods=['GET', 'POST'])
+def onderzoek(onderzoek_id):
+    db = get_db()
+    cursor = db.cursor()
+
+    onderzoek_details = join_onderzoek_data(cursor, onderzoek_id)
+    onderzoek_statussen = get_onderzoek_status(cursor)
+
+    return render_template('onderzoek_profile.html.jinja', onderzoek=onderzoek_details, statussen=onderzoek_statussen)
+
+#weergeven van een lijst van alle ervaringsdeskundige
+@beheerder.route("/ervaringsdeskundige/overview")
+def ervaringsdeskundige_overview():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM users WHERE is_mod == 0")
+    ervaringdeskundigen = cursor.fetchall()
+    return render_template('ervaringsdeskundige_overview.html.jinja', ervaringdeskundigen=ervaringdeskundigen)
+
+@beheerder.route("/get_status", methods=['GET', 'POST'])
+def get_status():
+    db = get_db()
+    cursor = db.cursor()
+
+    data = request.get_json()
+    status_id = data.get('status_id')
+
+    status = get_status_name(cursor, status_id)
+
+    return jsonify({'status_naam': status['name'], 'status_beschrijving': status['beschrijving']})
+
+#Nodig voor het veranderen van status van de onderzoek
+@beheerder.route("/update_status/<int:onderzoek_id>", methods=['GET', 'POST'])
+def update_status(onderzoek_id):
+    new_status = request.json.get('onderzoek_status')
+    print(f'new status: {new_status}')
+    db = get_db()
+    cursor = db.cursor()
+
+    try:
+        cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
+        db.commit()
+        return jsonify(success=True)
+    except Exception as e:
+        db.rollback()
+        return jsonify(success=False, error=str(e))
+    finally:
+        cursor.close()
+
+
+
+
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])

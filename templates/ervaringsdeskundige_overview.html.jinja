@@ -1,5 +1,28 @@
 {% extends 'base.html.jinja' %}
 
 {% block main %}
+    <h1>Ervaringdeskundigen</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>username</th>
+            <th>voornaam</th>
+            <th>achternaam</th>
+            <th>telefoon</th>
+            <th>email</th>
+            <th>Profile</th>
+        </tr>
+        </thead>
+        {% for ervaringdeskundige in ervaringdeskundigen %}
+            <tr>
+                <td>{{ ervaringdeskundige.username }}</td>
+                <td>{{ ervaringdeskundige.voornaam }}</td>
+                <td>{{ ervaringdeskundige.achternaam }}</td>
+                <td>{{ ervaringdeskundige.telefoonnummer }}</td>
+                <td>{{ ervaringdeskundige.email }}</td>
+                <td><a href="/beheerder/profile/{{ ervaringdeskundige.id }}">details</a></td>
+            </tr>
 
+        {% endfor %}
+    </table>
 {% endblock %}

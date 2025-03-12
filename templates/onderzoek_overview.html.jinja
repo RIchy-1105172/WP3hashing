@@ -1,5 +1,30 @@
 {% extends 'base.html.jinja' %}
 
 {% block main %}
+    <h1>Onderzoeken</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>beschrijving</th>
+            <th>doelgroep</th>
+            <th>status</th>
+            <th>max aanmeldingen</th>
+            <th>aanmeldingen</th>
+            <th>organisatie</th>
+            <th>Details</th>
+        </tr>
+        </thead>
+        {% for onderzoek in onderzoeken %}
+            <tr>
+                <td>{{ onderzoek.beschrijving }}</td>
+                <td>{{ onderzoek.type_beperking_naam }}</td>
+                <td>{{ onderzoek.status }}</td>
+                <td>99</td>
+                <td>23</td>
+                <td>{{ onderzoek.organisatie_naam }}</td>
+                <td><a href="/beheerder/onderzoek/{{ onderzoek.id }}">details</a></td>
+            </tr>
 
+        {% endfor %}
+    </table>
 {% endblock %}

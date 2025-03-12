@@ -8,18 +8,26 @@
     <link href="{{ url_for('static', filename='css/base.css') }}" rel="stylesheet" type="text/css">
 </head>
 <body>
+{% with messages=get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category,message in messages %}
+            <div class='alert alert-{{ category }}'>{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
 {% block header %}
     <header>
-    <div class="logo">
-                <h1>Name</h1>
-    </div>
+        <div class="logo">
+            <h1>Name</h1>
+        </div>
 
         <nav>
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Beheerders</a></li>
-                <li><a href="#">Ervaringsdeskundigen</a></li>
-                <li><a href="#">Organisaties</a></li>
+                <li><a href="/beheerder/dashboard">Home</a></li>
+                <li><a href="/beheerder/overview">Beheerders</a></li>
+                <li><a href="/beheerder/ervaringsdeskundige/overview">Ervaringsdeskundigen</a></li>
+                <li><a href="/beheerder/onderzoek/overview">Onderzoeken</a></li>
             </ul>
         </nav>
         <div class="head-end">
@@ -44,8 +52,10 @@
                 <div class="logout">
                     <a href="{{ url_for('logout') }}">
                         <svg width="25" height="25" fill="currentColor" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
-                            <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
+                            <path fill-rule="evenodd"
+                                  d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
+                            <path fill-rule="evenodd"
+                                  d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
                         </svg>
                     </a>
                 </div>
@@ -63,7 +73,7 @@
 
 {% block footer %}
     <footer>
-        Made by {developers}
+        &copy; Made by {developers}
         <nav>
             <ul>
                 <li><a href="#">Home</a></li>
@@ -74,5 +84,7 @@
         </nav>
     </footer>
 {% endblock %}
+<script src="https://kit.fontawesome.com/be939e5fdc.js" crossorigin="anonymous"></script>
+<script src="/static/js/script.js"></script>
 </body>
 </html>

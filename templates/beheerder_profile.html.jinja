@@ -1,6 +1,155 @@
 {% extends 'base.html.jinja' %}
 
 {% block main %}
-    <h1>Profile</h1>
-    <h1>Hello, {{ user.voornaam }}!</h1>
+    <h1>Profiel</h1>
+    <h2>{{ user.voornaam }} {{ user.achternaam }}</h2>
+
+    <!--If userId is logged in-->
+    {% if session['user_id'] == user.id %}
+        <div class="section-container">
+            <section>
+                <h3>informatie</h3>
+                <section class="ajax-container">
+                    <label for="Ausername">username</label>
+                    <p>{{ user.username }}</p>
+                    <input type="text" id="Ausername" name="Ausername" placeholder="{{ user.username }}">
+                    <button data-column-type="username" data-input-value="Ausername"
+                            onclick="updateUser({{ user.id }}, this)">Change username
+                    </button>
+
+                    <label for="Aemail">email</label>
+                    <p>{{ user.email }}</p>
+
+                    <input type="text" id="Aemail" name="Aemail" placeholder="{{ user.email }}">
+                    <button data-column-type="email" data-input-value="Aemail"
+                            onclick="updateUser({{ user.id }}, this)">
+                        Change email
+                    </button>
+
+                    <label for="Apassword">password</label>
+                    <input type="password" placeholder="password">
+                    <input type="password" id="Apassword" name="Apassword" placeholder="confirm password">
+                    <button data-column-type="password" data-input-value="Apassword"
+                            onclick="updateUser({{ user.id }}, this)">
+                        Change password
+                    </button>
+
+                    <label for="Avoornaam">voornaam</label>
+                    <p>{{ user.voornaam }}</p>
+
+                    <input type="text" id="Avoornaam" name="Avoornaam" placeholder="{{ user.voornaam }}">
+                    <button data-column-type="voornaam" data-input-value="Avoornaam"
+                            onclick="updateUser({{ user.id }}, this)">
+                        Change voornaam
+                    </button>
+
+                    <label for="Aachternaam">achternaam</label>
+                    <p>{{ user.achternaam }}</p>
+
+                    <input type="text" id="Aachternaam" name="Aachternaam" placeholder="{{ user.achternaam }}">
+                    <button data-column-type="achternaam" data-input-value="Aachternaam"
+                            onclick="updateUser({{ user.id }}, this)">
+                        Change achternaam
+                    </button>
+
+                    <label for="Apostcode">postcode</label>
+                    <p>{{ user.postcode }}</p>
+
+                    <input type="text" id="Apostcode" name="Apostcode" placeholder="{{ user.postcode }}">
+                    <button data-column-type="postcode" data-input-value="Apostcode"
+                            onclick="updateUser({{ user.id }}, this)">
+                        Change postcode
+                    </button>
+
+                    <label for="Ageslacht">geslacht</label>
+                    <p>{{ user.geslacht }}</p>
+                    <select name="Ageslacht" id="Ageslacht" data-column-type="geslacht" data-input-value="Ageslacht"
+                            onchange="updateUser({{ user.id }}, this)">
+                        <option value="man" {% if user.geslacht == "man" %}selected{% endif %}>man</option>
+                        <option value="vrouw" {% if user.geslacht == "vrouw" %}selected{% endif %}>vrouw</option>
+                        <option value="niet-binair" {% if user.geslacht == "niet-binair" %}selected{% endif %}>
+                            niet-binair
+                        </option>
+                    </select>
+                    <p></p>
+
+
+                    <label for="Atelefoonnummer">telefoonnummer</label>
+                    <p>{{ user.telefoonnummer }}</p>
+
+                    <input type="text" id="Atelefoonnummer" name="Atelefoonnummer"
+                           placeholder="{{ user.telefoonnummer }}">
+                    <button data-column-type="telefoonnummer" data-input-value="Atelefoonnummer"
+                            onclick="updateUser({{ user.id }}, this)">
+                        Change telefoonnummer
+                    </button>
+
+                    <label for="Ageboortedatum">geboortedatum</label>
+                    <p>{{ user.geboortedatum }}</p>
+                    <input type="date" id="Ageboortedatum" name="Ageboortedatum" data-column-type="geboortedatum"
+                           data-input-value="Ageboortedatum" onchange="updateUser({{ user.id }}, this)"
+                           value="{{ user.geboortedatum }}">
+                    <p></p>
+                </section>
+                <div id="response"></div>
+                <section class="delete-container">
+                    <label for="delete_user">Delete account, confirm by writing "delete account"</label>
+                    <input type="text" id="delete_user" name="delete_user" placeholder="delete account">
+                    <button>delete account</button>
+                </section>
+                <!--
+            <h4>Form</h4>
+            <form method="post" action="{{ url_for("beheerder.overview") }}" class="form-container">
+                <label for="username">username</label>
+                <input type="text" id="username" name="username" placeholder="{{ user.username }}">
+                <label for="email">email</label>
+                <input type="text" id="email" name="email" placeholder="{{ user.email }}">
+                <label for="password">password</label>
+                <input type="password" id="password" name="password" placeholder="******">
+                <label for="voornaam">voornaam</label>
+                <input type="text" id="voornaam" name="voornaam" placeholder="{{ user.voornaam }}">
+                <label for="achternaam">achternaam</label>
+                <input type="text" id="achternaam" name="achternaam" placeholder="{{ user.achternaam }}">
+                <label for="postcode">postcode</label>
+                <input type="text" id="postcode" name="postcode" placeholder="{{ user.postcode }}">
+                <label for="geslacht">geslacht</label>
+                <select name="geslacht" id="geslacht">
+                    <option value="man">man</option>
+                    <option value="vrouw">vrouw</option>
+                    <option value="niet-binair">niet-binair</option>
+                </select>
+                <label for="telefoonnummer">telefoonnummer</label>
+                <input type="number" id="telefoonnummer" name="telefoonnummer" placeholder="{{ user.telefoonnummer }}">
+                <label for="geboortedatum">geboortedatum</label>
+                <input type="date" id="geboortedatum" name="geboortedatum" placeholder="{{ user.geboortedatum }}">
+
+                <input type="submit" value="Submit">
+            </form>-->
+
+            </section>
+            <section><h3>
+                onderzoeken
+            </h3></section>
+        </div>
+        <!--If userId is not logged in-->
+    {% else %}
+        <div class="section-container">
+            <section>
+                <h2>informatie</h2>
+                <p>{{ user.telefoonnummer }}</p>
+                <p>{{ user.email }}</p>
+                <br>
+                <p>{{ user.geslacht }}</p>
+                <p>{{ user.geboortedatum }}</p>
+                <p>{{ user.postcode }}</p>
+            </section>
+            {% if session['is_mod'] == True %}
+                <section>
+                    <h3>onderzoeken</h3>
+                </section>
+            {% endif %}
+        </div>
+    {% endif %}
+
+
 {% endblock %}

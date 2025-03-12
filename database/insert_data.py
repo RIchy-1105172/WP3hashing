@@ -23,6 +23,7 @@ type_onderzoek_json = get_json_path('type_onderzoek.json')
 onderzoek_json = get_json_path('onderzoeken.json')
 organisatie_json = get_json_path('organisaties.json')
 contactpersoon_json = get_json_path('contactpersonen.json')
+deelname_onderzoek_json = get_json_path('deelname_onderzoek.json')
 contactpersoon_organisatie_json = get_json_path('contactpersoon_organisatie.json')
 
 
@@ -36,15 +37,15 @@ def insert_users():
     data = load_data_json(users_json)
 
     query = '''
-        INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, is_mod, is_admin
-        ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, user_status, is_mod, is_admin
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
     '''
 
     for user in data:
         cursor.execute(query, (
             user['username'], user['email'], user['password'], user['voornaam'],
             user['achternaam'], user['postcode'], user['geslacht'],
-            user['telefoonnummer'], user['geboortedatum'], user['is_mod'], user['is_admin']))
+            user['telefoonnummer'], user['geboortedatum'],user['user_status'], user['is_mod'], user['is_admin']))
 
 
 def insert_type_beperking():
@@ -177,6 +178,15 @@ def insert_contactpersoon():
             contactpersoon['voornaam'], contactpersoon['achternaam'], contactpersoon['telefoonnummer'],
             contactpersoon['email']))
 
+def insert_deelname_onderzoek():
+    data = load_data_json(deelname_onderzoek_json)
+
+    query = '''
+        INSERT INTO deelname_onderzoek (deelname_id, onderzoek_id, deelname_status) VALUES (?,?,?)
+    '''
+
+    for do in data:
+        cursor.execute(query, (do['deelname_id'], do['onderzoek_id'], do['deelname_status']))
 
 def insert_contactpersoon_organisatie():
     data = load_data_json(contactpersoon_organisatie_json)
@@ -198,6 +208,7 @@ def insert_all():
     insert_ervaringsdeskundige_beperking()
     insert_status_onderzoek()
     insert_intensiteit_beperking()
+    insert_deelname_onderzoek()
     insert_contactpersoon_organisatie()
     insert_type_onderzoek()
     insert_type_beperking()

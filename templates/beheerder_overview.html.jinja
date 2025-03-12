@@ -1,23 +1,56 @@
 {% extends 'base.html.jinja' %}
 
 {% block main %}
-    <h1>overview</h1>
+    <h1>beheerders</h1>
     <table>
         <thead>
         <tr>
+            <th>username</th>
             <th>voornaam</th>
             <th>achternaam</th>
+            <th>telefoon</th>
+            <th>email</th>
             <th>Profile</th>
         </tr>
         </thead>
-        {% for beheerder in ervaringsdeskundigen %}
+        {% for beheerder in beheerders %}
             <tr>
+                <td>{{ beheerder.username }}</td>
                 <td>{{ beheerder.voornaam }}</td>
                 <td>{{ beheerder.achternaam }}</td>
-                <td><a href="profile/{{ beheerder.id }}">details</a></td>
+                <td>{{ beheerder.telefoonnummer }}</td>
+                <td>{{ beheerder.email }}</td>
+                <td><a href="profile/{{ beheerder.id }}">details
+                    {% if beheerder.is_admin == 1 %}*{% endif %}</a></td>
             </tr>
-
         {% endfor %}
     </table>
+    <form method="post" action="{{ url_for("beheerder.overview") }}" class="form-container">
+        <label for="username">username</label>
+        <input type="text" id="username" name="username">
+        <label for="email">email</label>
+        <input type="text" id="email" name="email">
+        <label for="password">password</label>
+        <input type="password" id="password" name="password">
+        <label for="voornaam">voornaam</label>
+        <input type="text" id="voornaam" name="voornaam">
+        <label for="achternaam">achternaam</label>
+        <input type="text" id="achternaam" name="achternaam">
+        <label for="postcode">postcode</label>
+        <input type="text" id="postcode" name="postcode">
+        <label for="geslacht">geslacht</label>
+        <select name="geslacht" id="geslacht">
+            <option value="man">man</option>
+            <option value="vrouw">vrouw</option>
+            <option value="niet-binair">niet-binair</option>
+        </select>
+        <label for="telefoonnummer">telefoonnummer</label>
+        <input type="number" id="telefoonnummer" name="telefoonnummer">
+        <label for="geboortedatum">geboortedatum</label>
+        <input type="date" id="geboortedatum" name="geboortedatum">
+
+        <input type="submit" value="Submit">
+    </form>
+    <p>* users are administrators</p>
 
 {% endblock %}

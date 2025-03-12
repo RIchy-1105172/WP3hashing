@@ -1,4 +1,7 @@
-def get_onderzoek_details(cursor, onderzoek_id):
+from database.db import get_db
+from flask import flash
+
+def join_onderzoek_data(cursor, onderzoek_id):
     #Get everything from the onderzoek, the beperking, type_beperking and organisatie naam and beschrijving
     query = '''
         SELECT o.*, b.naam as beperking_naam, b.beschrijving as beperking_beschrijving,
@@ -22,7 +25,6 @@ def get_onderzoek_details(cursor, onderzoek_id):
     else:
         return None
 
-
 def get_ervaringdeskundige_details(cursor, user_id):
     query = '''
         SELECT e.*, u.*, b.*, ib.name as beperking_intensiteit, b.naam as beperking_naam
@@ -42,3 +44,81 @@ def get_ervaringdeskundige_details(cursor, user_id):
         return dict(row)
     else:
         return None
+
+def get_deelname_onderzoek_details(cursor, user_id):
+    query='''
+        SELECT do.*, u.*, o.*
+        FROM deelname_onderzoek do
+        LEFT JOIN users u ON do.deelname_id = u.id
+        LEFT JOIN onderzoeken o ON do.onderzoek_id = o.id
+        WHERE do.deelname_id = ?
+    '''
+
+    cursor.execute(query, (user_id,))
+    row = cursor.fetchone()
+    print("Raw Query Result:", dict(row))
+
+    if row:
+        return dict(row)
+    else:
+        return None
+
+def get_onderzoek_details(cursor):
+    onderzoeken = cursor.execute("SELECT * FROM onderzoeken").fetchall()
+    onderzoeken_with_details = []
+    #loop through all the onderzoeken
+    #convert the onderzoek in a dict since you cannot update a row
+    #Use the onderzoek id to get the correct beperking and type_beperking
+    #If there is data "update" the dict otherwise "N/A"
+    #Create new list with updated details
+    for onderzoek in onderzoeken:
+        onderzoek_dict = dict(onderzoek)
+
+        onderzoek_details = join_onderzoek_data(cursor, onderzoek['id'])
+
+        if onderzoek_details:
+            onderzoek_dict.update({
+                'beperking_naam': onderzoek_details.get('beperking_naam', 'N/A'),
+                'beperking_beschrijving': onderzoek_details.get('beperking_beschrijving', 'N/A'),
+                'type_beperking_naam': onderzoek_details.get('type_beperking_naam', 'N/A'),
+                'type_beperking_beschrijving': onderzoek_details.get('type_beperking_beschrijving', 'N/A'),
+                'organisatie_naam': onderzoek_details.get('organisatie_naam', 'N/A'),
+                'organisatie_beschrijving': onderzoek_details.get('organisatie_beschrijving', 'N/A'),
+                'status': onderzoek_details.get('status', 'N/A'),
+                'status_beschrijving': onderzoek_details.get('status_beschrijving', 'N/A')
+            })
+
+
+            onderzoeken_with_details.append(onderzoek_dict)
+
+    return onderzoeken_with_details
+
+def create_user(username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum):
+    try:
+        db = get_db()
+
+        cursor = db.cursor()
+
+        query = 'INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, user_status, is_mod) VALUES (?,?,?,?,?,?,?,?,?,3,1)'
+        cursor.execute(query, (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum))
+
+        db.commit()
+
+        cursor.close()
+        db.close()
+        print(f'succes creating new user')
+        flash('User created!', 'success')
+    except Exception as e:
+        print(f'Error: {e}')
+        flash('Creating user failed', 'failed')
+
+def get_onderzoek_status(cursor):
+    query = '''SELECT * FROM status_onderzoek'''
+    cursor.execute(query)
+    statussen = cursor.fetchall()
+    return statussen
+
+def get_status_name(cursor, status_id):
+    cursor.execute("SELECT * FROM status_onderzoek WHERE id = ?", (status_id,))
+    data = cursor.fetchone()
+    return data
