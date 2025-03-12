@@ -1,7 +1,9 @@
+from database import db
 from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
 from werkzeug.exceptions import abort
-from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user
+from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
+    get_onderzoek_status, get_status_name
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 
@@ -102,7 +104,7 @@ def change_user():
         return jsonify({'message': 'Record not found'}), 404
 
 #Weergeven van een lijst van alle onderzoeken
-@beheerder.route("/onderzoek/overview")
+@beheerder.route("/onderzoek/overview", methods=['GET', 'POST'])
 def onderzoek_overview():
     db = get_db()
     cursor = db.cursor()
@@ -118,8 +120,9 @@ def onderzoek(onderzoek_id):
     cursor = db.cursor()
 
     onderzoek_details = join_onderzoek_data(cursor, onderzoek_id)
+    onderzoek_statussen = get_onderzoek_status(cursor)
 
-    return render_template('onderzoek_profile.html.jinja', onderzoek=onderzoek_details)
+    return render_template('onderzoek_profile.html.jinja', onderzoek=onderzoek_details, statussen=onderzoek_statussen)
 
 #weergeven van een lijst van alle ervaringsdeskundige
 @beheerder.route("/ervaringsdeskundige/overview")
@@ -130,10 +133,22 @@ def ervaringsdeskundige_overview():
     ervaringdeskundigen = cursor.fetchall()
     return render_template('ervaringsdeskundige_overview.html.jinja', ervaringdeskundigen=ervaringdeskundigen)
 
+@beheerder.route("/get_status", methods=['GET', 'POST'])
+def get_status():
+    db = get_db()
+    cursor = db.cursor()
+
+    data = request.get_json()
+    status_id = data.get('status_id')
+
+    status = get_status_name(cursor, status_id)
+
+    return jsonify({'status_naam': status['name'], 'status_beschrijving': status['beschrijving']})
+
 #Nodig voor het veranderen van status van de onderzoek
-@beheerder.route("/change_status/<int:onderzoek_id>", methods=['GET', 'POST'])
-def change_status(onderzoek_id):
-    new_status = request.json.get('status')
+@beheerder.route("/update_status/<int:onderzoek_id>", methods=['GET', 'POST'])
+def update_status(onderzoek_id):
+    new_status = request.json.get('onderzoek_status')
     print(f'new status: {new_status}')
     db = get_db()
     cursor = db.cursor()
@@ -147,6 +162,8 @@ def change_status(onderzoek_id):
         return jsonify(success=False, error=str(e))
     finally:
         cursor.close()
+
+
 
 
 

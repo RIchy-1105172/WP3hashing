@@ -9,15 +9,17 @@
         <div class="section-container">
             <section>
                 <h3>informatie</h3>
-                <h4>Ajax</h4>
                 <section class="ajax-container">
                     <label for="Ausername">username</label>
+                    <p>{{ user.username }}</p>
                     <input type="text" id="Ausername" name="Ausername" placeholder="{{ user.username }}">
                     <button data-column-type="username" data-input-value="Ausername"
                             onclick="updateUser({{ user.id }}, this)">Change username
                     </button>
 
                     <label for="Aemail">email</label>
+                    <p>{{ user.email }}</p>
+
                     <input type="text" id="Aemail" name="Aemail" placeholder="{{ user.email }}">
                     <button data-column-type="email" data-input-value="Aemail"
                             onclick="updateUser({{ user.id }}, this)">
@@ -25,13 +27,16 @@
                     </button>
 
                     <label for="Apassword">password</label>
-                    <input type="password" id="Apassword" name="Apassword" placeholder="******">
+                    <input type="password" placeholder="password">
+                    <input type="password" id="Apassword" name="Apassword" placeholder="confirm password">
                     <button data-column-type="password" data-input-value="Apassword"
                             onclick="updateUser({{ user.id }}, this)">
                         Change password
                     </button>
 
                     <label for="Avoornaam">voornaam</label>
+                    <p>{{ user.voornaam }}</p>
+
                     <input type="text" id="Avoornaam" name="Avoornaam" placeholder="{{ user.voornaam }}">
                     <button data-column-type="voornaam" data-input-value="Avoornaam"
                             onclick="updateUser({{ user.id }}, this)">
@@ -39,6 +44,8 @@
                     </button>
 
                     <label for="Aachternaam">achternaam</label>
+                    <p>{{ user.achternaam }}</p>
+
                     <input type="text" id="Aachternaam" name="Aachternaam" placeholder="{{ user.achternaam }}">
                     <button data-column-type="achternaam" data-input-value="Aachternaam"
                             onclick="updateUser({{ user.id }}, this)">
@@ -46,6 +53,8 @@
                     </button>
 
                     <label for="Apostcode">postcode</label>
+                    <p>{{ user.postcode }}</p>
+
                     <input type="text" id="Apostcode" name="Apostcode" placeholder="{{ user.postcode }}">
                     <button data-column-type="postcode" data-input-value="Apostcode"
                             onclick="updateUser({{ user.id }}, this)">
@@ -62,8 +71,12 @@
                             niet-binair
                         </option>
                     </select>
+                    <p></p>
+
 
                     <label for="Atelefoonnummer">telefoonnummer</label>
+                    <p>{{ user.telefoonnummer }}</p>
+
                     <input type="text" id="Atelefoonnummer" name="Atelefoonnummer"
                            placeholder="{{ user.telefoonnummer }}">
                     <button data-column-type="telefoonnummer" data-input-value="Atelefoonnummer"
@@ -76,8 +89,14 @@
                     <input type="date" id="Ageboortedatum" name="Ageboortedatum" data-column-type="geboortedatum"
                            data-input-value="Ageboortedatum" onchange="updateUser({{ user.id }}, this)"
                            value="{{ user.geboortedatum }}">
+                    <p></p>
                 </section>
                 <div id="response"></div>
+                <section class="delete-container">
+                    <label for="delete_user">Delete account, confirm by writing "delete account"</label>
+                    <input type="text" id="delete_user" name="delete_user" placeholder="delete account">
+                    <button>delete account</button>
+                </section>
                 <!--
             <h4>Form</h4>
             <form method="post" action="{{ url_for("beheerder.overview") }}" class="form-container">

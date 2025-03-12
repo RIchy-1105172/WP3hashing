@@ -64,9 +64,43 @@ function updateUser(userId, button) {
     xhr.open("POST", "/beheerder/change_user", true);
     xhr.setRequestHeader('Content-type', 'application/json');
     xhr.onreadystatechange = function () {
-        if (xhr.readyState == 4 && xhr.status == 200) {
+        if (xhr.readyState === 4 && xhr.status === 200) {
             document.getElementById('response').innerText = columnType + ' veranderd naar ' + inputValue + '!';
         }
     };
     xhr.send(JSON.stringify({id: userId, column_type: columnType, input_value: inputValue}));
+}
+
+function updateStatus(onderzoek_id) {
+    let xhr = new XMLHttpRequest();
+    let newStatus = document.getElementById('change-status').value;
+    xhr.open("POST", `/beheerder/update_status/${onderzoek_id}`, true);
+    xhr.setRequestHeader('Content-type', 'application/json');
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            getStatusName(newStatus);
+        }
+    }
+    xhr.send(JSON.stringify({onderzoek_status: newStatus}))
+}
+
+function getStatusName(status_id) {
+    let xhr = new XMLHttpRequest();
+    xhr.open("POST", `/beheerder/get_status`, true);
+    xhr.setRequestHeader('Content-type', 'application/json');
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            let response = JSON.parse(xhr.responseText);
+            let statusName = response.status_naam;
+            let onderzoek_status_beschrijving = response.status_beschrijving
+            if (statusName && onderzoek_status_beschrijving) {
+                document.getElementById('onderzoek_status').innerText = statusName;
+                document.getElementById('onderzoek_status_beschrijving').innerText = onderzoek_status_beschrijving;
+                console.log('changed status: ' + statusName);
+            } else {
+                console.error('Status description not found for status ID:', statusId);
+            }
+        }
+    }
+    xhr.send(JSON.stringify({ status_id: status_id }));
 }

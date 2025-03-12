@@ -22,17 +22,18 @@
         </section>
         <section>
             <h2>status</h2>
-            <p>{{ onderzoek.status_beschrijving }}</p>
+            <p id="onderzoek_status">{{ onderzoek.status }}</p>
+            <p id="onderzoek_status_beschrijving">{{ onderzoek.status_beschrijving }}</p>
             <div class="change-status-container">
                 <label for="change-status">Change status</label>
-                <select id="change-status">
-                    <option value="Gepland">Gepland</option>
-                    <option value="In-uitvoering">In uitvoering</option>
-                    <option value="Onder-revisie">Onder revisie</option>
-                    <option value="Validatie">Validatie</option>
-                    <option value="Voltooid">Voltooid</option>
-                    <option value="Geannuleerd">Geannuleerd</option>
-                </select></div>
+                <form action="">
+                    <select id="change-status" onchange="updateStatus({{ onderzoek.id }}) ">
+                        {% for status in statussen %}
+                            <option value="{{ status.id }}" {% if status.name == onderzoek.status %} selected {% endif %}>{{ status.name }}</option>
+                        {% endfor %}
+                    </select>
+                <div class="response">{{ onderzoek.status_id }}</div></form>
+            </div>
         </section>
     </div>
 {% endblock %}

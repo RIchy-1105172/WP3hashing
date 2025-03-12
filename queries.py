@@ -111,3 +111,14 @@ def create_user(username, email, password, voornaam, achternaam, postcode, gesla
     except Exception as e:
         print(f'Error: {e}')
         flash('Creating user failed', 'failed')
+
+def get_onderzoek_status(cursor):
+    query = '''SELECT * FROM status_onderzoek'''
+    cursor.execute(query)
+    statussen = cursor.fetchall()
+    return statussen
+
+def get_status_name(cursor, status_id):
+    cursor.execute("SELECT * FROM status_onderzoek WHERE id = ?", (status_id,))
+    data = cursor.fetchone()
+    return data
