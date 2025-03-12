@@ -140,3 +140,16 @@ def user_dashboard():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+import requests
+
+BASE_URL = "http://127.0.0.1:5000"
+
+def test_ajax_login():
+    response = requests.post(f"{BASE_URL}/login", headers={"X-Requested-With": "XMLHttpRequest"}, data={
+        "login": "test@example.com",
+        "password": "testpassword"
+    })
+    json_response = response.json()
+    assert response.status_code == 200
+    assert "success" in json_response
