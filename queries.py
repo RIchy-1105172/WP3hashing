@@ -53,10 +53,11 @@ def get_ervaringdeskundige_details(cursor, user_id):
 
 def get_deelname_onderzoek_details(cursor, onderzoek_id):
     query = '''
-        SELECT do.*, u.*, o.*
+        SELECT do.*, u.*, o.*, so.name as status, so.beschrijving as status_beschrijving
         FROM deelname_onderzoek do
         LEFT JOIN users u ON do.deelname_id = u.id
         LEFT JOIN onderzoeken o ON do.onderzoek_id = o.id
+        LEFT JOIN status_onderzoek so ON do.deelname_status = so.id
         WHERE do.onderzoek_id = ?
     '''
 

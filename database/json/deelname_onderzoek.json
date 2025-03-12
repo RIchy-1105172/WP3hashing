@@ -2,51 +2,51 @@
   {
     "deelname_id": 1,
     "onderzoek_id": 1,
-    "deelname_status": 1
+    "deelname_status": 8
   },
   {
     "deelname_id": 2,
     "onderzoek_id": 3,
-    "deelname_status": 2
+    "deelname_status": 10
   },
   {
     "deelname_id": 3,
     "onderzoek_id": 2,
-    "deelname_status": 3
+    "deelname_status": 10
   },
   {
     "deelname_id": 4,
     "onderzoek_id": 4,
-    "deelname_status": 4
+    "deelname_status": 10
   },
   {
     "deelname_id": 5,
     "onderzoek_id": 1,
-    "deelname_status": 5
+    "deelname_status": 10
   },
   {
     "deelname_id": 6,
     "onderzoek_id": 2,
-    "deelname_status": 6
+    "deelname_status": 10
   },
   {
     "deelname_id": 7,
     "onderzoek_id": 3,
-    "deelname_status": 1
+    "deelname_status": 10
   },
   {
     "deelname_id": 8,
     "onderzoek_id": 4,
-    "deelname_status": 2
+    "deelname_status": 10
   },
   {
     "deelname_id": 9,
     "onderzoek_id": 5,
-    "deelname_status": 3
+    "deelname_status": 10
   },
   {
     "deelname_id": 10,
     "onderzoek_id": 1,
-    "deelname_status": 4
+    "deelname_status": 10
   }
 ]
