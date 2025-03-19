@@ -1,13 +1,18 @@
-from types import NoneType
-
-from database import db
-from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
-from werkzeug.exceptions import abort
+from database.db import get_db
 from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
     get_onderzoek_status, get_status_name, get_locaties, get_deelname_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
+main = Blueprint("ervaringdeskundige", __name__, static_folder="static")
+
+@main.route('/')
+def home():
+    if 'username' in session:
+        return f"Welcome {session['username']}"
+    return "You are not logged in. <a href='/login'>Login to your account</a>"
+
+
 
 @beheerder.route("/dashboard")
 def dashboard():
@@ -216,10 +221,6 @@ def update_status(onderzoek_id):
     finally:
         cursor.close()
 
-
-
-
-
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])
     def ervaringsdeskundige():
@@ -278,11 +279,5 @@ def ervaringsdeskundige_routes(app):
                     flash(f"Error saving data: {e}", "error")
 
         return render_template('ervaringsdeskundige.html')
-
-def onderzoek(app):
-
-    @app.route("onderzoek", methods=['GET', 'POST'])
-    def onderzoek():
-        return render_template('onderzoek.html.jinja')
 
 

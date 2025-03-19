@@ -3,12 +3,12 @@
 {% block main %}
     <h1>Profiel</h1>
     <div>
-    <h2>{{ user.voornaam }} {{ user.achternaam }}</h2>
-    <p id="adminShower">{% if user.is_admin %}
-    	beheerder
+        <h2>{{ user.voornaam }} {{ user.achternaam }}</h2>
+        <p id="adminShower">{% if user.is_admin %}
+            beheerder
         {% else %}
-        controle
-    {% endif %} </p></div>
+            controle
+        {% endif %} </p></div>
 
     <!--If userId is logged in-->
     {% if session['user_id'] == user.id %}
@@ -149,10 +149,12 @@
                 <p>{{ user.geslacht }}</p>
                 <p>{{ user.geboortedatum }}</p>
                 <p>{{ user.postcode }}</p>
+
                 {% if session['is_admin'] == true and user.is_mod == true %}
-                    <button data-user-id="{{ user.id }}" data-is-admin="{{ user.is_admin }}" id="makeAdmin">{% if user.is_admin %}
-                    	Remove Admin {% else %} Make Admin
-                    {% endif %} </button>
+                    <button data-user-id="{{ user.id }}" data-is-admin="{{ user.is_admin }}" id="makeAdmin">
+                        {% if user.is_admin %}
+                            Remove Admin {% else %} Make Admin
+                        {% endif %} </button>
                 {% endif %}
             </section>
             {% if session['is_mod'] == True %}

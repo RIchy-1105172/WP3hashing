@@ -67,11 +67,11 @@
                     </div>
                     <div class="card-bottom">
                         {% if onderzoek.status_onderzoek_id == 3 %}
-                            <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}">goedkeuren</button>
+                            <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}" onchange="updateStatus({{ onderzoek.id }})" value="8">goedkeuren</button>
                         {% endif %}
                         <p>status: {{ onderzoek.status }}</p>
                         {% if onderzoek.status_onderzoek_id == 3 %}
-                            <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}">afwijzen</button>
+                            <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}" onchange="updateStatus({{ onderzoek.id }})" value="9">afwijzen</button>
                         {% endif %}
                     </div>
                 </div>

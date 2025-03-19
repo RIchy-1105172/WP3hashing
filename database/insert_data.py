@@ -1,8 +1,9 @@
 import json
 import os
-from database.init_db import init_db
+from database.db import init_db
 from flask import Flask
 from database.db import get_db
+from werkzeug.security import generate_password_hash, check_password_hash
 
 print(os.path.abspath(os.path.dirname(__file__)))
 basedir = os.path.abspath(os.path.dirname(__file__))
@@ -161,6 +162,19 @@ def insert_contactpersoon_organisatie():
     for co in data:
         cursor.execute(query, (co['organisatie_id'], co['contactpersoon_id']))
 
+def hash_passwords():
+    users = db.execute('SELECT id, password FROM users').fetchall()
+
+    for user in users:
+        plain_password = user['password']
+
+        hashed_password = generate_password_hash(plain_password)
+
+        db.execute('UPDATE users SET password = ? WHERE id = ?', (hashed_password, user['id']))
+
+    db.commit()
+    print("Passwords updated successfully.")
+
 def insert_all():
     insert_users()
     insert_organisatie()
@@ -190,6 +204,7 @@ if __name__ == '__main__':
         # Change
         init_db()
         insert_all()
+        hash_passwords()
 
         # Commit
         db.commit()

@@ -8,6 +8,7 @@
             text-align: center;
             padding: 50px;
         }
+
         .profile-container {
             background: white;
             padding: 20px;
@@ -16,6 +17,7 @@
             display: inline-block;
             max-width: 400px;
         }
+
         .profile-pic {
             width: 120px;
             height: 120px;
@@ -23,30 +25,37 @@
             object-fit: cover;
             border: 3px solid #3498db;
         }
+
         h2 {
             margin: 10px 0;
             color: #333;
         }
+
         p {
             color: #777;
         }
+
         .social-links a {
             margin: 0 10px;
             text-decoration: none;
             color: #3498db;
             font-size: 20px;
         }
+
         .info-section {
             margin-top: 15px;
             text-align: left;
         }
+
         .info-section h3 {
             color: #333;
             margin-bottom: 5px;
         }
+
         .info-section p {
             color: #555;
         }
+
         .upload-section {
             margin-top: 15px;
         }
@@ -57,50 +66,52 @@
 
 </head>
 <body>
-    <div class="profile-container">
-        <img id="profile-pic" class="profile-pic" src="{{ url_for('static', filename='images/profile_picture.jpg') }}" alt="Profile Picture">
-        <div class="upload-section">
-            <input type="file" id="fileInput" accept="image/*">
-        </div>
+<div class="profile-container">
+    <img id="profile-pic" class="profile-pic" src="{{ url_for('static', filename='images/profile_picture.jpg') }}"
+         alt="Profile Picture">
+    <div class="upload-section">
+        <input type="file" id="fileInput" accept="image/*">
     </div>
+</div>
 
-    <script>
-        document.getElementById('fileInput').addEventListener('change', function(event) {
-            var file = event.target.files[0];
-            if (file) {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('profile-pic').src = e.target.result;
-                }
-                reader.readAsDataURL(file);
+<script>
+    document.getElementById('fileInput').addEventListener('change', function (event) {
+        var file = event.target.files[0];
+        if (file) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('profile-pic').src = e.target.result;
             }
-        });
-    </script>
-        <h2>NAME</h2>
-        <p>Kort voorstellen:</p>
-        <p>...</p>
-        </div>
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+<div>
+    <h2>NAME</h2>
+    <p>Kort voorstellen:</p>
+    <p>...</p>
+</div>
+<div>
+    <h3>Personal info</h3>
+    <p>postcode: {{ user.voornaam }}</p>
+    <p>geslacht: {{ user.geslacht }}</p>
+    <p>geboortedatum: {{ user.geboortedatum }}</p>
+    <p>type beperking: blind</p>
+    <p>bijzonderheden: </p>
+    <p>Type onderzoek: geen </p>
+</div>
+<div>
+    <h3>Contact</h3>
+    <p>e-miail: {{ user.email }}</p>
+    <p>telefoonnummer: {{ user.telefoonnummer }}</p>
 
-            <h3>Personal info</h3>
-            <p>postcode:</p>
-            <p>geslacht:</p>
-            <p>geboortedatum:</p>
-            <p>type beperking:</p>
-            <p>bijzonderheden:</p>
-            <p>Type onderzoek:</p>
-        </div>
-
-            <h3>Contact</h3>
-            <p>e-miail:</p>
-            <p>telefoonnummer:</p>
-
-        </div>
-
-            <h3>Contactpersonen</h3>
-            <p>toezichthouder:</p>
-            <p>telefoonnummer toezichthouder:</p>
-            <p>e-mail adres toezichthouder:</p>
-            <p>voorkeur benadering:</p>
-        </div>
+</div>
+<div>
+    <h3>Contactpersonen</h3>
+    <p>toezichthouder: </p>
+    <p>telefoonnummer toezichthouder:</p>
+    <p>e-mail adres toezichthouder:</p>
+    <p>voorkeur benadering:</p>
+</div>
 </body>
 </html>
