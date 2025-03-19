@@ -3,10 +3,19 @@ from database.db import get_db
 
 api = Blueprint("api", __name__, template_folder="templates", static_folder="static")
 
+def authenticate_org(api_key):
+    return True # Optie om authenticatie te implementeren
+
 
 @api.route('/onderzoek', methods=['POST'])
 def create_onderzoek():
     data = request.json
+
+    api_key = request.headers.get("X-API-KEY")
+    organisatie_id = authenticate_org(api_key)
+
+    if not organisatie_id:
+        return jsonify({"error": "Unauthorized"}), 401
 
     required_fields = ["organisatie_id", "beschrijving", "datum_vanaf", "type_beperking_id"]
     if not all(field in data for field in required_fields):
@@ -50,3 +59,19 @@ def create_onderzoek():
     finally:
         cursor.close()
         db.close()
+    
+@api.route('/onderzoeken/<int:id>/status', methods=['PATCH'])
+def close_onderzoek(id):
+    api_key = request.headers.get("X-API-KEY")
+    organisatie_id = authenticate_org(api_key)
+
+    if not organisatie_id:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute("UPDATE onderzoeken SET status_onderzoek_id = 4 WHERE id = ? AND organisatie_id = ?", (id, organisatie_id))
+    db.commit()
+
+    return jsonify({"message": "Onderzoek closed successfully"}), 200
