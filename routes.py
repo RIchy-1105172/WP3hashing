@@ -60,7 +60,6 @@ def filter_onderzoeken():
     cursor = db.cursor()
 
     filters = request.json
-    print(filters)
     filtered_onderzoeken = get_onderzoek_details(cursor, filters)
 
     return jsonify(filtered_onderzoeken)

@@ -19,7 +19,7 @@
             </div>
             <div id="card-filter" class="card-body">
                 <label for="filter-beperking">doelgroep</label>
-                <select name="filter-beperking" id="filter-beperking" onchange="">
+                <select name="filter-beperking" id="filter-beperking" onchange="filterOnderzoeken()">
                     <option value="">All</option>
                     {% for type in type_beperkingen %}
                         <option value="{{ type.id }}">{{ type.name }}</option>
@@ -28,7 +28,7 @@
             </div>
             <div id="card-filter" class="card-body">
                 <label for="filter-status">status</label>
-                <select name="filter-status" id="filter-status" onchange="">
+                <select name="filter-status" id="filter-status" onchange="filterOnderzoeken()">
                     <option value="">All</option>
                     {% for status in status_onderzoek %}
                         <option value="{{ status.id }}">{{ status.name }}</option>

@@ -43,7 +43,7 @@ def get_ervaringdeskundige_details(cursor, user_id):
 
     cursor.execute(query, (user_id,))
     row = cursor.fetchone()
-    print("Raw Query Result:", dict(row))
+    # print("Raw Query Result:", dict(row))
 
     if row:
         return dict(row)
@@ -79,9 +79,18 @@ def get_onderzoek_details(cursor, zoek_filters=None):
     query = 'SELECT * FROM onderzoeken WHERE 1=1'
     query_filters = []
 
+    print(f'zoekfilters: {zoek_filters}')
     if zoek_filters and 'locatie_id' in zoek_filters and zoek_filters['locatie_id']:
         query += ' AND locatie_id = ?'
         query_filters.append((zoek_filters['locatie_id']))
+
+    if zoek_filters and 'doelgroep_id' in zoek_filters and zoek_filters['doelgroep_id']:
+        query += ' AND type_beperking_id = ?'
+        query_filters.append((zoek_filters['doelgroep_id']))
+
+    if zoek_filters and 'status_id' in zoek_filters and zoek_filters['status_id']:
+        query += ' AND status_onderzoek_id = ?'
+        query_filters.append((zoek_filters['status_id']))
 
     onderzoeken = cursor.execute(query, query_filters).fetchall()
     onderzoeken_with_details = []
@@ -115,6 +124,7 @@ def get_onderzoek_details(cursor, zoek_filters=None):
 
             onderzoeken_with_details.append(onderzoek_dict)
 
+    print(f'details: {onderzoeken_with_details}')
     return onderzoeken_with_details
 
 

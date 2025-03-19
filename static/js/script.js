@@ -131,8 +131,12 @@ function getStatusName(status_id) {
 
 function filterOnderzoeken() {
     let locatieId = document.getElementById('filter-locatie').value;
+    let doelgroepId = document.getElementById('filter-beperking').value;
+    let statusId = document.getElementById('filter-status').value;
     let filters = {
-        locatie_id: locatieId
+        locatie_id: locatieId,
+        doelgroep_id: doelgroepId,
+        status_id: statusId
     };
 
     let xhr = new XMLHttpRequest();
