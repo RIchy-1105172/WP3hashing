@@ -78,8 +78,9 @@ def get_deelname_onderzoek_details(cursor, onderzoek_id):
 def get_onderzoek_details(cursor, zoek_filters=None):
     query = 'SELECT * FROM onderzoeken WHERE 1=1'
     query_filters = []
+    query_sort = ' ORDER BY CASE WHEN status_onderzoek_id = 3 THEN 0 ELSE 1 END'
 
-    print(f'zoekfilters: {zoek_filters}')
+
     if zoek_filters and 'locatie_id' in zoek_filters and zoek_filters['locatie_id']:
         query += ' AND locatie_id = ?'
         query_filters.append((zoek_filters['locatie_id']))
@@ -91,6 +92,9 @@ def get_onderzoek_details(cursor, zoek_filters=None):
     if zoek_filters and 'status_id' in zoek_filters and zoek_filters['status_id']:
         query += ' AND status_onderzoek_id = ?'
         query_filters.append((zoek_filters['status_id']))
+
+    query += query_sort
+    print(f'filters: {query} {query_filters}')
 
     onderzoeken = cursor.execute(query, query_filters).fetchall()
     onderzoeken_with_details = []
@@ -124,7 +128,6 @@ def get_onderzoek_details(cursor, zoek_filters=None):
 
             onderzoeken_with_details.append(onderzoek_dict)
 
-    print(f'details: {onderzoeken_with_details}')
     return onderzoeken_with_details
 
 
