@@ -251,6 +251,10 @@
             border-radius: 5px;
             font-size: 18px;
         }
+        .prev:disabled, .next:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
     </style>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
@@ -264,6 +268,9 @@
             function updateCarousel() {
                 const offset = index * (cards[0].offsetWidth + 20);
                 wrapper.style.transform = `translateX(-${offset}px)`;
+
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index >= cards.length - visibleCards;
             }
 
             nextBtn.addEventListener("click", function() {
@@ -279,6 +286,8 @@
                     updateCarousel();
                 }
             });
+            
+            updateCarousel();
         });
     </script>
 {% endblock %}
