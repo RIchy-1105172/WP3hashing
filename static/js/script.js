@@ -82,7 +82,6 @@ function updateUser(userId, button) {
 }
 
 function updateStatus(onderzoek_id) {
-    console.log(onderzoek_id);
     let xhr = new XMLHttpRequest();
     let newStatus = document.getElementById('change-status').value;
     fetch(`/beheerder/update_status/${onderzoek_id}`, {
@@ -153,9 +152,9 @@ function filterOnderzoeken() {
 
 function updateOnderzoekenList(onderzoeken) {
     let onderzoekenList = document.getElementById('dynamic-onderzoek')
+    if (onderzoeken.length > 0) {
     onderzoekenList.innerHTML = '';
     onderzoeken.forEach(onderzoek => {
-        console.log(onderzoek);
         let div = document.createElement('div');
         div.classList.add('card-body', 'card-onderzoek');
         div.innerHTML = `
@@ -184,6 +183,9 @@ function updateOnderzoekenList(onderzoeken) {
         `;
         onderzoekenList.appendChild(div);
     });
+    } else {
+        onderzoekenList.innerHTML = 'Geen onderzoeken, pas filters aan als mogelijk';
+    }
 }
 
 document.getElementById("makeAdmin").addEventListener("click", function() {
@@ -205,7 +207,6 @@ document.getElementById("makeAdmin").addEventListener("click", function() {
                 if (xhr.readyState === 4 && xhr.status === 200) {
                     document.getElementById("adminShower").innerText = newState ? "beheerder" : "controle";
                     document.getElementById("makeAdmin").innerText = newState ? "Remove Admin" : "Make Admin";
-                    console.log(xhr.responseText);
                 } else if (xhr.readyState === 4) {
                     console.error("Failed to update admin status");
                 }

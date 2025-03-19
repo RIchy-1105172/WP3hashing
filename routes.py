@@ -49,6 +49,7 @@ def dashboard():
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
 
     onderzoeken_with_details = get_onderzoek_details(cursor)
+    print(f'onderzoeken: {onderzoeken_with_details}')
 
     type_beperkingen = cursor.execute("SELECT * FROM type_beperking").fetchall()
     status_onderzoek = cursor.execute("SELECT * FROM status_onderzoek").fetchall()
