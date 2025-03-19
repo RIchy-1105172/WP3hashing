@@ -1,9 +1,11 @@
 import sqlite3
 from flask import Flask, g, render_template
 from routes import beheerder, ervaringsdeskundige_routes
+from api import api
 from database.db import close_connection
 from flask import Flask, render_template, redirect, request, session, flash, g, jsonify, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
+from flask_cors import CORS
 
 app = Flask(__name__)
 
@@ -18,6 +20,9 @@ app.teardown_appcontext(close_connection)
 
 # adding routes
 app.register_blueprint(beheerder, url_prefix='/beheerder')
+
+CORS(api)
+app.register_blueprint(api, url_prefix='/api')
 
 DATABASE = 'database/database.db'
 
