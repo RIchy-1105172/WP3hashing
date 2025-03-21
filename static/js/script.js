@@ -184,7 +184,7 @@ function updateOnderzoekenList(onderzoeken) {
         onderzoekenList.appendChild(div);
     });
     } else {
-        onderzoekenList.innerHTML = 'Geen onderzoeken, pas filters aan als mogelijk';
+        onderzoekenList.innerHTML = '<p class="card-container">Geen onderzoeken, pas filters aan als mogelijk</p>';
     }
 }
 

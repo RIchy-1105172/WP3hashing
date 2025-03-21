@@ -1,5 +1,9 @@
 {% extends 'base.html.jinja' %}
 
+{% block head %}
+    <title>Onderzoek details</title>
+{% endblock %}
+
 {% block main %}
     <h1>Onderzoek</h1>
     <div class="section-container">
@@ -11,7 +15,7 @@
         </section>
         <section>
             <h2>doel</h2>
-            <h4>{{ onderzoek.beschrijving }}</h4>
+            <h3>{{ onderzoek.beschrijving }}</h3>
             <p>{{ onderzoek.beperking_naam }} ({{ onderzoek.type_beperking_naam }})</p>
             <p></p>
         </section>

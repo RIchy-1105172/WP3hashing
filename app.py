@@ -101,10 +101,6 @@ def user_dashboard():
 
     return render_template('dashboard.html.jinja', onderzoeken=onderzoeken)
 
-
-if __name__ == "__main__":
-    app.run(debug=True)
-
 import requests
 
 
