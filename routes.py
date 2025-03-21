@@ -208,12 +208,18 @@ def get_user(user_id):
 @beheerder.route("/update_status/<int:onderzoek_id>", methods=['GET', 'POST'])
 def update_status(onderzoek_id):
     new_status = request.json.get('status')
+    object_type = request.json.get('object_type')
     print(f'new status: {new_status}')
     db = get_db()
     cursor = db.cursor()
 
+    print(f'id: {onderzoek_id}')
     try:
-        cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
+        print(f'type: {object_type}')
+        if object_type == "onderzoek":
+            cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
+        elif object_type == "ervaringsdeskundige":
+            cursor.execute('UPDATE users SET user_status = ? WHERE id = ?', (new_status, onderzoek_id))
         db.commit()
         return jsonify(success=True)
     except Exception as e:

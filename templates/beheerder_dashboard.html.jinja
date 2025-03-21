@@ -72,13 +72,13 @@
                         </div>
                         <div class="card-bottom">
                             {% if onderzoek.status_onderzoek_id == 3 %}
-                                <button id="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}"
+                                <button class="goedkeuren" data-onderzoek-id="{{ onderzoek.id }}" data-type="onderzoek"
                                         onchange="updateStatus({{ onderzoek.id }})" value="8">goedkeuren
                                 </button>
                             {% endif %}
                             <p>status: {{ onderzoek.status }}</p>
                             {% if onderzoek.status_onderzoek_id == 3 %}
-                                <button id="afkeuren" data-onderzoek-id="{{ onderzoek.id }}"
+                                <button class="afkeuren" data-onderzoek-id="{{ onderzoek.id }}" data-type="onderzoek"
                                         onchange="updateStatus({{ onderzoek.id }})" value="9">afwijzen
                                 </button>
                             {% endif %}
@@ -107,11 +107,16 @@
                     </div>
                     <div class="card-bottom">
                         {% if persoon.user_status == 7 %}
-                            <button>goedkeuren</button>
+                            <button class="goedkeuren" data-onderzoek-id="{{ persoon.user_id }}"
+                                    data-type="ervaringsdeskundige"
+                                    onchange="updateStatus({{ persoon.user_id }})" value="8">goedkeuren
+                            </button>
                         {% endif %}
                         <p>{{ persoon.status }}</p>
                         {% if persoon.user_status == 7 %}
-                            <button>afwijzen</button>
+                            <button class="afkeuren" data-onderzoek-id="{{ persoon.user_id }}" data-type="ervaringsdeskundige"
+                                    onchange="updateStatus({{ persoon.user_id }})" value="9">afwijzen
+                            </button>
                         {% endif %}
 
                     </div>

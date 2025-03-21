@@ -1,16 +1,17 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const button = document.getElementById('goedkeuren');
-    if (button) {
+    const goedkeurenButtons = document.querySelectorAll('.goedkeuren');
+    goedkeurenButtons.forEach(button => {
         button.addEventListener('click', function () {
             const onderzoek_id = this.getAttribute('data-onderzoek-id');
-            console.log('Button clicked, onderzoek_id:', onderzoek_id);
+            const object_type = this.getAttribute('data-type');
+            console.log('Goedkeuren button clicked, onderzoek_id:', onderzoek_id);
 
             fetch(`/beheerder/update_status/${onderzoek_id}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({status: 8})
+                body: JSON.stringify({status: 8, object_type: object_type}),
             })
                 .then(res => {
                     console.log('Response status:', res.status);
@@ -26,24 +27,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 })
                 .catch((err) => console.log('Error:', err));
         });
-    } else {
-        console.log('Could not find id "goedkeuren"');
-    }
-});
+    });
 
-document.addEventListener('DOMContentLoaded', function () {
-    const button = document.getElementById('afkeuren');
-    if (button) {
+    // Handle "afkeuren" buttons
+    const afkeurenButtons = document.querySelectorAll('.afkeuren'); // Select all buttons with the class 'afkeuren'
+    afkeurenButtons.forEach(button => {
         button.addEventListener('click', function () {
             const onderzoek_id = this.getAttribute('data-onderzoek-id');
-            console.log('Button clicked, onderzoek_id:', onderzoek_id);
+            const object_type = this.getAttribute('data-type');
+            console.log(object_type);
+            console.log('Afkeuren button clicked, onderzoek_id:', onderzoek_id);
 
             fetch(`/beheerder/update_status/${onderzoek_id}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({status: 9})
+                body: JSON.stringify({status: 9, object_type: object_type})
             })
                 .then(res => {
                     console.log('Response status:', res.status);
@@ -59,9 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 })
                 .catch((err) => console.log('Error:', err));
         });
-    } else {
-        console.log('Could not find id "afkeuren"');
-    }
+    });
 });
 
 function updateUser(userId, button) {
