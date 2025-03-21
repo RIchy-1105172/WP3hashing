@@ -119,6 +119,19 @@ def logout():
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    if request.method == 'POST':
+        voornaam = request.form.get('voornaam')
+        achternaam = request.form.get('achternaam')
+        username = request.form.get('username')
+        email = request.form.get('email')
+        password = request.form.get('password')
+        db = get_db()
+        cursor = db.cursor()
+
+        cursor.execute("""INSERT INTO users (voornaam, achternaam, username, email, password) VALUES (?, ?, ?, ?, ?)""", (voornaam, achternaam, username, email, password))
+        db.commit()
+        return jsonify({"success": True, "message": "Registratie succesvol!"})
+
     return render_template('registerpage.html')
 
 @app.route('/user_dashboard')
