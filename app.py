@@ -103,14 +103,12 @@ def login():
         user = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
         if user and check_password_hash(user['password'], password):
             session['user_id'] = user['id']
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return jsonify({"success": True, "message": "Login successful!"})
-            flash('Login successful!', 'success')
-            return redirect('/dashboard')
+            session['email'] = user['email']
+            session['logged_in'] = True
+            return jsonify({'success': True, 'message': 'Login succesvol!'})
         else:
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return jsonify({"success": False, "message": "Invalid email or password."})
-            flash('Invalid email or password.', 'danger')
+            return jsonify({'success': False, 'message': 'Ongeldige emailadres of wachtwoord.'})
+    print(session)
     return render_template('loginpage.html')
 
 
