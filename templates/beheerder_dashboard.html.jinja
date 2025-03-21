@@ -53,7 +53,7 @@
                             <h4>{{ onderzoek.organisatie_naam }}</h4>
                         </div>
                         <div class="card-right">
-                            <a href="/beheerder/onderzoek/{{ onderzoek.id }}">details</a>
+                            <a href="/beheerder/onderzoek/{{ onderzoek.id }}" class="button">details</a>
                             <h5>{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }} <i
                                     class="fa-regular fa-user"></i></h5>
                             <h5>
@@ -101,7 +101,7 @@
                         <h4>{{ persoon.beperking_naam }} {{ beperking_intensiteit }}</h4>
                     </div>
                     <div class="card-right">
-                        <a href="/beheerder/profile/{{ persoon.user_id }}">details</a>
+                        <a href="/beheerder/profile/{{ persoon.user_id }}" class="button">details</a>
                         <p>{{ persoon.telefoonnummer }}</p>
                         <p>{{ persoon.email }}</p>
                     </div>
