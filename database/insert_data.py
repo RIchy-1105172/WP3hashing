@@ -1,8 +1,9 @@
 import json
 import os
-from database.init_db import init_db
+from database.db import init_db
 from flask import Flask
 from database.db import get_db
+from werkzeug.security import generate_password_hash, check_password_hash
 
 print(os.path.abspath(os.path.dirname(__file__)))
 basedir = os.path.abspath(os.path.dirname(__file__))
@@ -116,14 +117,14 @@ def insert_locaties():
 def insert_onderzoek():
     data = load_data_json(onderzoek_json)
     query = '''
-        INSERT INTO onderzoeken (organisatie_id, beschikbaar, beschrijving, datum_vanaf, datum_tot, locatie_id, met_beloning, beloning, beperking_id, 
+        INSERT INTO onderzoeken (organisatie_id, beschikbaar, beschrijving, datum_vanaf, datum_tot, locatie_id, met_beloning, beloning, max_aanmeldingen, beperking_id, 
                                  type_beperking_id, doelgroep_leeftijd_van, doelgroep_leeftijd_tot, status_onderzoek_id, type_onderzoek_id)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     '''
     for onderzoek in data:
         cursor.execute(query, (
             onderzoek['organisatie_id'], onderzoek['beschikbaar'], onderzoek['beschrijving'], onderzoek['datum_vanaf'], onderzoek['datum_tot'],
-            onderzoek['locatie_id'], onderzoek['met_beloning'], onderzoek['beloning'], onderzoek['beperking_id'], onderzoek['type_beperking_id'],
+            onderzoek['locatie_id'], onderzoek['met_beloning'], onderzoek['beloning'], onderzoek['max_aanmeldingen'], onderzoek['beperking_id'], onderzoek['type_beperking_id'],
             onderzoek['doelgroep_leeftijd_van'], onderzoek['doelgroep_leeftijd_tot'], onderzoek['status_onderzoek_id'], onderzoek['type_onderzoek_id']))
 
 def insert_organisatie():
@@ -161,6 +162,19 @@ def insert_contactpersoon_organisatie():
     for co in data:
         cursor.execute(query, (co['organisatie_id'], co['contactpersoon_id']))
 
+def hash_passwords():
+    users = db.execute('SELECT id, password FROM users').fetchall()
+
+    for user in users:
+        plain_password = user['password']
+
+        hashed_password = generate_password_hash(plain_password)
+
+        db.execute('UPDATE users SET password = ? WHERE id = ?', (hashed_password, user['id']))
+
+    db.commit()
+    print("Passwords updated successfully.")
+
 def insert_all():
     insert_users()
     insert_organisatie()
@@ -181,20 +195,20 @@ if __name__ == '__main__':
     app = Flask(__name__)
 
     with app.app_context():
-        # 5C: Connect, Cursor, Change, Commit, Close
-        # Connect
-        db = get_db()
-        # Cursor
-        cursor = db.cursor()
+        try:
+            # Connect and use the database
+            db = get_db()
+            cursor = db.cursor()
 
-        # Change
-        init_db()
-        insert_all()
+            # Initialize and insert data
+            init_db(db, cursor)
+            insert_all()
+            hash_passwords()
 
-        # Commit
-        db.commit()
-
-        # Close
-        cursor.close()
-        db.close()
-        print("Data succesvol toegevoegd aan de database.")
+            # Commit and close
+            db.commit()
+            print("Data succesvol toegevoegd aan de database.")
+        except Exception as e:
+            print(f"An error occurred: {e}")
+        finally:
+            db.close()

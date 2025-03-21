@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
     <link href="{{ url_for('static', filename='css/reset.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ url_for('static', filename='css/base.css') }}" rel="stylesheet" type="text/css">
+    {% block head %}
+    {% endblock %}
 </head>
 <body>
 {% with messages=get_flashed_messages(with_categories=true) %}
@@ -18,49 +19,40 @@
 
 {% block header %}
     <header>
-        <div class="logo">
-            <h1>Name</h1>
-        </div>
-
-        <nav>
-            <ul>
-                <li><a href="/beheerder/dashboard">Home</a></li>
+        <nav title="header-hamburger-menu" class="nav">
+            <a href="/beheerder/dashboard" class=""><h1>Accesibility</h1></a>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div class="hamburger-content">
+                <a href="/beheerder/overview">Beheerders</a>
+                <a href="/beheerder/ervaringsdeskundige/overview">Ervaringsdeskundigen</a>
+                <a href="/beheerder/onderzoek/overview">Onderzoeken</a>
+            </div>
+            <ul id="navMenu">
                 <li><a href="/beheerder/overview">Beheerders</a></li>
                 <li><a href="/beheerder/ervaringsdeskundige/overview">Ervaringsdeskundigen</a></li>
                 <li><a href="/beheerder/onderzoek/overview">Onderzoeken</a></li>
+                <li class="dropdown">
+                    <a href="" class="dropbtn">{{ session.username }}</a>
+                    <div class="dropdown-content">
+                        <a href="/beheerder/profile/{{ session.user_id }}">Profile</a>
+                        <div class="logout">
+                            <a href="/logout">
+                                <svg width="25" height="25" fill="currentColor" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd"
+                                          d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"></path>
+                                    <path fill-rule="evenodd"
+                                          d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </li>
             </ul>
         </nav>
-        <div class="head-end">
-            <form action="#">
-                <label for="head-search"></label>
-                <input type="text" id="head-search" name="head-search">
-                <input type="submit" value="Submit">
-            </form>
-            <nav class="menu">
-                <ul>
-                    <li><a href="#">Notifications</a></li>
-                    <li class="dropdown">
-                        <a href="" class="dropbtn">{username}</a>
-                        <div class="dropdown-content">
-                            <a href="#">Profile</a>
-                            <a href="#">Settings</a>
-                            <a href="#">Logout</a>
-                        </div>
-                    </li>
-                </ul>
-
-                <div class="logout">
-                    <a href="{{ url_for('logout') }}">
-                        <svg width="25" height="25" fill="currentColor" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                  d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
-                            <path fill-rule="evenodd"
-                                  d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
-                        </svg>
-                    </a>
-                </div>
-            </nav>
-        </div>
     </header>
 {% endblock %}
 
@@ -73,13 +65,13 @@
 
 {% block footer %}
     <footer>
-        &copy; Made by {developers}
-        <nav>
+        <p class="nav">&copy; Made by David, Dawid, Elmar, Richy, Tim</p>
+        <nav title="footer-navigation">
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Beheerders</a></li>
-                <li><a href="#">ervaringsdeskundigen</a></li>
-                <li><a href="#">organisaties</a></li>
+                <li><a href="/beheerder/dashboard">Home</a></li>
+                <li><a href="/beheerder/overview">Beheerders</a></li>
+                <li><a href="/beheerder/ervaringsdeskundige/overview">Ervaringsdeskundigen</a></li>
+                <li><a href="/beheerder/onderzoek/overview">Onderzoeken</a></li>
             </ul>
         </nav>
     </footer>

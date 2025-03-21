@@ -1,18 +1,24 @@
-from types import NoneType
-
-from database import db
-from database.db import get_db  # Import from db.py
 from flask import render_template, request, redirect, url_for, flash, Blueprint, session, jsonify
-from werkzeug.exceptions import abort
+from database.db import get_db
 from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
     get_onderzoek_status, get_status_name, get_locaties, get_deelname_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
+main = Blueprint("ervaringdeskundige", __name__, template_folder="templates", static_folder="static")
+
+@main.route('/')
+def home():
+    if 'username' in session:
+        return f"Welcome {session['username']}"
+    return "You are not logged in. <a href='/login'>Login to your account</a>"
+
+
 
 @beheerder.route("/dashboard")
 def dashboard():
     session['logged_in'] = True
     session['user_id'] = 5
+    session['username'] = "john"
     session['is_mod'] = True
     session['is_admin'] = True
     db = get_db()
@@ -44,10 +50,11 @@ def dashboard():
         ervaringsdeskundige_with_details.append(ervaringsdeskundige_details)
 
     onderzoeken_with_details = get_onderzoek_details(cursor)
+    print(f'onderzoeken: {onderzoeken_with_details}')
 
     type_beperkingen = cursor.execute("SELECT * FROM type_beperking").fetchall()
     status_onderzoek = cursor.execute("SELECT * FROM status_onderzoek").fetchall()
-    return render_template('beheerder_dashboard.html.jinja', status_onderzoek=status_onderzoek, type_beperkingen=type_beperkingen, ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details, locaties=locaties)
+    return render_template('beheerder_dashboard.html.jinja', session=session , status_onderzoek=status_onderzoek, type_beperkingen=type_beperkingen, ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details, locaties=locaties)
 
 @beheerder.route("/filter_onderzoeken", methods=['GET', 'POST'])
 def filter_onderzoeken():
@@ -55,7 +62,6 @@ def filter_onderzoeken():
     cursor = db.cursor()
 
     filters = request.json
-    print(filters)
     filtered_onderzoeken = get_onderzoek_details(cursor, filters)
 
     return jsonify(filtered_onderzoeken)
@@ -124,6 +130,7 @@ def onderzoek_overview():
 
     onderzoeken = get_onderzoek_details(cursor)
 
+
     return render_template('onderzoek_overview.html.jinja', onderzoeken=onderzoeken)
 
 #Weergeven van details van een onderzoek
@@ -138,7 +145,7 @@ def onderzoek(onderzoek_id):
     deelnames = get_deelname_onderzoek_details(cursor, onderzoek_id)
     if deelnames:
         for deelname in deelnames:
-            print(deelname)
+            print(f'deelname: {deelname}')
     else:
         deelnames = get_deelname_onderzoek_details(cursor, 1)
     return render_template('onderzoek_profile.html.jinja', deelnames=deelnames, onderzoek=onderzoek_details, statussen=onderzoek_statussen)
@@ -202,12 +209,20 @@ def get_user(user_id):
 @beheerder.route("/update_status/<int:onderzoek_id>", methods=['GET', 'POST'])
 def update_status(onderzoek_id):
     new_status = request.json.get('status')
+    object_type = request.json.get('object_type')
     print(f'new status: {new_status}')
     db = get_db()
     cursor = db.cursor()
 
+    print(f'id: {onderzoek_id}')
     try:
-        cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
+        print(f'type: {object_type}')
+        if object_type == "onderzoek":
+            cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
+        elif object_type == "ervaringsdeskundige":
+            cursor.execute('UPDATE users SET user_status = ? WHERE id = ?', (new_status, onderzoek_id))
+        elif object_type == "deelname":
+            cursor.execute('UPDATE deelname_onderzoek SET deelname_status = ? WHERE deelname_id = ?', (new_status, onderzoek_id))
         db.commit()
         return jsonify(success=True)
     except Exception as e:
@@ -215,10 +230,6 @@ def update_status(onderzoek_id):
         return jsonify(success=False, error=str(e))
     finally:
         cursor.close()
-
-
-
-
 
 def ervaringsdeskundige_routes(app):
     @app.route('/ervaringsdeskundige', methods=['GET', 'POST'])
@@ -279,10 +290,80 @@ def ervaringsdeskundige_routes(app):
 
         return render_template('ervaringsdeskundige.html')
 
-def onderzoek(app):
 
-    @app.route("onderzoek", methods=['GET', 'POST'])
-    def onderzoek():
-        return render_template('onderzoek.html.jinja')
 
+@main.route('/dashboard')
+def dashboard():
+    return render_template('beheerder_dashboard.html.jinja')
+
+@main.route('/profile_list', methods=['GET', 'POST'])
+def profile_list():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT voornaam, achternaam, postcode, email, telefoonnummer, geboortedatum FROM users")
+    users = cursor.fetchall()
+    return render_template('profile_list.html', users=users)
+
+@main.route('/personal_profile', methods=['GET', 'POST'])
+def personal_profile():
+    db = get_db()
+    cursor = db.cursor()
+    user = cursor.execute("SELECT * FROM users WHERE id = ?", (1,)).fetchone()
+    return render_template('personal_profile.html', user=user)
+
+@main.route('/')
+def overview():
+    return redirect('/login')
+
+
+@main.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form['login']
+        password = request.form['password']
+        db = get_db()
+        user = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+        if user and check_password_hash(user['password'], password):
+            session['user_id'] = user['id']
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return jsonify({"success": True, "message": "Login successful!"})
+            flash('Login successful!', 'success')
+            return redirect('/dashboard')
+        else:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return jsonify({"success": False, "message": "Invalid email or password."})
+            flash('Invalid email or password.', 'danger')
+    return render_template('loginpage.html')
+
+
+@main.route('/logout', methods=['GET', 'POST'])
+def logout():
+    session.pop('user_id', None)
+    return render_template('logoutpage.html')
+
+
+@main.route('/register', methods=['GET', 'POST'])
+def register():
+    return render_template('registerpage.html')
+
+
+@main.route('/user_dashboard')
+def user_dashboard():
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute("""
+        SELECT * FROM onderzoeken
+    """)
+    onderzoeken = [dict(row) for row in cursor.fetchall()]
+
+    cursor.execute("""
+        SELECT id, naam FROM organisaties
+    """)
+    organisaties = dict(cursor.fetchall())
+
+    for onderzoek in onderzoeken:
+        onderzoek['organisatie_naam'] = organisaties.get(onderzoek['organisatie_id'], "Onbekend")
+
+    return render_template('dashboard.html.jinja', onderzoeken=onderzoeken)
 
