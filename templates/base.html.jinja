@@ -38,8 +38,7 @@
                 <li class="dropdown">
                     <a href="" class="dropbtn">{{ session.username }}</a>
                     <div class="dropdown-content">
-                        <a href="#">Profile</a>
-                        <a href="#">Settings</a>
+                        <a href="/beheerder/profile/{{ session.user_id }}">Profile</a>
                         <div class="logout">
                             <a href="/logout">
                                 <svg width="25" height="25" fill="currentColor" viewBox="0 0 16 16">
