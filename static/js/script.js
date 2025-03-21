@@ -225,10 +225,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const hamburger = document.getElementById("hamburger");
     const hamburgerContent = document.querySelector(".hamburger-content");
 
-    //Debug
-    console.log(hamburger);
-    console.log(hamburgerContent);
-
     hamburger.addEventListener("click", () => {
         hamburgerContent.classList.toggle("active");
         console.log("Toggled!");

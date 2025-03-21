@@ -2,23 +2,22 @@ import sqlite3
 from flask import g
 from config import Config
 
+
 def get_db():
     if 'db' not in g:
         g.db = sqlite3.connect(Config.DATABASE_PATH)
         g.db.row_factory = sqlite3.Row
-        return g.db
+    return g.db
+
 
 def close_connection(exception=None):
     db = g.pop('_database', None)
     if db is not None:
         db.close()
 
-def init_db():
-    try:
-        # Connect, Cursor
-        conn = get_db()
-        cursor = conn.cursor()
 
+def init_db(conn, cursor):
+    try:
         drop_tables(cursor)
 
         # Create tables
@@ -36,15 +35,13 @@ def init_db():
         create_deelname_onderzoek_table(cursor)
         create_contactpersoon_table(cursor)
         create_contactpersoon_organisatie_table(cursor)
-
-        # Commit, Close
-        conn.commit()
-        print('Successfully created database and tables!')
     except Exception as e:
         conn.rollback()
         print(f'Error: {e}')
     finally:
-        conn.close()
+        conn.commit()
+        print('Successfully created database and tables!')
+
 
 def drop_tables(cursor):
     cursor.execute('DROP TABLE IF EXISTS users')
@@ -62,6 +59,7 @@ def drop_tables(cursor):
     cursor.execute('DROP TABLE IF EXISTS contactpersoon_organisatie')
     cursor.execute('DROP TABLE IF EXISTS locaties')
 
+
 def create_status_onderzoek_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS status_onderzoek (
@@ -70,6 +68,7 @@ def create_status_onderzoek_table(cursor):
             beschrijving TEXT
         )
     ''')
+
 
 def create_user_table(cursor):
     cursor.execute('''
@@ -91,6 +90,7 @@ def create_user_table(cursor):
     )
     ''')
 
+
 def create_type_beperking_table(cursor):
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS type_beperking (
@@ -100,6 +100,7 @@ def create_type_beperking_table(cursor):
     )
     ''')
 
+
 def create_intensiteit_beperking_table(cursor):
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS intensiteit_beperking (
@@ -108,6 +109,7 @@ def create_intensiteit_beperking_table(cursor):
         description TEXT NOT NULL
     )
     ''')
+
 
 def create_beperking_table(cursor):
     cursor.execute('''
@@ -119,6 +121,7 @@ def create_beperking_table(cursor):
         FOREIGN KEY (type_beperking_id) REFERENCES type_beperking(id)
     )
     ''')
+
 
 def create_ervaringsdeskundige_table(cursor):
     cursor.execute('''
@@ -140,6 +143,7 @@ def create_ervaringsdeskundige_table(cursor):
         )
     ''')
 
+
 def create_ervaringsdeskundige_beperking_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS ervaringsdeskundige_beperkingen (
@@ -153,6 +157,7 @@ def create_ervaringsdeskundige_beperking_table(cursor):
         )
     ''')
 
+
 def create_type_onderzoek_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS type_onderzoek (
@@ -161,6 +166,7 @@ def create_type_onderzoek_table(cursor):
             beschrijving TEXT
         )
     ''')
+
 
 def create_organisatie_table(cursor):
     cursor.execute('''
@@ -176,6 +182,7 @@ def create_organisatie_table(cursor):
         )
     ''')
 
+
 def create_locaties_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS locaties (
@@ -188,6 +195,7 @@ def create_locaties_table(cursor):
             provincie TEXT
         )
     ''')
+
 
 def create_onderzoek_table(cursor):
     cursor.execute('''
@@ -216,6 +224,7 @@ def create_onderzoek_table(cursor):
         )
     ''')
 
+
 def create_deelname_onderzoek_table(cursor):
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS deelname_onderzoek (
@@ -228,6 +237,7 @@ def create_deelname_onderzoek_table(cursor):
     FOREIGN KEY (deelname_status) REFERENCES status_onderzoek(id)
     )''')
 
+
 def create_contactpersoon_table(cursor):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS contactpersoon (
@@ -239,6 +249,7 @@ def create_contactpersoon_table(cursor):
         )
     ''')
 
+
 def create_contactpersoon_organisatie_table(cursor):
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS contactpersoon_organisatie (
@@ -249,6 +260,7 @@ def create_contactpersoon_organisatie_table(cursor):
         FOREIGN KEY (contactpersoon_id) REFERENCES contactpersoon(id)
     )
     ''')
+
 
 if __name__ == '__main__':
     init_db()

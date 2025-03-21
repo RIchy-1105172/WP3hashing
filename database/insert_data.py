@@ -195,21 +195,20 @@ if __name__ == '__main__':
     app = Flask(__name__)
 
     with app.app_context():
-        # 5C: Connect, Cursor, Change, Commit, Close
-        # Connect
-        db = get_db()
-        # Cursor
-        cursor = db.cursor()
+        try:
+            # Connect and use the database
+            db = get_db()
+            cursor = db.cursor()
 
-        # Change
-        init_db()
-        insert_all()
-        hash_passwords()
+            # Initialize and insert data
+            init_db(db, cursor)
+            insert_all()
+            hash_passwords()
 
-        # Commit
-        db.commit()
-
-        # Close
-        cursor.close()
-        db.close()
-        print("Data succesvol toegevoegd aan de database.")
+            # Commit and close
+            db.commit()
+            print("Data succesvol toegevoegd aan de database.")
+        except Exception as e:
+            print(f"An error occurred: {e}")
+        finally:
+            db.close()
