@@ -17,6 +17,18 @@ def create_app(config=Config):
     app.register_blueprint(beheerder, url_prefix='/beheerder')
     ervaringsdeskundige_routes(app)
 
+def hash_passwords():
+    db = get_db()
+
+    users = db.execute('SELECT id, password FROM users').fetchall()
+
+    for user in users:
+        plain_password = user['password']
+
+        if not plain_password.startswith("pbkdf2:"):
+            hashed_password = generate_password_hash(plain_password, method='pbkdf2:sha256')
+            db.execute('UPDATE users SET password = ? WHERE id = ?', (hashed_password, user['id']))
+
     return app
 
 if __name__ == '__main__':

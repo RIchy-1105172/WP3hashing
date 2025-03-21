@@ -9,23 +9,29 @@
         <h1 class="dashboard-title">Welkom op het Dashboard</h1>
         
         <h3 class="section-title">Aanvragen van Organisaties</h3>
-        <div class="card-container">
-            {% for onderzoek in onderzoeken %}
-                <div class="card">
-                    <h5>Organisatie: {{ onderzoek.organisatie_naam }}</h5>
-                    <p>{{ onderzoek.beschrijving }}</p>
-                    <p>Leeftijd: {{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</p>
-                    <button class="btn show-popup" 
-                        data-id="{{ onderzoek.id }}" 
-                        data-beschrijving="{{ onderzoek.beschrijving }}" 
-                        data-organisatie="{{ onderzoek.organisatie_naam }}" 
-                        data-leeftijd="{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}" 
-                        data-locatie="{{ onderzoek.locatie }}" 
-                        data-betaling="{{ onderzoek.beloning }}">
-                        Interesse tonen
-                    </button>
+        <div class="carousel-container">
+            <button class="prev">&lt;</button>
+            <div class="carousel">
+                <div class="card-wrapper">
+                    {% for onderzoek in onderzoeken %}
+                        <div class="card">
+                            <h5>Organisatie: {{ onderzoek.organisatie_naam }}</h5>
+                            <p>{{ onderzoek.beschrijving }}</p>
+                            <p>Leeftijd: {{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}</p>
+                            <button class="btn show-popup" 
+                                data-id="{{ onderzoek.id }}" 
+                                data-beschrijving="{{ onderzoek.beschrijving }}" 
+                                data-organisatie="{{ onderzoek.organisatie_naam }}" 
+                                data-leeftijd="{{ onderzoek.doelgroep_leeftijd_van }} - {{ onderzoek.doelgroep_leeftijd_tot }}" 
+                                data-locatie="{{ onderzoek.locatie }}" 
+                                data-betaling="{{ onderzoek.beloning }}">
+                                Interesse tonen
+                            </button>
+                        </div>
+                    {% endfor %}
                 </div>
-            {% endfor %}
+            </div>
+            <button class="next">&gt;</button>
         </div>
         
         
@@ -222,5 +228,70 @@
             font-size: 20px;
             cursor: pointer;
         }
+        .carousel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .carousel {
+            width: 80%;
+            overflow: hidden;
+        }
+
+        .card-wrapper {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .prev, .next {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        .prev:disabled, .next:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
     </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const wrapper = document.querySelector(".card-wrapper");
+            const cards = document.querySelectorAll(".card");
+            const prevBtn = document.querySelector(".prev");
+            const nextBtn = document.querySelector(".next");
+            const visibleCards = 4;
+            let index = 0;
+
+            function updateCarousel() {
+                const offset = index * (cards[0].offsetWidth + 20);
+                wrapper.style.transform = `translateX(-${offset}px)`;
+
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index >= cards.length - visibleCards;
+            }
+
+            nextBtn.addEventListener("click", function() {
+                if (index < cards.length - visibleCards) {
+                    index++;
+                    updateCarousel();
+                }
+            });
+
+            prevBtn.addEventListener("click", function() {
+                if (index > 0) {
+                    index--;
+                    updateCarousel();
+                }
+            });
+            
+            updateCarousel();
+        });
+    </script>
 {% endblock %}
