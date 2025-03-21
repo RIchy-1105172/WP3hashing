@@ -209,6 +209,7 @@ def create_onderzoek_table(cursor):
             locatie_id INTEGER,
             met_beloning BOOLEAN DEFAULT 0,
             beloning TEXT,
+            max_aanmeldingen INTEGER DEFAULT 1,
             type_beperking_id INTEGER NOT NULL,
             beperking_id INTEGER,
             doelgroep_leeftijd_van INTEGER, 

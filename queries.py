@@ -1,3 +1,5 @@
+from os.path import curdir
+
 from database.db import get_db
 from flask import flash
 
@@ -107,6 +109,8 @@ def get_onderzoek_details(cursor, zoek_filters=None):
         onderzoek_dict = dict(onderzoek)
 
         onderzoek_details = join_onderzoek_data(cursor, onderzoek['id'])
+        onderzoek_aanmeldingen = get_total_aanmeldingen(cursor, onderzoek['id'])
+        print(f'onderzoek {onderzoek['id']}: {onderzoek_aanmeldingen}')
 
         if onderzoek_details:
             onderzoek_dict.update({
@@ -124,6 +128,7 @@ def get_onderzoek_details(cursor, zoek_filters=None):
                 'huisnummer': onderzoek_details.get('huisnummer', 'N/A'),
                 'stad': onderzoek_details.get('stad', 'N/A'),
                 'provincie': onderzoek_details.get('provincie', 'N/A'),
+                'aanmeldingen': onderzoek_aanmeldingen,
             })
 
             onderzoeken_with_details.append(onderzoek_dict)
@@ -169,3 +174,8 @@ def get_locaties(cursor):
     cursor.execute("SELECT * FROM locaties")
     locaties = cursor.fetchall()
     return locaties
+
+def get_total_aanmeldingen(cursor, onderzoek_id):
+    cursor.execute("SELECT COUNT(*) FROM deelname_onderzoek WHERE onderzoek_id = ?", (onderzoek_id,))
+    result = cursor.fetchone()
+    return result[0] if result else 0

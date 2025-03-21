@@ -130,6 +130,7 @@ def onderzoek_overview():
 
     onderzoeken = get_onderzoek_details(cursor)
 
+
     return render_template('onderzoek_overview.html.jinja', onderzoeken=onderzoeken)
 
 #Weergeven van details van een onderzoek

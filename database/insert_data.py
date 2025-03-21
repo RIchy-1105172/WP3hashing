@@ -117,14 +117,14 @@ def insert_locaties():
 def insert_onderzoek():
     data = load_data_json(onderzoek_json)
     query = '''
-        INSERT INTO onderzoeken (organisatie_id, beschikbaar, beschrijving, datum_vanaf, datum_tot, locatie_id, met_beloning, beloning, beperking_id, 
+        INSERT INTO onderzoeken (organisatie_id, beschikbaar, beschrijving, datum_vanaf, datum_tot, locatie_id, met_beloning, beloning, max_aanmeldingen, beperking_id, 
                                  type_beperking_id, doelgroep_leeftijd_van, doelgroep_leeftijd_tot, status_onderzoek_id, type_onderzoek_id)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     '''
     for onderzoek in data:
         cursor.execute(query, (
             onderzoek['organisatie_id'], onderzoek['beschikbaar'], onderzoek['beschrijving'], onderzoek['datum_vanaf'], onderzoek['datum_tot'],
-            onderzoek['locatie_id'], onderzoek['met_beloning'], onderzoek['beloning'], onderzoek['beperking_id'], onderzoek['type_beperking_id'],
+            onderzoek['locatie_id'], onderzoek['met_beloning'], onderzoek['beloning'], onderzoek['max_aanmeldingen'], onderzoek['beperking_id'], onderzoek['type_beperking_id'],
             onderzoek['doelgroep_leeftijd_van'], onderzoek['doelgroep_leeftijd_tot'], onderzoek['status_onderzoek_id'], onderzoek['type_onderzoek_id']))
 
 def insert_organisatie():
