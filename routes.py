@@ -9,8 +9,13 @@ main = Blueprint("ervaringdeskundige", __name__, template_folder="templates", st
 @main.route('/')
 def home():
     if 'username' in session:
-        return f"Welcome {session['username']}"
-    return "You are not logged in. <a href='/login'>Login to your account</a>"
+        if session['is_mod']:
+            return redirect(url_for('beheerder.dashboard'))
+        else:
+            return redirect(url_for('.user_dashboard'))
+    else:
+        return redirect(url_for('.login'))
+
 
 
 
@@ -93,7 +98,7 @@ def overview():
     return render_template('beheerder_overview.html.jinja', beheerders=beheerders)
 
 #Weergeven van een profiel van een gebruiker zowel, admin, mod of ervaringsdeskundige
-@beheerder.route("/profile/<int:user_id>")
+@beheerder.route("profile/<int:user_id>")
 def profile(user_id):
     db = get_db()
     cursor = db.cursor()
