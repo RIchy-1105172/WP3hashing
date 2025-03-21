@@ -17,6 +17,8 @@ def create_app(config=Config):
     app.register_blueprint(beheerder, url_prefix='/beheerder')
     ervaringsdeskundige_routes(app)
 
+    return app
+
 def hash_passwords():
     db = get_db()
 

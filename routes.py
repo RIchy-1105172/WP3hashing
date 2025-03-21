@@ -18,7 +18,6 @@ def home():
 
 
 
-
 @beheerder.route("/dashboard")
 def dashboard():
     session['logged_in'] = True
@@ -295,11 +294,6 @@ def ervaringsdeskundige_routes(app):
 
         return render_template('ervaringsdeskundige.html')
 
-
-
-@main.route('/dashboard')
-def dashboard():
-    return render_template('beheerder_dashboard.html.jinja')
 
 @main.route('/profile_list', methods=['GET', 'POST'])
 def profile_list():

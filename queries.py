@@ -110,7 +110,6 @@ def get_onderzoek_details(cursor, zoek_filters=None):
 
         onderzoek_details = join_onderzoek_data(cursor, onderzoek['id'])
         onderzoek_aanmeldingen = get_total_aanmeldingen(cursor, onderzoek['id'])
-        print(f'onderzoek {onderzoek['id']}: {onderzoek_aanmeldingen}')
 
         if onderzoek_details:
             onderzoek_dict.update({
