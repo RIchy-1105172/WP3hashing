@@ -4,7 +4,7 @@ from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_ond
     get_onderzoek_status, get_status_name, get_locaties, get_deelname_onderzoek_details
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
-main = Blueprint("ervaringdeskundige", __name__, static_folder="static")
+main = Blueprint("ervaringdeskundige", __name__, template_folder="templates", static_folder="static")
 
 @main.route('/')
 def home():
@@ -18,6 +18,7 @@ def home():
 def dashboard():
     session['logged_in'] = True
     session['user_id'] = 5
+    session['username'] = "john"
     session['is_mod'] = True
     session['is_admin'] = True
     db = get_db()
@@ -53,7 +54,7 @@ def dashboard():
 
     type_beperkingen = cursor.execute("SELECT * FROM type_beperking").fetchall()
     status_onderzoek = cursor.execute("SELECT * FROM status_onderzoek").fetchall()
-    return render_template('beheerder_dashboard.html.jinja', status_onderzoek=status_onderzoek, type_beperkingen=type_beperkingen, ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details, locaties=locaties)
+    return render_template('beheerder_dashboard.html.jinja', session=session , status_onderzoek=status_onderzoek, type_beperkingen=type_beperkingen, ervaringsdeskundigen=ervaringsdeskundige_with_details, onderzoeken=onderzoeken_with_details, deelname=deelname_with_details, locaties=locaties)
 
 @beheerder.route("/filter_onderzoeken", methods=['GET', 'POST'])
 def filter_onderzoeken():
@@ -280,4 +281,80 @@ def ervaringsdeskundige_routes(app):
 
         return render_template('ervaringsdeskundige.html')
 
+
+
+@main.route('/dashboard')
+def dashboard():
+    return render_template('beheerder_dashboard.html.jinja')
+
+@main.route('/profile_list', methods=['GET', 'POST'])
+def profile_list():
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT voornaam, achternaam, postcode, email, telefoonnummer, geboortedatum FROM users")
+    users = cursor.fetchall()
+    return render_template('profile_list.html', users=users)
+
+@main.route('/personal_profile', methods=['GET', 'POST'])
+def personal_profile():
+    db = get_db()
+    cursor = db.cursor()
+    user = cursor.execute("SELECT * FROM users WHERE id = ?", (1,)).fetchone()
+    return render_template('personal_profile.html', user=user)
+
+@main.route('/')
+def overview():
+    return redirect('/login')
+
+
+@main.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form['login']
+        password = request.form['password']
+        db = get_db()
+        user = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+        if user and check_password_hash(user['password'], password):
+            session['user_id'] = user['id']
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return jsonify({"success": True, "message": "Login successful!"})
+            flash('Login successful!', 'success')
+            return redirect('/dashboard')
+        else:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return jsonify({"success": False, "message": "Invalid email or password."})
+            flash('Invalid email or password.', 'danger')
+    return render_template('loginpage.html')
+
+
+@main.route('/logout', methods=['GET', 'POST'])
+def logout():
+    session.pop('user_id', None)
+    return render_template('logoutpage.html')
+
+
+@main.route('/register', methods=['GET', 'POST'])
+def register():
+    return render_template('registerpage.html')
+
+
+@main.route('/user_dashboard')
+def user_dashboard():
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute("""
+        SELECT * FROM onderzoeken
+    """)
+    onderzoeken = [dict(row) for row in cursor.fetchall()]
+
+    cursor.execute("""
+        SELECT id, naam FROM organisaties
+    """)
+    organisaties = dict(cursor.fetchall())
+
+    for onderzoek in onderzoeken:
+        onderzoek['organisatie_naam'] = organisaties.get(onderzoek['organisatie_id'], "Onbekend")
+
+    return render_template('dashboard.html.jinja', onderzoeken=onderzoeken)
 
