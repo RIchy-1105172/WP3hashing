@@ -144,7 +144,7 @@ def onderzoek(onderzoek_id):
     deelnames = get_deelname_onderzoek_details(cursor, onderzoek_id)
     if deelnames:
         for deelname in deelnames:
-            print(deelname)
+            print(f'deelname: {deelname}')
     else:
         deelnames = get_deelname_onderzoek_details(cursor, 1)
     return render_template('onderzoek_profile.html.jinja', deelnames=deelnames, onderzoek=onderzoek_details, statussen=onderzoek_statussen)
@@ -220,6 +220,8 @@ def update_status(onderzoek_id):
             cursor.execute('UPDATE onderzoeken SET status_onderzoek_id = ? WHERE id = ?', (new_status, onderzoek_id))
         elif object_type == "ervaringsdeskundige":
             cursor.execute('UPDATE users SET user_status = ? WHERE id = ?', (new_status, onderzoek_id))
+        elif object_type == "deelname":
+            cursor.execute('UPDATE deelname_onderzoek SET deelname_status = ? WHERE deelname_id = ?', (new_status, onderzoek_id))
         db.commit()
         return jsonify(success=True)
     except Exception as e:

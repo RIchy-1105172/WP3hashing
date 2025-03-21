@@ -42,31 +42,38 @@
             </div>
         </section>
         <section class="section-aanmelding">
-                <h2>aanmeldingen</h2>
-                <table class="aanmelding-container">
+            <h2>aanmeldingen</h2>
+            <table class="aanmelding-container">
+                <tr>
+                    <th>naam</th>
+                    <th>mail</th>
+                    <th>telefoon</th>
+                    <th>status</th>
+                    <th>profiel</th>
+                </tr>
+                {% for deelname in deelnames %}
                     <tr>
-                        <th>naam</th>
-                        <th>mail</th>
-                        <th>telefoon</th>
-                        <th>status</th>
-                        <th>toelating</th>
-                        <th>profiel</th>
+                        <td>{{ deelname.voornaam }} {{ deelname.achternaam }}</td>
+                        <td>{{ deelname.email }}</td>
+                        <td>{{ deelname.telefoonnummer }}</td>
+                        <td>
+                            {% if deelname.deelname_status == 8 or deelname.deelname_status == 9 %}
+                                <p>{{ deelname.status }}</p>
+                            {% else %}
+                                <button class="goedkeuren" data-onderzoek-id="{{ deelname.id }}"
+                                        data-type="deelname"
+                                        onchange="updateStatus({{ deelname.id }})" value="8">goedkeuren
+                                </button>
+                                <button class="afkeuren" data-onderzoek-id="{{ deelname.id }}"
+                                        data-type="deelname"
+                                        onchange="updateStatus({{ deelname.id }})" value="9">afwijzen
+                                </button>
+                            {% endif %}
+                        </td>
+                        <td><a href="/beheerder/profile/{{ deelname.id }}">details</a></td>
                     </tr>
-                    {% for deelname in deelnames %}
-                        <tr>
-                            <td>{{ deelname.voornaam }} {{ deelname.achternaam }}</td>
-                            <td>{{ deelname.email }}</td>
-                            <td>{{ deelname.telefoonnummer }}</td>
-                            <td>{{ deelname.status }}</td>
-                            <td>
-                                <button>accepteren</button>
-                                -
-                                <button>afwijzen</button>
-                            </td>
-                            <td><a href="/beheerder/profile/{{ deelname.id }}">details</a></td>
-                        </tr>
-                    {% endfor %}
-                </table>
+                {% endfor %}
+            </table>
         </section>
     </div>
 {% endblock %}
