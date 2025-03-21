@@ -54,9 +54,9 @@ def hash_passwords():
     for user in users:
         plain_password = user['password']
 
-        hashed_password = generate_password_hash(plain_password)
-
-        db.execute('UPDATE users SET password = ? WHERE id = ?', (hashed_password, user['id']))
+        if not plain_password.startswith("pbkdf2:"):
+            hashed_password = generate_password_hash(plain_password, method='pbkdf2:sha256')
+            db.execute('UPDATE users SET password = ? WHERE id = ?', (hashed_password, user['id']))
 
     db.commit()
     print("Passwords updated successfully.")
@@ -97,7 +97,7 @@ def overview():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['login']
+        email = request.form['email']
         password = request.form['password']
         db = get_db()
         user = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
