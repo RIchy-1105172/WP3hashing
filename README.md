@@ -5,6 +5,20 @@ Template voor WP3 opdracht "Accessibility Hub". Vul dit document aan zoals besch
   - Maak een venv (python3 -m venv venv)
   - activeer venv (source venv/bin/activate)
   - installeer requirements (pip install -r requirements.txt)
+  - Creeer database en voeg data toe
+    - Open het bestand database/insert_data.py
+    - Als je het bestand start en dit krijgt te zien is het gelukt:
+      "Successfully created database and tables!
+          Passwords updated successfully.
+          Data succesvol toegevoegd aan de database."
+    - Als het bestand start als een flask server heeft het de verkeerde configuratie
+        - Ga naar "edit" in configuration
+        - gebruik de default Python bij RUN
+        - selecteer het bestand "insert_data.py" bij script
+        - selecteer de folder "database" bij working directory
+        - Bij environment variables moet staan "PYTHONUNBUFFERED=1" als dat er niet staat moet je het toevoegen
+        - run deze configuratie voor insert_data.py
+        - ![img.png](static/images/img.png)
   - run app en ga naar (http://127.0.0.1:5000)
   - het zou je moeten redirecten naar de respectieve pagina
     - geen account of uitgelogd (http://127.0.0.1:5000/login)

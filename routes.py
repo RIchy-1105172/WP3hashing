@@ -25,6 +25,7 @@ def dashboard():
     session['username'] = "john"
     session['is_mod'] = True
     session['is_admin'] = True
+
     db = get_db()
     cursor = db.cursor()
 
@@ -40,7 +41,6 @@ def dashboard():
     for deelnemer in onderzoek_deelname:
         deelname_dict = dict(deelnemer)
         deelname_with_details.append(deelnemer)
-
 
     ervaringsdeskundige_with_details = []
     for ervaringsdeskundige in ervaringsdeskundigen:
