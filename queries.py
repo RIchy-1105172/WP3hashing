@@ -2,7 +2,8 @@ from os.path import curdir
 
 from database.db import get_db
 from flask import flash
-
+from argon2 import PasswordHasher
+ph = PasswordHasher()
 
 def join_onderzoek_data(cursor, onderzoek_id):
     # Get everything from the onderzoek, the beperking, type_beperking and organisatie naam and beschrijving
@@ -136,25 +137,13 @@ def get_onderzoek_details(cursor, zoek_filters=None):
 
 
 def create_user(username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum):
-    try:
-        db = get_db()
-
-        cursor = db.cursor()
-
-        query = 'INSERT INTO users (username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum, user_status, is_mod) VALUES (?,?,?,?,?,?,?,?,?,3,1)'
-        cursor.execute(query, (
-        username, email, password, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum))
-
-        db.commit()
-
-        cursor.close()
-        db.close()
-        print(f'succes creating new user')
-        flash('User created!', 'success')
-    except Exception as e:
-        print(f'Error: {e}')
-        flash('Creating user failed', 'failed')
-
+    db = get_db(); cur = db.cursor()
+    pw_hash = ph.hash(password)
+    cur.execute(
+        'INSERT INTO users (username,email,password_hash,voornaam,achternaam,postcode,geslacht,telefoonnummer,geboortedatum,user_status,is_mod) VALUES (?,?,?,?,?,?,?,?,?,3,1)',
+        (username, email, pw_hash, voornaam, achternaam, postcode, geslacht, telefoonnummer, geboortedatum)
+    )
+    db.commit(); cur.close(); db.close()
 
 def get_onderzoek_status(cursor):
     query = '''SELECT * FROM status_onderzoek'''

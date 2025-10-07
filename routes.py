@@ -2,6 +2,7 @@ from flask import render_template, request, redirect, url_for, flash, Blueprint,
 from database.db import get_db
 from queries import join_onderzoek_data, get_ervaringdeskundige_details, get_onderzoek_details, create_user, \
     get_onderzoek_status, get_status_name, get_locaties, get_deelname_onderzoek_details
+from argon2 import PasswordHasher
 
 beheerder = Blueprint("beheerder", __name__, template_folder="templates", static_folder="static")
 main = Blueprint("ervaringdeskundige", __name__, template_folder="templates", static_folder="static")
@@ -20,11 +21,6 @@ def home():
 
 @beheerder.route("/dashboard")
 def dashboard():
-    session['logged_in'] = True
-    session['user_id'] = 5
-    session['username'] = "john"
-    session['is_mod'] = True
-    session['is_admin'] = True
 
     db = get_db()
     cursor = db.cursor()
@@ -315,15 +311,44 @@ def overview():
     return redirect('/login')
 
 
-@main.route('/login', methods=['GET', 'POST'])
+@main.route('/login', methods=['GET','POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['login']
-        password = request.form['password']
+        email = (request.form.get('login') or request.form.get('email') or '').strip().lower()
+        pw = request.form.get('password') or ''
         db = get_db()
-        user = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
-        if user and check_password_hash(user['password'], password):
-            session['user_id'] = user['id']
+        try:
+            u = db.execute('SELECT id,email,password_hash,password FROM users WHERE email=?', (email,)).fetchone()
+        except Exception as e:
+            print('db err', e); u=None
+        ok = False
+        if u:
+            try:
+                if u['password_hash']:
+                    try:
+                        ph.verify(u['password_hash'], pw)
+                        ok = True
+                        try:
+                            if ph.check_needs_rehash(u['password_hash']):
+                                nh = ph.hash(pw)
+                                db.execute('UPDATE users SET password_hash=? WHERE id=?', (nh, u['id'])); db.commit()
+                        except Exception as e:
+                            print('rehash?', e)
+                    except Exception:
+                        ok = False
+                elif u['password'] is not None:
+                    if u['password'] == pw:
+                        ok = True
+                        try:
+                            nh = ph.hash(pw)
+                            db.execute('UPDATE users SET password_hash=?, password=NULL WHERE id=?', (nh, u['id']))
+                            db.commit()
+                        except Exception as e:
+                            print('migrate fail', e)
+            except Exception as e:
+                print('verify fail', e); ok=False
+        if ok:
+            session['user_id'] = u['id']
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                 return jsonify({"success": True, "message": "Login successful!"})
             flash('Login successful!', 'success')
@@ -333,7 +358,6 @@ def login():
                 return jsonify({"success": False, "message": "Invalid email or password."})
             flash('Invalid email or password.', 'danger')
     return render_template('loginpage.html')
-
 
 @main.route('/logout', methods=['GET', 'POST'])
 def logout():
